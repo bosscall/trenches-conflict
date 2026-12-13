@@ -6,7 +6,7 @@
 <body id="home">
 <header><a class="brand" href="#home" aria-label="终断：冲突 首页"><svg width="77" height="32" viewBox="0 0 86 32" fill="currentColor" aria-hidden="true"><path d="M7 2H33L31 9H23L16 30H7L14 9H5ZM36 2H59L57 9H42L41 13H54L52 20H39L36 30H27ZM62 2H85L83 9H68L67 13H80L78 19H65L64 23H78L76 30H53Z"/></svg><span>CONFLICT</span></a>
 <nav aria-label="主导航"><a href="#wiki">玩家 Wiki</a><a href="#maps">地图图鉴</a><a href="#news">更新日志</a></nav>
-<a class="topdl" href="#download">发行信息</a></header>
+<a class="topdl" href="#download">下载游戏</a></header>
 <main>
 <section class="hero" aria-labelledby="title">
 <div class="field"><img src="assets/wheat.png" alt="" fetchpriority="high"><canvas hidden aria-hidden="true"></canvas></div>
@@ -14,7 +14,7 @@
 <div class="kicker">TFE &nbsp; / &nbsp; CONFLICT</div>
 <h1 id="title">终断<span>：</span>冲突</h1>
 <p>俯瞰战场，操控你的战士<br>直至你的组织控制内华达的每一寸疆土</p>
-<div class="actions"><a class="gold" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>查看发行信息</a><a class="outline" href="#wiki">新兵指南</a></div>
+<div class="actions"><a class="gold" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>下载客户端</a><a class="outline" href="#wiki">新兵指南</a></div>
 <div class="meta" id="version"></div></div>
 <div class="controls"><button id="motion">暂停动效</button><a href="wallpaper.html">动态壁纸</a></div>
 <span class="stamp">NEVADA &nbsp; / &nbsp; 内华达</span>
@@ -33,14 +33,16 @@
 <section id="news" class="section"><div class="kicker">03 &nbsp; / &nbsp; PATCH NOTES</div><h2>更新日志</h2>
 <article><div><time id="when"></time><h3 id="label"></h3></div>
 <div><h3>无损压缩与游戏内更新</h3>
-<p>测试版已完成客户端瘦身和更新器适配。动作数据和语音采用无损压缩，保留全部七首本地配乐。联机协议仍为 49。</p>
-<p>测试版主菜单右上角新增「检查更新」。发现新版本时，确认一次即可下载、校验、安装并重新启动。没有可用更新源时仍可正常游戏。</p></div></article>
+<p>Windows 完整包现为 455.5 MiB。动作数据和语音采用无损压缩，保留全部七首本地配乐。联机协议仍为 49。</p>
+<p>主菜单右上角新增「检查更新」。发现新版本时，确认一次即可下载、校验、安装并重新启动。没有可用更新源时仍可正常游戏。</p></div></article>
 <article><div><time>2026-12-14</time><h3>Hub49-Lobby1 · 协议 49</h3></div>
 <div><h3>公开服大厅开放</h3><p>先看房间列表，再选择加入。连接中可以取消，超时后可以重试。没有实时数据的房间会标注「状态未知」，仍可尝试加入。</p>
 <p>修复了连接长时间无响应时，主菜单只剩文字、按钮无法点击的问题。单人练习仍在本地运行。</p></div></article></section>
-<section id="download" class="section"><div class="kicker">04 &nbsp; / &nbsp; WINDOWS 64-BIT</div><h2>发行信息</h2>
-<p id="availability">公开下载尚未开放。正式开放后，客户端和更新公告会在这里同步发布。</p>
-<div class="actions"><a class="gold" href="#wiki">浏览玩家 Wiki</a><a class="outline" href="https://github.com/bosscall/trenches-conflict" rel="noopener">官方发行仓库</a></div></section>
+<section id="download" class="section"><div class="kicker">04 &nbsp; / &nbsp; WINDOWS 64-BIT</div><h2>下载游戏</h2>
+<p id="availability">Windows 64 位 · v0.1 · Hub49-Web1 · 协议 49</p>
+<div id="downloads"><section><h3>首次安装</h3><p>完整解压至空文件夹，进入 Client，双击 ConflictConnect.exe 启动游戏。</p>
+<a class="gold" id="installer" href="https://github.com/bosscall/trenches-conflict/releases/download/v0.1.49003/Conflict-Hub49-Web1-Client-Win64.zip">下载 ZIP · 455.5 MiB</a><details><summary>SHA-256 校验值</summary><code style="overflow-wrap:anywhere">8f75e5dc738ce667cfa291f0d3d9b374d458449659267974b6b91815359b9bea</code></details></section>
+<section><h3>已经安装？</h3><p>在主菜单右上角选择「检查更新」。确认后，游戏会自动下载、校验并重启。若旧版不支持在线更新，请下载完整包，解压到新目录。</p><a class="outline" href="https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49003">发行说明</a></section></div></section>
 </main>
 <footer><a href="#home">终断：冲突 &nbsp; / &nbsp; TFE</a><a href="wallpaper.html">麦浪 · 动态壁纸</a><a href="#wiki">玩家 Wiki</a></footer>
 <dialog id="map" aria-labelledby="maptitle"><form method="dialog"><button aria-label="关闭地图">×</button></form><div id="detail"></div></dialog>
