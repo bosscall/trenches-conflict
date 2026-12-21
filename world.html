@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界观档案 · 终断官网</title>
+<meta name="description" content="《终断：大联合军》世界观档案网页版：内华达、天神与神王、三大阵营、单位、载具草案与主线剧情。">
+
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#08090b;
+    --bg-2:#0c0d11;
+    --panel:#101218;
+    --panel-2:#141720;
+    --ink:#e8e3d6;
+    --ink-2:#c4bfb2;
+    --muted:#8a877f;
+    --faint:#5c5a56;
+    --line:rgba(232,227,214,.11);
+    --line-2:rgba(232,227,214,.2);
+    --gold:#cfab6a;
+    --gold-soft:rgba(207,171,106,.12);
+    --red:#d04c43;
+    --red-soft:rgba(208,76,67,.12);
+    --amber:#d59e4e;
+    --amber-soft:rgba(213,158,78,.12);
+    --violet:#a08bd8;
+    --cyan:#7cc9c0;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"SF Mono","Cascadia Code","Consolas","Courier New",monospace;
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:86px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.78;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(1100px 760px at 82% -8%, rgba(208,76,67,.11), transparent 62%),
+      radial-gradient(900px 700px at 4% 22%, rgba(207,171,106,.075), transparent 60%),
+      radial-gradient(900px 700px at 70% 100%, rgba(124,201,192,.035), transparent 60%),
+      var(--bg);
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+    background-image:
+      linear-gradient(rgba(232,227,214,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,227,214,.02) 1px, transparent 1px);
+    background-size:88px 88px, 88px 88px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 20%, transparent 85%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 20%, transparent 85%);
+  }
+  a{color:var(--gold); text-decoration:none}
+  a:hover{color:#f0d9a7}
+  ::selection{background:rgba(207,171,106,.28); color:#fff}
+  button{font:inherit; color:inherit; cursor:pointer}
+  img{max-width:100%; display:block}
+  .skip{position:absolute; left:-9999px; top:0; z-index:200; background:var(--gold); color:#111; padding:10px 16px}
+  .skip:focus{left:12px; top:12px}
+  .wrap{width:min(calc(100% - 44px), var(--maxw)); margin:0 auto}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed; inset:0 0 auto 0; height:68px; z-index:80;
+    display:flex; align-items:center; gap:26px; padding:0 max(22px, calc((100vw - var(--maxw))/2));
+    background:rgba(8,9,11,.58); border-bottom:1px solid transparent;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    transition:background .3s var(--ease), border-color .3s var(--ease);
+  }
+  .topbar.scrolled{background:rgba(8,9,11,.88); border-bottom-color:var(--line)}
+  .brand{display:flex; align-items:center; gap:12px; color:var(--ink); flex:none}
+  .brand:hover{color:var(--ink)}
+  .brand-mark{width:34px; height:34px; flex:none}
+  .brand-text{display:flex; flex-direction:column; line-height:1.25; font-family:var(--serif); font-weight:700; font-size:15px; letter-spacing:.06em}
+  .brand-text small{font-family:var(--mono); font-weight:400; font-size:9px; letter-spacing:.22em; color:var(--muted); margin-top:2px}
+  .mainnav{display:flex; align-items:center; gap:4px; margin-left:auto}
+  .mainnav a{
+    position:relative; color:var(--ink-2); font-size:13.5px; letter-spacing:.06em; padding:8px 11px; border-radius:2px;
+    transition:color .25s, background .25s;
+  }
+  .mainnav a:hover{color:var(--ink); background:rgba(255,255,255,.04)}
+  .mainnav a.active{color:var(--gold)}
+  .mainnav a.active::after{content:""; position:absolute; left:11px; right:11px; bottom:2px; height:1px; background:var(--gold)}
+  .tools{display:flex; align-items:center; gap:8px; flex:none}
+  .search-btn{
+    display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 11px;
+    border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--ink-2); border-radius:2px; font-size:12.5px;
+    transition:border-color .25s, color .25s, background .25s;
+  }
+  .search-btn:hover{border-color:var(--line-2); color:var(--ink); background:rgba(255,255,255,.05)}
+  .search-btn svg{width:14px; height:14px; opacity:.75}
+  .search-btn kbd{font-family:var(--mono); font-size:10px; border:1px solid var(--line); padding:0 5px; border-radius:2px; color:var(--muted)}
+  .menu-btn{display:none; width:38px; height:36px; border:1px solid var(--line); background:transparent; border-radius:2px; padding:9px}
+  .menu-btn span{display:block; height:1.5px; background:var(--ink); margin:4px 0; transition:transform .25s, opacity .25s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+  /* ---------- shared ---------- */
+  .kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.3em; color:var(--gold); text-transform:uppercase}
+  .sec-head{position:relative; padding-top:8px; margin-bottom:34px}
+  .sec-head .idx{
+    position:absolute; right:0; top:-38px; font-family:var(--serif); font-weight:700;
+    font-size:clamp(5rem, 13vw, 10rem); line-height:1; color:transparent;
+    -webkit-text-stroke:1px rgba(232,227,214,.075); pointer-events:none; user-select:none;
+  }
+  .sec-head h2{
+    position:relative; font-family:var(--serif); font-weight:700; letter-spacing:.03em;
+    font-size:clamp(1.9rem, 4vw, 2.9rem); line-height:1.25; margin:10px 0 12px; color:var(--ink);
+  }
+  .sec-head h2 em{font-style:normal; color:var(--gold)}
+  .sec-head .lede{max-width:66ch; color:var(--ink-2); font-size:15px; margin:0}
+  .section{padding:92px 0; position:relative}
+  .section + .section{border-top:1px solid var(--line)}
+  .tag{
+    display:inline-flex; align-items:center; gap:5px; font-family:var(--mono); font-size:10px; line-height:1;
+    letter-spacing:.1em; padding:5px 8px; border-radius:2px; border:1px solid var(--line-2); color:var(--ink-2); vertical-align:middle;
+    white-space:nowrap;
+  }
+  .tag--canon{border-color:rgba(207,171,106,.45); color:var(--gold); background:var(--gold-soft)}
+  .tag--draft{border-color:rgba(213,158,78,.45); color:var(--amber); background:var(--amber-soft)}
+  .tag--open{border-style:dashed; color:var(--muted); background:transparent}
+  .tag--spoiler{border-color:rgba(208,76,67,.5); color:#f08a82; background:var(--red-soft)}
+  .tag--new{border-color:rgba(124,201,192,.4); color:var(--cyan); background:rgba(124,201,192,.08)}
+  .card{
+    position:relative; background:linear-gradient(180deg, rgba(255,255,255,.036), rgba(255,255,255,.012));
+    border:1px solid var(--line); border-radius:2px; padding:22px 22px 20px;
+    transition:border-color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease);
+  }
+  .card:hover{border-color:var(--line-2); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018)); transform:translateY(-2px)}
+  .card h3{font-family:var(--serif); font-size:1.3rem; margin:0 0 8px; letter-spacing:.02em; line-height:1.35}
+  .card h4{font-family:var(--serif); font-size:1.05rem; margin:18px 0 6px; color:var(--ink)}
+  .card p{margin:0 0 10px; color:var(--ink-2); font-size:14.5px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:6px 0 10px; padding-left:1.1em; color:var(--ink-2); font-size:14.5px}
+  .card li{margin:4px 0}
+  .card li::marker{color:var(--gold)}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px; line-height:1.7}
+  .mono{font-family:var(--mono)}
+  .grid{display:grid; gap:16px}
+  .g-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .g-auto{grid-template-columns:repeat(auto-fit, minmax(260px,1fr))}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:11px 18px; border-radius:2px; font-size:13px;
+    letter-spacing:.08em; border:1px solid var(--line-2); color:var(--ink); background:rgba(255,255,255,.02);
+    transition:background .25s, border-color .25s, color .25s, transform .25s;
+  }
+  .btn:hover{background:rgba(255,255,255,.07); border-color:var(--gold); color:var(--gold); transform:translateY(-1px)}
+  .btn--solid{background:var(--gold); border-color:var(--gold); color:#15120c; font-weight:600}
+  .btn--solid:hover{background:#e2c284; border-color:#e2c284; color:#15120c}
+  .btn svg{width:13px; height:13px}
+  .reveal{transition:opacity .7s var(--ease), transform .7s var(--ease)}
+  .js .reveal{opacity:0; transform:translateY(16px)}
+  .js .reveal.in{opacity:1; transform:none}
+  .flash{animation:flash 1.6s ease}
+  @keyframes flash{0%{box-shadow:0 0 0 2px var(--gold)} 100%{box-shadow:0 0 0 2px transparent}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; min-height:100vh; display:flex; align-items:center; padding:120px 0 70px; overflow:hidden}
+  .hero .wrap{position:relative; z-index:2; width:min(calc(100% - 44px), var(--maxw))}
+  .hero-bg{
+    position:absolute; right:-4vw; top:50%; transform:translateY(-50%);
+    font-family:var(--serif); font-weight:900; font-size:clamp(13rem, 31vw, 28rem); line-height:.86;
+    color:transparent; -webkit-text-stroke:1px rgba(232,227,214,.075); letter-spacing:-.03em; user-select:none; pointer-events:none;
+    writing-mode:vertical-rl; letter-spacing:.02em;
+  }
+  .hero-streak{
+    position:absolute; left:0; width:100%; top:38%; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(208,76,67,.55) 30%, rgba(208,76,67,.1) 70%, transparent);
+    transform:rotate(-8deg); z-index:1;
+  }
+  .hero-halo{position:absolute; left:-14vw; bottom:-28vh; width:62vw; height:62vw; border-radius:50%;
+    background:radial-gradient(circle, rgba(207,171,106,.12), transparent 65%); filter:blur(20px); z-index:0; pointer-events:none}
+  .hero .kicker{display:flex; align-items:center; gap:14px; margin-bottom:26px}
+  .hero .kicker::before{content:""; width:34px; height:1px; background:var(--gold)}
+  .hero h1{
+    font-family:var(--serif); font-weight:700; letter-spacing:.02em; line-height:1.08; margin:0 0 18px;
+    font-size:clamp(3.1rem, 9vw, 6.6rem);
+  }
+  .hero h1 span{display:inline; color:var(--gold); font-size:.68em; letter-spacing:.04em; margin-top:0; white-space:nowrap}
+  .hero-en{font-family:var(--mono); font-size:11.5px; letter-spacing:.36em; color:var(--muted); margin:0 0 26px}
+  .hero-lede{max-width:54ch; color:var(--ink-2); font-size:16px; line-height:1.95; margin:0 0 32px; border-left:1px solid rgba(207,171,106,.5); padding-left:18px}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:46px}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--line); padding-top:22px; max-width:960px}
+  .hero-stat{padding:0 26px; border-left:1px solid var(--line)}
+  .hero-stat:first-child{border-left:0; padding-left:0}
+  .hero-stat b{display:block; font-family:var(--serif); font-size:1.55rem; line-height:1.3; color:var(--ink); font-weight:700}
+  .hero-stat span{font-family:var(--mono); font-size:10px; letter-spacing:.18em; color:var(--muted)}
+  .hero-scroll{position:absolute; left:max(22px, calc((100vw - var(--maxw))/2)); bottom:26px; font-family:var(--mono); font-size:9.5px; letter-spacing:.32em; color:var(--faint); z-index:2; display:flex; align-items:center; gap:10px}
+  .hero-scroll::before{content:""; width:1px; height:30px; background:linear-gradient(var(--gold), transparent)}
+
+  /* ---------- overview ---------- */
+  .manifesto{border-left:2px solid var(--gold); padding:4px 0 4px 20px; margin:0 0 30px; color:var(--ink); font-family:var(--serif); font-size:clamp(1.05rem, 1.6vw, 1.28rem); line-height:1.9}
+  .manifesto small{display:block; margin-top:8px; font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--muted)}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:12px; color:var(--muted)}
+  .dir-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:18px}
+  .dir-card{
+    display:flex; flex-direction:column; gap:10px; padding:20px; border:1px solid var(--line); border-radius:2px;
+    background:rgba(255,255,255,.018); color:var(--ink); transition:border-color .25s, background .25s, transform .25s;
+  }
+  .dir-card:hover{border-color:rgba(207,171,106,.5); background:rgba(255,255,255,.045); color:var(--ink); transform:translateY(-2px)}
+  .dir-card .dn{font-family:var(--mono); font-size:10px; letter-spacing:.22em; color:var(--gold)}
+  .dir-card strong{font-family:var(--serif); font-size:1.28rem; font-weight:700; letter-spacing:.03em}
+  .dir-card p{margin:0; color:var(--muted); font-size:12.5px; line-height:1.7}
+  .dir-card .go{margin-top:auto; font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--ink-2)}
+
+  /* ---------- gods ---------- */
+  .god-grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:16px}
+  .god-card{grid-column:span 4}
+  .god-card.wide{grid-column:span 8}
+  .god-card.half{grid-column:span 6}
+  .god-card .head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px}
+  .god-card .head h3{margin:0}
+  .god-card .sub{font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--muted); margin:-3px 0 10px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
+  .chip{font-size:11.5px; padding:3px 8px; border:1px solid var(--line); border-radius:2px; color:var(--ink-2); background:rgba(255,255,255,.02)}
+  .chip.canon{border-color:rgba(207,171,106,.35); color:var(--gold)}
+  .chip.draft{border-style:dashed; color:var(--muted)}
+  .hier{display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:8px 0 4px}
+  .hier .node{
+    flex:1 1 150px; min-width:140px; padding:12px 14px; border:1px solid var(--line); border-radius:2px; background:rgba(255,255,255,.025);
+  }
+  .hier .node b{display:block; font-family:var(--serif); font-size:1rem; color:var(--ink); margin-bottom:3px}
+  .hier .node span{display:block; font-size:11.5px; color:var(--muted); line-height:1.65}
+  .hier .arrow{align-self:center; color:var(--faint); font-family:var(--mono); font-size:15px; padding:0 2px}
+  .hier .node.accent{border-color:rgba(207,171,106,.4)}
+  .hier .node.danger{border-color:rgba(208,76,67,.36)}
+  .quote-block{margin:12px 0 0; padding:14px 16px; background:rgba(255,255,255,.025); border-left:2px solid var(--line-2); color:var(--ink-2); font-size:14px; line-height:1.9}
+  .scripture{grid-column:span 12}
+  .scripture summary{cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:14px; font-family:var(--serif); font-size:1.15rem}
+  .scripture summary::-webkit-details-marker{display:none}
+  .scripture summary::after{content:"展开全文 +"; font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--gold); flex:none}
+  .scripture[open] summary::after{content:"收起 −"}
+  .scripture .verses{margin-top:16px; padding-top:16px; border-top:1px solid var(--line); columns:2; column-gap:34px}
+  .scripture .verses p{font-family:var(--serif); color:var(--ink-2); font-size:14px; line-height:2; margin:0 0 10px; break-inside:avoid; padding-left:16px; border-left:1px solid rgba(207,171,106,.25)}
+  .gods-figure{grid-column:span 5; padding:0; overflow:hidden; display:flex; flex-direction:column}
+  .gods-figure img{width:100%; height:auto; max-height:340px; object-fit:contain; background:#0b1610}
+  .gods-figure figcaption{padding:12px 16px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line); line-height:1.7}
+  .truth-callout{
+    margin-top:18px; padding:24px; border:1px solid rgba(208,76,67,.28);
+    background:linear-gradient(135deg, rgba(208,76,67,.08), rgba(255,255,255,.012) 55%); border-radius:2px;
+  }
+  .truth-callout h3{font-family:var(--serif); margin:0 0 8px; font-size:1.25rem}
+  .truth-callout p{color:var(--ink-2); font-size:14.5px; margin:0 0 8px}
+  .truth-callout p:last-child{margin:0}
+
+  /* ---------- factions ---------- */
+  .ftree{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-bottom:26px}
+  .ftree-card{--fc:var(--gold); border:1px solid var(--line); border-top:2px solid var(--fc); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.008)); padding:16px 18px 18px; border-radius:2px}
+  .ftree-card .root{font-family:var(--mono); font-size:9px; letter-spacing:.2em; color:var(--muted)}
+  .ftree-card h3{font-family:var(--serif); font-size:1.26rem; margin:4px 0 11px; line-height:1.3}
+  .fbranch{display:flex; flex-wrap:wrap; gap:7px}
+  .fbranch span{font-size:12px; line-height:1.5; padding:5px 9px; border:1px solid var(--line); border-radius:2px; color:var(--ink-2); background:rgba(0,0,0,.15)}
+  .fbranch .cur{border-color:var(--fc); color:var(--ink)}
+  .fbranch .future{border-style:dashed; color:var(--muted)}
+  .ftree-card p{margin:10px 0 0; font-size:11.5px; color:var(--muted); line-height:1.7}
+  .ftabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+  .ftab{
+    display:inline-flex; align-items:center; gap:10px; padding:11px 16px; border:1px solid var(--line);
+    background:rgba(255,255,255,.02); border-radius:2px; color:var(--ink-2); font-size:13.5px; letter-spacing:.03em;
+    transition:all .25s var(--ease);
+  }
+  .ftab .dot{width:7px; height:7px; border-radius:50%; background:var(--fc,var(--gold)); box-shadow:0 0 12px var(--fc,var(--gold))}
+  .ftab em{font-style:normal; font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:var(--muted); display:block; margin-top:1px}
+  .ftab[aria-selected="true"]{border-color:var(--fc,var(--gold)); color:var(--ink); background:rgba(255,255,255,.055)}
+  .ftab[aria-selected="true"] em{color:var(--ink-2)}
+  [data-faction-panel][hidden]{display:none}
+  .fpanel{
+    --fc:var(--gold); position:relative; border:1px solid var(--line); border-top:2px solid var(--fc);
+    background:linear-gradient(180deg, rgba(255,255,255,.032), rgba(255,255,255,.008)); padding:clamp(20px, 3vw, 38px);
+    border-radius:2px;
+  }
+  .fpanel[data-faction-panel="nexus"]{--fc:var(--red)}
+  .fpanel[data-faction-panel="silicon"]{--fc:var(--amber)}
+  .fp-top{display:grid; grid-template-columns:1.2fr .8fr; gap:26px; align-items:start; margin-bottom:22px}
+  .fp-top h3{font-family:var(--serif); font-size:clamp(1.7rem, 3vw, 2.3rem); margin:0 0 4px; line-height:1.25}
+  .fp-top .en{font-family:var(--mono); font-size:10.5px; letter-spacing:.24em; color:var(--muted); margin-bottom:14px}
+  .fp-top p{color:var(--ink-2); font-size:14.5px; margin:0 0 10px}
+  .factbox{border:1px solid var(--line); background:rgba(0,0,0,.16); padding:14px 16px; border-radius:2px}
+  .factbox dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:7px 14px; font-size:12.5px}
+  .factbox dt{color:var(--muted); white-space:nowrap; font-family:var(--mono); font-size:10px; letter-spacing:.1em; padding-top:2px}
+  .factbox dd{margin:0; color:var(--ink-2)}
+  .fpanel h4{font-family:var(--serif); font-size:1.22rem; margin:26px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); letter-spacing:.02em}
+  .fpanel h4 .tag{margin-left:8px; vertical-align:2px}
+  .chain{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:6px 0 14px}
+  .chain .step{flex:1 1 160px; padding:12px 14px; border:1px solid var(--line); background:rgba(0,0,0,.16); border-radius:2px}
+  .chain .step b{display:block; font-family:var(--serif); font-size:1.02rem; margin-bottom:3px}
+  .chain .step span{display:block; font-size:11.5px; color:var(--muted); line-height:1.65}
+  .chain .arr{align-self:center; color:var(--faint); font-family:var(--mono)}
+  .quote-line{margin:14px 0; padding:12px 16px; border-left:2px solid var(--fc); background:rgba(255,255,255,.025); color:var(--ink); font-family:var(--serif); font-size:1rem; line-height:1.85}
+  .quote-line small{display:block; margin-top:5px; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--muted)}
+  .two-col{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px}
+  .three-col{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+  .mini{border:1px solid var(--line); background:rgba(0,0,0,.14); padding:16px; border-radius:2px}
+  .mini h5{font-family:var(--serif); font-size:1.05rem; margin:0 0 6px; color:var(--ink)}
+  .mini p{font-size:13px; color:var(--ink-2); margin:0 0 6px; line-height:1.75}
+  .mini p:last-child{margin:0}
+  .list-clean{list-style:none; margin:0; padding:0}
+  .list-clean li{position:relative; padding:5px 0 5px 16px; font-size:13.5px; color:var(--ink-2); line-height:1.75; border-bottom:1px dashed rgba(232,227,214,.06)}
+  .list-clean li:last-child{border-bottom:0}
+  .list-clean li::before{content:""; position:absolute; left:0; top:14px; width:5px; height:1px; background:var(--fc,var(--gold))}
+  .unit-mini{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:8px 0 4px}
+  .um{border:1px solid var(--line); background:rgba(0,0,0,.16); padding:10px 10px; border-radius:2px; font-size:11.5px; color:var(--ink-2); line-height:1.55}
+  .um b{display:block; font-family:var(--serif); font-size:13.5px; color:var(--ink); margin-bottom:2px}
+  .hero-card{border:1px solid rgba(207,171,106,.32); background:linear-gradient(135deg, rgba(207,171,106,.075), rgba(255,255,255,.012)); padding:18px 20px; border-radius:2px}
+  .hero-card h5{font-family:var(--serif); font-size:1.35rem; margin:0 0 2px}
+  .hero-card .ep{font-family:var(--mono); font-size:10px; letter-spacing:.18em; color:var(--gold); margin-bottom:10px}
+  details.more{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px}
+  details.more summary{cursor:pointer; list-style:none; font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--gold)}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:" +"}
+  details.more[open] summary::after{content:" −"}
+  details.more .inner{padding-top:10px}
+
+  /* ---------- units ---------- */
+  .filterbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:22px}
+  .fbtn{padding:8px 13px; border:1px solid var(--line); background:transparent; color:var(--ink-2); border-radius:2px; font-size:12px; letter-spacing:.05em; transition:all .22s}
+  .fbtn:hover{border-color:var(--line-2); color:var(--ink)}
+  .fbtn.active{background:var(--gold); border-color:var(--gold); color:#141109; font-weight:600}
+  .fcount{margin-left:auto; font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--muted)}
+  .unit-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(255px, 1fr)); gap:14px}
+  .unit-card{--uc:var(--gold); position:relative; border:1px solid var(--line); border-radius:2px; padding:16px 16px 14px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); transition:border-color .25s, transform .25s}
+  .unit-card::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:2px; background:var(--uc); opacity:.75}
+  .unit-card[data-faction="nexus"],.unit-card[data-faction="lab"]{--uc:var(--red)}
+  .unit-card[data-faction="hero"]{--uc:var(--violet)}
+  .unit-card:hover{border-color:var(--line-2); transform:translateY(-2px)}
+  .unit-card[hidden]{display:none}
+  .unit-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px}
+  .unit-top h3{font-family:var(--serif); font-size:1.17rem; margin:0; line-height:1.35}
+  .tier{font-family:var(--mono); font-size:10px; letter-spacing:.08em; padding:3px 6px; border:1px solid var(--line); border-radius:2px; color:var(--ink-2); flex:none}
+  .unit-en{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--muted); margin-bottom:10px}
+  .unit-role{font-size:12.5px; color:var(--ink-2); margin:0 0 10px; line-height:1.65; min-height:2.9em}
+  .ugrid{display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; margin:0 0 10px; font-size:11.5px}
+  .ugrid div{display:flex; justify-content:space-between; gap:8px; border-bottom:1px dashed rgba(232,227,214,.07); padding:2px 0}
+  .ugrid dt{color:var(--muted); margin:0; white-space:nowrap}
+  .ugrid dd{margin:0; color:var(--ink-2); text-align:right}
+  .uskill{font-size:12px; color:var(--ink-2); border-top:1px solid var(--line); padding-top:9px; line-height:1.65}
+  .uskill b{color:var(--ink); font-weight:600}
+  .note-line{font-size:12px; color:var(--muted); margin-top:14px; line-height:1.8}
+
+  /* ---------- vehicles ---------- */
+  .draft-banner{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:13px 16px; border:1px dashed rgba(213,158,78,.45); background:var(--amber-soft); border-radius:2px; font-size:12.5px; color:var(--ink-2); margin-bottom:22px}
+  .draft-banner b{color:var(--amber); font-family:var(--mono); font-size:10px; letter-spacing:.15em}
+  .veh-wrap{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .vpanel{border:1px solid var(--line); border-radius:2px; overflow:hidden; background:rgba(255,255,255,.015)}
+  .vhead{padding:18px 20px 14px; border-bottom:1px solid var(--line); border-top:2px solid var(--fc,var(--gold)); background:rgba(0,0,0,.16)}
+  .vhead .en{font-family:var(--mono); font-size:9.5px; letter-spacing:.2em; color:var(--muted); margin-bottom:4px}
+  .vhead h3{font-family:var(--serif); font-size:1.42rem; margin:0}
+  .vpanel.nexus{--fc:var(--red)}
+  .vpanel.silicon{--fc:var(--amber)}
+  .vtable{width:100%; border-collapse:collapse; font-size:12.5px}
+  .vtable th{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--muted); font-weight:400; text-align:left; padding:10px 14px; border-bottom:1px solid var(--line)}
+  .vtable td{padding:10px 14px; border-bottom:1px dashed rgba(232,227,214,.07); vertical-align:top; color:var(--ink-2)}
+  .vtable tr:last-child td{border-bottom:0}
+  .vname{font-family:var(--serif); font-size:1rem; color:var(--ink); white-space:nowrap}
+  .vname small{display:block; font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:var(--muted); margin-top:1px}
+  .vtype{color:var(--ink-2)}
+  .vstate{white-space:nowrap; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em}
+  .vstate.live{color:var(--gold)}
+  .vstate.concept{color:var(--muted)}
+  .vfoot{padding:12px 20px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted); line-height:1.75}
+  .veh-note{margin-top:16px; font-size:12px; color:var(--muted); line-height:1.8}
+
+  /* ---------- story ---------- */
+  .spoiler-banner{display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:13px 16px; border:1px solid rgba(208,76,67,.34); background:var(--red-soft); border-radius:2px; margin-bottom:24px; color:var(--ink-2); font-size:13px}
+  .spoiler-banner strong{color:#f1948d; font-family:var(--mono); font-size:10px; letter-spacing:.16em}
+  .spoiler-banner .tag{margin-left:auto}
+  .where-box{border:1px solid var(--line); background:linear-gradient(135deg, rgba(207,171,106,.08), rgba(255,255,255,.012)); padding:20px 22px; border-radius:2px; margin-bottom:26px}
+  .where-box h3{font-family:var(--serif); font-size:1.3rem; margin:0 0 6px}
+  .where-box p{font-size:14px; color:var(--ink-2); margin:0 0 6px}
+  .where-box p:last-child{margin:0}
+  .story-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start}
+  .story-col h3{font-family:var(--serif); font-size:1.3rem; margin:0 0 4px; letter-spacing:.02em}
+  .story-col .sub{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; color:var(--muted); margin-bottom:16px}
+  .timeline{position:relative; margin:0; padding:0; list-style:none}
+  .timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--gold), rgba(207,171,106,.15))}
+  .tl-item{position:relative; padding:0 0 18px 28px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:""; position:absolute; left:1px; top:8px; width:9px; height:9px; border-radius:50%; border:1px solid var(--gold); background:var(--bg); box-shadow:0 0 0 3px rgba(207,171,106,.12)}
+  .tl-item h4{font-family:var(--serif); font-size:1.03rem; margin:0 0 3px; color:var(--ink); line-height:1.5}
+  .tl-item .tl-tag{font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:var(--gold); display:block; margin-bottom:2px}
+  .tl-item p{font-size:13px; color:var(--ink-2); margin:0; line-height:1.78}
+  .timeline.red::before{background:linear-gradient(var(--red), rgba(208,76,67,.15))}
+  .timeline.red .tl-item::before{border-color:var(--red); box-shadow:0 0 0 3px rgba(208,76,67,.12)}
+  .timeline.red .tl-item .tl-tag{color:#e47d75}
+  .cast-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; margin-top:14px}
+  .cast-card{border:1px solid var(--line); background:rgba(255,255,255,.022); padding:14px 15px; border-radius:2px; transition:border-color .25s, transform .25s}
+  .cast-card:hover{border-color:var(--line-2); transform:translateY(-2px)}
+  .cast-card h4{font-family:var(--serif); font-size:1.05rem; margin:0 0 2px}
+  .cast-card .role{font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:var(--gold); margin-bottom:6px}
+  .cast-card p{font-size:12px; color:var(--ink-2); margin:0; line-height:1.7}
+  .cast-card p + p{margin-top:5px}
+  .power-list{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:8px 18px; margin:10px 0 0; padding:0; list-style:none}
+  .power-list li{font-size:12.5px; color:var(--ink-2); padding-left:12px; position:relative; line-height:1.7}
+  .power-list li::before{content:""; position:absolute; left:0; top:11px; width:4px; height:4px; background:var(--gold); transform:rotate(45deg)}
+  .hero-rule{font-family:var(--serif); color:var(--ink); font-size:1.02rem; text-align:center; padding:26px 10px 0; letter-spacing:.06em}
+  .hero-rule span{color:var(--gold)}
+
+  /* ---------- pending ---------- */
+  .pend-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(255px,1fr)); gap:14px}
+  .pend-card{padding:18px; border:1px dashed var(--line-2); border-radius:2px; background:rgba(255,255,255,.016)}
+  .pend-card h3{font-family:var(--serif); font-size:1.08rem; margin:0 0 8px; display:flex; justify-content:space-between; gap:10px; align-items:center}
+  .pend-card ul{padding-left:1.05em; margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.8}
+  .pend-card li{margin:3px 0}
+  .pend-card li::marker{color:var(--muted)}
+  .src-strip{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:20px; font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--faint)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line); padding:34px 0 42px; margin-top:20px}
+  .foot-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px}
+  .foot-in p{margin:0; font-size:11.5px; color:var(--muted); line-height:1.8}
+  .foot-in .mono{color:var(--faint); font-size:10px; letter-spacing:.14em}
+  .to-top{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10px; letter-spacing:.15em; color:var(--muted); background:transparent; border:0; padding:6px 0}
+  .to-top:hover{color:var(--gold)}
+
+  /* ---------- search ---------- */
+  .search-overlay{position:fixed; inset:0; z-index:120; background:rgba(4,5,7,.78); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:9vh 18px 20px; overflow:auto}
+  .search-overlay[hidden]{display:none}
+  .search-panel{width:min(680px, 100%); margin:0 auto; border:1px solid var(--line-2); background:var(--panel); border-radius:3px; box-shadow:0 30px 90px rgba(0,0,0,.6); overflow:hidden}
+  .search-row{display:flex; align-items:center; gap:12px; padding:15px 18px; border-bottom:1px solid var(--line)}
+  .search-row svg{width:17px; height:17px; color:var(--gold); flex:none}
+  .search-row input{flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:16px}
+  .search-row input::placeholder{color:var(--faint)}
+  .search-row kbd{font-family:var(--mono); font-size:9.5px; border:1px solid var(--line); border-radius:2px; padding:2px 6px; color:var(--muted)}
+  .search-results{max-height:56vh; overflow:auto; padding:8px}
+  .sr-empty{padding:22px 14px; color:var(--muted); font-size:13px; text-align:center}
+  .sr-item{display:block; width:100%; text-align:left; background:transparent; border:0; border-radius:2px; padding:11px 12px; transition:background .18s}
+  .sr-item:hover,.sr-item:focus{background:rgba(255,255,255,.055); outline:none}
+  .sr-item b{display:block; font-family:var(--serif); font-size:1rem; color:var(--ink); margin-bottom:2px}
+  .sr-item span{display:block; font-size:11.5px; color:var(--muted); line-height:1.65; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .sr-item mark{background:rgba(207,171,106,.28); color:var(--ink); padding:0 1px}
+  .sr-foot{padding:9px 16px; border-top:1px solid var(--line); font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--faint); display:flex; justify-content:space-between; gap:10px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px){
+    .topbar{gap:14px; padding:0 18px}
+    .mainnav{
+      position:fixed; left:0; right:0; top:68px; bottom:auto; display:flex; flex-direction:column; align-items:stretch; gap:0;
+      background:rgba(8,9,11,.97); border-bottom:1px solid var(--line); padding:8px 12px 14px;
+      transform:translateY(-12px); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; backdrop-filter:blur(16px);
+    }
+    .mainnav.open{opacity:1; transform:none; pointer-events:auto}
+    .mainnav a{padding:12px 10px; font-size:14.5px; border-bottom:1px solid rgba(232,227,214,.06)}
+    .mainnav a:last-child{border-bottom:0}
+    .mainnav a.active::after{display:none}
+    .menu-btn{display:block}
+    .search-btn span, .search-btn kbd{display:none}
+    .search-btn{padding:0 10px}
+    .god-card, .god-card.wide, .god-card.half, .gods-figure{grid-column:span 6}
+    .scripture{grid-column:span 12}
+    .fp-top{grid-template-columns:1fr}
+    .story-grid{grid-template-columns:1fr}
+    .veh-wrap{grid-template-columns:1fr}
+    .ftree{grid-template-columns:1fr}
+    .scripture .verses{columns:1}
+  }
+  @media (max-width: 720px){
+    .section{padding:68px 0}
+    .hero{padding:108px 0 64px}
+    .hero-stat{padding:0 16px}
+    .hero-stat b{font-size:1.3rem}
+    .hero-stats{gap:10px 0}
+    .dir-grid{grid-template-columns:1fr 1fr}
+    .g-2,.g-3,.two-col,.three-col{grid-template-columns:1fr}
+    .god-card, .god-card.wide, .god-card.half, .gods-figure{grid-column:span 12}
+    .unit-mini{grid-template-columns:1fr 1fr}
+    .veh-wrap{grid-template-columns:1fr}
+    .vtable th, .vtable td{padding:9px 9px}
+    .vname{font-size:.92rem; white-space:normal}
+    .fcount{margin-left:0; width:100%}
+    .brand-text{font-size:13.5px}
+    .brand-text small{font-size:8px; letter-spacing:.15em}
+    .fp-top h3{font-size:1.55rem}
+    .hero-bg{opacity:.55; right:-18vw}
+  }
+  @media (max-width: 460px){
+    .dir-grid{grid-template-columns:1fr}
+    .hero-stat{padding:0 14px}
+    .hero-stat b{font-size:1.15rem}
+    .search-overlay{padding-top:76px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important; animation:none !important}
+    .js .reveal{opacity:1; transform:none}
+  }
+</style>
+<link rel="canonical" href="https://bosscall.github.io/trenches-conflict/world.html">
+<style>
+#spoilers>summary{padding:1.2rem;border:1px solid #aa5f52;cursor:pointer;background:#381e1c;color:#ffe0c6;font-weight:600;margin-bottom:1.4rem}
+#spoilers:not([open]) .close-story,#spoilers[open] .open-story{display:none}
+#spoilers .reveal{opacity:1;transform:none}
+#spoilers .tag{margin:0 .75rem 0 .25rem}
+footer a{color:var(--gold)}
+@media(max-width:620px){#spoilers>summary{padding:.95rem .4rem;font-size:.92rem}#spoilers .tag{margin:0 .2rem}}
+</style></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="index.html" aria-label="返回终断官网">
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M20 2 36 11v18L20 38 4 29V11L20 2Z" stroke="#cfab6a" stroke-width="1.1"/>
+      <path d="M20 8 30 13.5v13L20 32 10 26.5v-13L20 8Z" stroke="rgba(232,227,214,.32)" stroke-width=".8"/>
+      <path d="M20 8v24M10 13.5l20 13M30 13.5l-20 13" stroke="rgba(208,76,67,.6)" stroke-width=".7"/>
+      <circle cx="20" cy="20" r="2" fill="#cfab6a"/>
+    </svg>
+    <span class="brand-text">终断官网<small>WORLD ARCHIVE · 世界观档案</small></span>
+  </a>
+  <nav class="mainnav" id="mainnav" aria-label="主导航">
+    <a href="#overview">总览</a>
+    <a href="#gods">神代</a>
+    <a href="#factions">阵营</a>
+    <a href="#units">单位</a>
+    <a href="#vehicles">载具</a>
+    <a href="#story">剧情</a>
+  </nav>
+  <div class="tools">
+    <button class="search-btn" id="searchOpen" type="button" aria-label="搜索档案">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <span>搜索</span><kbd>/</kbd>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航" aria-controls="mainnav" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+
+  <section class="hero" id="home">
+    <div class="hero-halo" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">终断</div>
+    <div class="hero-streak" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="kicker">MADNESS:TFE · WORLD ARCHIVE</div>
+      <h1>终断<span>：大联合军</span></h1>
+      <p class="hero-en">THE FINAL END : NEXUS CORE</p>
+      <p class="hero-lede">内华达世界观的公开档案。造物主、天神与神王，机构与大联合军，以及误入矿区的硅巢。这里收录已经定下的设定，也标出尚在构思的草案。</p>
+      <div class="hero-actions">
+        <a class="btn btn--solid" href="#overview">进入档案
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn" href="#story">主线剧情（含剧透）</a>
+        <button class="btn" id="copyLink" type="button">复制本页链接</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>03</b><span>FACTIONS · 三个阵营</span></div>
+        <div class="hero-stat"><b>18 + 2</b><span>UNITS &amp; HEROES · 常规兵种＋英雄</span></div>
+        <div class="hero-stat"><b>8</b><span>AAHW UNITS · 机构常规兵种</span></div>
+        <div class="hero-stat"><b>TFE</b><span>THE FINAL END</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">SCROLL</div>
+  </section>
+
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="idx" aria-hidden="true">00</span>
+        <div class="kicker">OVERVIEW · 档案导览</div>
+        <h2>先看世界，再分清 <em>定论与草案</em></h2>
+        <p class="lede">从神代到内华达战争，已定设定与草案分开标注。主线剧情默认收起。</p>
+      </div>
+
+      <blockquote class="manifesto reveal">
+        「造物主是主人，天神们是管家，机构是这个大 house 里的女仆、男佣；外星人纯属外来因素——相当于你的别墅里出现了蟑螂。」
+        <small>内华达的秩序</small>
+      </blockquote>
+
+      <div class="grid g-2 reveal" style="margin-bottom:16px">
+        <article class="card">
+          <h3>世界底子 <span class="tag tag--canon">已定</span></h3>
+          <p>内华达世界，底子是《MADNESS: Project Nexus》体系中的坐标——机构 <b>A.A.H.W.</b> 与 <b>Nexus Core</b>。在此之上构筑《终断》的世界观，原著细节不自动继承。</p>
+        </article>
+        <article class="card">
+          <h3>游戏在主线中的位置 <span class="tag tag--canon">已定</span></h3>
+          <p><b>游戏本体是前传</b>：世界联军成立之前，大联合军刚刚发起统一世界的战争，<b>福布斯尚未登神</b>。</p>
+        </article>
+      </div>
+
+      <div class="legend reveal" aria-label="标签图例">
+        <span>档案状态：</span>
+        <span class="tag tag--canon">已定</span>
+        <span class="tag tag--draft">草案 · 待确认</span>
+        <span class="tag tag--new">增补</span>
+        <span class="tag tag--spoiler">剧透</span>
+      </div>
+
+      <div class="dir-grid reveal">
+        <a class="dir-card" href="#gods"><span class="dn">01 / THE GODS</span><strong>神代 · 天神与神王</strong><p>创世主、经文、艾迪特、禁欲与消散、法则之力、白太阳。</p><span class="go">进入</span></a>
+        <a class="dir-card" href="#factions"><span class="dn">02 / FACTIONS</span><strong>阵营</strong><p>机构 A.A.H.W.、大联合军 Nexus Core、第三阵营硅巢。</p><span class="go">进入</span></a>
+        <a class="dir-card" href="#units"><span class="dn">03 / ROSTER</span><strong>单位档案</strong><p>当前 18 个常规兵种与 2 名英雄的头像级速查：阶段、武器、技能。</p><span class="go">进入</span></a>
+        <a class="dir-card" href="#vehicles"><span class="dn">04 / VEHICLES</span><strong>载具名册（草案）</strong><p>两边 T2–T4 的现役车型与构想，命名仍在迭代。</p><span class="go">进入</span></a>
+        <a class="dir-card" href="#story"><span class="dn">05 / STORY</span><strong>剧情 · 大联合军</strong><p>从福布斯的前史到终局。<span class="tag tag--spoiler">剧透</span></p><span class="go">进入</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="gods">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="idx" aria-hidden="true">01</span>
+        <div class="kicker">THE GODS · 神代档案</div>
+        <h2>天神、神王，与 <em>不干涉的真相</em></h2>
+        <p class="lede">内华达的众神并非凭空而生。他们曾经是人，也会堕落、消散；唯一留在世上的古老天神，成了新天神们的神王。</p>
+      </div>
+
+      <div class="god-grid">
+        <article class="card god-card half reveal">
+          <div class="head"><h3>创世主 · 父神</h3><span class="tag tag--canon">已定</span></div>
+          <p class="sub">THE CREATOR / THE FATHER</p>
+          <p>父神就是<b>创世主</b>；这也是以前内华达人对「始祖天神」的叫法，天神们称创世主为「父神」。</p>
+          <p>世界诞生之初，生命已遍布大地，除<b>世界正中的一棵枯树</b>外世上无物。生灵漫无目的，父神也未曾给予指引。</p>
+          <div class="chips"><span class="chip canon">创世主</span><span class="chip canon">父神</span><span class="chip">纯白空间 · 造物主</span></div>
+        </article>
+
+        <article class="card god-card half reveal">
+          <div class="head"><h3>神王 · 艾迪特</h3><span class="tag tag--canon">已定</span></div>
+          <p class="sub">THE GOD-KING AIDITE</p>
+          <p><b>红色的天神</b>，最后一个没有选择消散的古老天神。他资历最老，自然而然成为新天神们的<b>神王</b>。</p>
+          <p>他在始祖天神里最多只算<b>平平无奇</b>；自知与那些始祖天神相比平平无奇，所以打算<b>自己守住远古天神们的秩序</b>。作为唯一在世的远古天神，<b>一人代表着全部远古天神</b>。</p>
+          <div class="chips"><span class="chip canon">红色 · 可能代表权威</span><span class="chip canon">不干涉的执行者</span><span class="chip canon">独守旧秩序</span></div>
+        </article>
+
+        <article class="card god-card wide reveal">
+          <div class="head"><h3>天神的来源、名讳与数目</h3><span class="tag tag--canon">已定</span></div>
+          <p class="sub">MORTALS ASCENDED</p>
+          <p><b>天神也是人变的。</b>经文里被赐予足以「改天换日」之力的进步者与佼佼者，本是凡人。后来，天神也可以<b>选中自己看上的凡人，分神力让他们飞升</b>。</p>
+          <p><b>总数</b>：一般定为<b>几百个</b>。<b>名讳分层</b>：比较老的古天神多以<b>神话</b>作名；新天神多以<b>哲理词</b>作名。</p>
+          <div class="two-col" style="margin-top:12px">
+            <div class="mini">
+              <h5>古天神 · 神话名</h5>
+              <p><b>普罗米修斯</b>（＝白天神）· <b>阿萨托斯</b> · <b>艾迪特</b></p>
+              <p class="small muted"><span class="tag tag--draft">草案</span> 候选名：卡俄斯、克洛诺斯、倪克斯、厄瑞玻斯。</p>
+            </div>
+            <div class="mini">
+              <h5>新天神 · 哲理词</h5>
+              <p>已给：<b>事在人为</b></p>
+              <p class="small muted"><span class="tag tag--draft">草案</span> 候选名：知行合一 / 返璞归真 / 见微知著 / 物极必反 / 否极泰来 / 厚德载物 / 慎独。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card god-card half reveal">
+          <div class="head"><h3>禁欲与堕落</h3><span class="tag tag--canon">已定</span></div>
+          <p class="sub">THE FALL</p>
+          <p>随着时间推移，<b>有些天神做不到一直禁欲</b>，就会变成<b>恶魔</b>——即经文中「恶魔、被放逐者，不再是天神的一员」。</p>
+          <p>这群堕落天神被其余天神击溃，却无法被彻底抹除，于是被<b>放逐到边界</b>，剥夺肉身、设下大阵永世囚禁折磨。他们在凡间「散播混乱与不洁」。</p>
+        </article>
+
+        <article class="card god-card half reveal">
+          <div class="head"><h3>消散与退场</h3><span class="tag tag--canon">已定</span></div>
+          <p class="sub">FADING</p>
+          <p>远古天神先后离场：有些天使选择<b>把神力交给别人</b>，然后自己<b>自愿消散</b>；也有些天神<b>直接消散</b>。</p>
+          <p>最后只剩下红色的艾迪特。后来他成了新天神们的王，也是神代唯一的旧秩序。</p>
+        </article>
+
+        <article class="card god-card wide reveal">
+          <div class="head"><h3>法则之力与升神器具</h3><span class="tag tag--draft">设定摘要</span></div>
+          <p class="sub">LAW POWER &amp; ASCENSION</p>
+          <p><b>法则之力</b>（神力）是衡量天神尊卑与实力的标准；强大者可改天换日、扭曲现实。施展神力会消耗它，也可以吸收物质或生命补充。</p>
+          <div class="two-col">
+            <div class="mini">
+              <h5>成神两途</h5>
+              <p>年长天神把法则之力注入选中的凡人体内；或靠<b>升神器具</b>——昂贵的外部装置，以算力把凡人推过阈值。</p>
+              <p>但「非自然规律」的强大存在一旦被<b>至高天</b>察觉，会被<b>诸天众神</b>无情毁灭，无一例外。</p>
+            </div>
+            <div class="mini">
+              <h5>古老诺言 · 计算</h5>
+              <p>遵从古老诺言的天神只在<b>特定的花园</b>补充法则之力；被驱逐的恶魔则无情掠夺。</p>
+              <p>父神也留了另一条路：凡人把数字跃于镜面，借数据流与父神的底层逻辑共鸣，再用书管连接生命表皮——<b>【计算】</b>。</p>
+            </div>
+          </div>
+        </article>
+
+        <figure class="card gods-figure reveal">
+          <img src="assets/gods_reference.png" alt="天神群像参考图：绿底群像剪影" loading="lazy">
+          <figcaption>天神群像参考。黑圆带黄光、白帽白衣持杯、红黑火焰红环、悬浮灰白圆头、深蓝与暗蓝裂纹头等造型，名讳对应未标。</figcaption>
+        </figure>
+
+        <article class="card god-card wide reveal" style="grid-column:span 7">
+          <div class="head"><h3>枯树、苍穹之鼎与白太阳</h3><span class="tag tag--canon">已定</span></div>
+          <p class="sub">THE DEAD TREE &amp; THE WHITE SUN</p>
+          <p><b>世界正中央的枯树</b>，就在世界中央。后世建造的城市<b>「苍穹之鼎」</b>（简称<b>苍城</b>）围绕着它，建起一座<b>冲天信标</b>。</p>
+          <p>枯树能<b>召唤并升起「白太阳」，再召唤创世主</b>。白太阳升起之时，就是天神们无法解决世界危机之日。而上万年来，白太阳从未升起过——天神能解决几乎所有事，也不屑于升起它。</p>
+          <p class="small" style="color:var(--ink-2)">苍城中央的<b>信标光柱</b>由天神以<b>法则之力</b>维持，为机构提供近乎无限的能源。</p>
+        </article>
+
+        <details class="card scripture reveal">
+          <summary>天神背景经文 · 原文照录</summary>
+          <div class="verses">
+            <p>在世界诞生之初，生命已遍布大地</p>
+            <p>只是那时，除世界正中的那棵枯树外，世上无物</p>
+            <p>仅有我们这些活物漫无目之去四处奔波，去追寻存在的意义</p>
+            <p>始作俑者，我等的父神也未曾给予指引</p>
+            <p>但些许生命中的进步者，佼佼者。被牠察觉，随即，他们便被赐于了在现有世界法则基础上足以改天换日的伟大力量</p>
+            <p>接着，世界便在他们那无穷智慧下诞出生机。他们发明了色彩，广袤无垠的绿洲湖泊将我们单调的灰色荒原填满</p>
+            <p>他们教导我们文字，情感。使我们开口说话，写字；并开始感受身边的一切带来的感觉</p>
+            <p>为我们带来了这些后，他们便大手一挥将云层抹上天际。这些散发着强光的神灵，父神的代言人从此便在云端之上关注着地面的一举一动</p>
+            <p>就如同父亲对待般孩子般</p>
+            <p>他们称我们为人，我们称他们为天神</p>
+            <p>万年前，伟大的始祖天神为大地带来了亘古永恒的秩序</p>
+            <p>一切都在向好发展，我们无需再对如此完美的世界加以干涉。在现有秩序被颠覆之前，任何干涉的举动都将是对秩序的一种破坏。我们严令禁止此种行为</p>
+            <p>直到我们之中有人背叛了父神和他的兄弟姐妹。他们不愿在永恒中光荣的奉献自己，而是沦为了凡欲的奴隶</p>
+            <p>他们是恶魔，是被放逐者，不再是天神的一员</p>
+            <p>他们屈服于自己肮脏的俗心，在凡间肆意妄为，引发灾难和混乱</p>
+            <p>他们烘烤大地，屠戮生灵，摧毁城市，散播混乱与不洁</p>
+            <p>我等父神儿女，秩序之拥护者决不允许此事发生蔓延。于是，在天恩浩荡之下，这些暴戾的恶灵和他们那肮脏的仆从尽数在诸神之伟力面前湮灭</p>
+            <p>诸神无法彻底将他们的存在抹除于世，便将其尽数放逐至边界。剥夺其肉身，设下大阵将其永远囚禁至此永远折磨</p>
+            <p>直至万年后，随着凡人的野心，力量和知识不断积累增长，他们开始以各种亵渎的手段试图与这些强大的魔神取得联系。意图卷土重来，用他们那令人胆寒的邪恶力量亵渎父神留给我们的世界</p>
+            <p>我等将永远警惕...他们不会有机可乘</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="truth-callout reveal">
+        <h3>「不干涉」的真相 <span class="tag tag--canon">已定</span></h3>
+        <p>目前天神<b>不能亲自出手干涉下方</b>。但远古天神其实没有这条规矩——是<b>艾迪特</b>想守住远古天神已经做好的世界、不让别的天神乱搞，才定下的禁令。</p>
+        <p>实际并非如此：<b>天神介入反而会让世界变得更好。</b>艾迪特有时会悄悄让<b>机构</b>去做他想让机构做的事；其他天神则暗中扶持凡人势力，达成各自目的。</p>
+        <p class="small muted" style="margin-bottom:0">但没有任何天神扶持大联合军（NC）。</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="factions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="idx" aria-hidden="true">02</span>
+        <div class="kicker">FACTIONS · 阵营档案</div>
+        <h2>一个合法秩序，一支 <em>反抗大军</em>，一窝 <em>矿虫</em></h2>
+        <p class="lede">机构是造物主宅邸里的女仆与男佣，大联合军是要掀桌的人，硅巢只是被丢进别墅的蟑螂——而它们以为自己只是来采矿的。</p>
+      </div>
+
+      <div class="ftree reveal" aria-label="阵营树">
+        <article class="ftree-card" style="--fc:var(--gold)">
+          <div class="root">FAMILY 01 · 母阵营</div>
+          <h3>机构 / AAHW</h3>
+          <div class="fbranch"><span class="cur">当前 · ATP 快速反应旅</span><span class="future">后续 · 最后警备旅</span></div>
+          <p>当前游戏里的「机构」就是它的 ATP 快速反应旅。</p>
+        </article>
+        <article class="ftree-card" style="--fc:var(--red)">
+          <div class="root">FAMILY 02 · 母阵营</div>
+          <h3>大联合军</h3>
+          <div class="fbranch"><span class="cur">当前 · 主力部队</span><span class="future">后续 · 冲锋队</span><span class="future">后续 · 暴乱实体</span></div>
+          <p>当前游戏里的「大联合军」是其主力部队。</p>
+        </article>
+        <article class="ftree-card" style="--fc:var(--amber)">
+          <div class="root">FAMILY 03 · 母阵营</div>
+          <h3>天外旅客</h3>
+          <div class="fbranch"><span class="cur">当前 · 硅巢</span><span class="future">兄弟 · 异界人（日后出）</span></div>
+          <p>硅巢的兄弟阵营叫异界人，两者同属天外旅客。</p>
+        </article>
+      </div>
+
+      <div class="ftabs reveal" role="tablist" aria-label="阵营切换">
+        <button class="ftab" type="button" role="tab" id="tab-aahw" aria-controls="panel-aahw" aria-selected="true" data-faction-tab="aahw" style="--fc:var(--gold)">
+          <span class="dot"></span><span>机构 <em>AAHW</em></span>
+        </button>
+        <button class="ftab" type="button" role="tab" id="tab-nexus" aria-controls="panel-nexus" aria-selected="false" data-faction-tab="nexus" style="--fc:var(--red)">
+          <span class="dot"></span><span>大联合军 <em>NEXUS CORE</em></span>
+        </button>
+        <button class="ftab" type="button" role="tab" id="tab-silicon" aria-controls="panel-silicon" aria-selected="false" data-faction-tab="silicon" style="--fc:var(--amber)">
+          <span class="dot"></span><span>硅巢 <em>SILICON NEST</em></span>
+        </button>
+      </div>
+
+
+      <div class="fpanel" data-faction-panel="aahw" id="panel-aahw" role="tabpanel" aria-labelledby="tab-aahw">
+        <div class="fp-top">
+          <div>
+            <h3>机构 / A.A.H.W. · ATP 快速反应旅</h3>
+            <p class="en">AAHW · ATP RAPID RESPONSE BRIGADE</p>
+            <p>世界上第一个、也是唯一一个合法的组织。由天神们成立，是名副其实的<b>世界警察</b>，负责维护内华达世界的安全；往往带着一些神秘色彩。</p>
+            <p>对待他们眼中的「不洁」非常偏执且残暴。每个内华达人都必须纯洁无瑕，他们称呼其他敌人为<b>「不洁者」「反叛者」</b>。</p>
+            <div class="chips">
+              <span class="chip canon">最高合法权</span><span class="chip canon">世界警察</span><span class="chip canon">附庸天神与神王</span><span class="chip canon">最偏执的「除虫人」</span>
+            </div>
+          </div>
+          <aside class="factbox">
+            <dl>
+              <dt>编制</dt><dd>母阵营＝机构（AAHW）；当前＝ATP 快速反应旅；后续子阵营＝最后警备旅。</dd>
+              <dt>合法</dt><dd>只有机构由天神们成立，是世界第一个组织，拥有最高合法权。NC 等一律是「第三方组织」。</dd>
+              <dt>类比</dt><dd>若天使降临梵蒂冈并封其为天国，梵蒂冈就是上帝认证的第一国度，其余国家只是第三方国度。</dd>
+              <dt>执法</dt><dd>1337（＝特工＝1337特工）负责执法、管理与监督；名字源自世界上第一批 1337 名执法者，暗含「官方执法者」。</dd>
+              <dt>军备</dt><dd>只有机构能量产半机械仿生士兵（ATP 系列）；平时常备约上万人，战时成批建造。产多则维护负担沉重，且 ATP 无法自行维护（占地）；历史上并非没有出现过 ATP 失控事件。</dd>
+              <dt>苍城</dt><dd>苍穹之鼎（简称苍城）的中央信标光柱由天神以法则之力维持，带来近乎无限的能源；机构物资长期过剩，瓶颈在储存能力。</dd>
+              <dt>对阵硅巢</dt><dd>知道它们在采矿、也知道其他组织「上供」，但不知道这些外星生物从哪来、到底想干嘛。只有机构主动去揍它们。</dd>
+            </dl>
+          </aside>
+        </div>
+
+        <h4>教条：说脏话不再是死罪 <span class="tag tag--canon">已定</span></h4>
+        <div class="quote-line">
+          「骂人＝泼脏水。给敌人泼脏水是职责、受鼓励，越脏越好；给自己人泼脏水是罪过。」
+        </div>
+        <div class="two-col">
+          <div class="mini">
+            <h5>对内 · 审判与日常</h5>
+            <ul class="list-clean">
+              <li>机构会给工作人员<b>简单的教育</b>：他们是世界警察、服务天神、维护世界稳定，是绝对正义的。</li>
+              <li>他们知道神王的存在，但<b>大部分人并不知道神王叫什么</b>；对天神几乎言听计从。</li>
+              <li>艾迪特让机构做事，往往<b>以整个天神的名义下达</b>；机构非常知情，<b>知情到神王的每一句话</b>。</li>
+              <li>审判与净化形式很多，往往是<b>公开审理与皮肉之苦</b>；<b>除虫＝直接杀灭</b>，由 1337 负责。</li>
+              <li>说脏话不再算死罪；对己方的秽语按罪过／失检，走告解、净化、受罚赎罪。</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h5>教条样本（草案）</h5>
+            <ul class="list-clean">
+              <li>洁净者不辩。辩者已有二心。</li>
+              <li>脏话是泼脏水。泼向不洁者，是职责，越脏越好；泼向自己人，一滴也是罪过。</li>
+              <li>不洁者不是敌人，是污渍本身。敌人可以谈判，污渍只能清除。</li>
+              <li>不得直视神王。</li>
+              <li>举报你的怀疑。隐瞒怀疑，重于怀疑本身。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>英雄单位：1 号特工（01）· 神王之使 <span class="tag tag--canon">已定</span></h4>
+        <div class="hero-card">
+          <h5>01 · 神王在内华达的权威象征</h5>
+          <div class="ep">2号负责决策 · 1号是神王之使 · 「以下称 01」</div>
+          <p class="small" style="color:var(--ink-2); margin:0">以有史以来最强的 1337 特工，最字几乎体现在所有层面上；职责已不在特工范畴。他穿朴素的初代特工制服，没有任何彰显个性的装饰——这身古老制服与堪比活化石的本尊，对旁人宛如<b>神王亲临</b>。</p>
+          <p class="small" style="color:var(--ink-2); margin:8px 0 0">刚诞生于世便展现卓越战斗天赋，唯有他短暂阻停了狂暴的杀戮化身；因此被新任神王瞥见并赐予宝贵的神力。他不是天神，却成了<b>神在世间的代理人</b>。01 只服从神王，只对 AAHW 负责。</p>
+          <details class="more">
+            <summary>01 的神力全录</summary>
+            <div class="inner">
+              <ul class="power-list">
+                <li>比世上任何存在强大远甚，神王之使不惧一般天神与恶魔。</li>
+                <li>上千年战斗经验；冷热兵器、武学、致命秘术全部精通；战斗智商高到一眼点破套路。</li>
+                <li>极限速度达<b>光速的四倍整</b>；看似分身作战，实则一人多线程处理几十上百条独立信息。</li>
+                <li>极限四倍光速下可完美分为<b>四人</b>；再多便有细微频闪，分身越多频闪越明显。</li>
+                <li>神力护体，无法以任何方式造成实质性伤害。</li>
+                <li>以神王之力将任何冷兵器附魔为<b>「神王剑」</b>：刀身漆黑、锐缘红光，无视一切物质，可切割包括其他天神在内的万物。</li>
+                <li>意识隔空控物（撕碎、扔开、压扁）；随时悬浮、一飞冲天、去往任何地方。</li>
+                <li>被允许拥有扭曲现实的权限：瞬移的方式是改变世界的位置，而非挪动自身。</li>
+                <li>随时召唤冷热兵器，包括装满神王力强化战士的巨型建筑、从墙壁地面冒出的尖刺。</li>
+                <li>以神王力复活、强化活人或死人，受自己意识支配。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <h4>当前单位 <span class="tag tag--new">8 常规 + 1 英雄</span></h4>
+        <div class="unit-mini">
+          <div class="um"><b>特工</b>T1 · 手枪 · 渗透</div>
+          <div class="um"><b>ATP工程师</b>T1 · MP5 · 能量护盾</div>
+          <div class="um"><b>ATPS</b>T2 · M4 · 投掷</div>
+          <div class="um"><b>ATP.C</b>T2 · 左轮 · 鼓舞士气</div>
+          <div class="um"><b>巨型特工</b>T2 · 巨型手枪 · 超人一拳</div>
+          <div class="um"><b>精英特工</b>T3 · 尚武手枪 · 销声匿迹</div>
+          <div class="um"><b>AAHW MAG</b>T3 · 超巨型手枪 · 震地</div>
+          <div class="um"><b>ATP.TST</b>T3 · XM7 · 停机自修</div>
+          <div class="um" style="grid-column:1/-1"><b>一号特工（01）</b>英雄 · 神王之使 · F 凌空旋击 / G 黑焰冲击</div>
+        </div>
+        <p class="small muted">载具现役：T2 装甲轿车、T4 主战坦克、步兵战车、步兵炮等。载具命名见「载具」草案页。</p>
+      </div>
+
+
+      <div class="fpanel" data-faction-panel="nexus" id="panel-nexus" role="tabpanel" aria-labelledby="tab-nexus" hidden>
+        <div class="fp-top">
+          <div>
+            <h3>大联合军 / Nexus Core · 主力部队</h3>
+            <p class="en">NEXUS CORE · MAIN FORCE</p>
+            <p>大联合军 The great NEXUS army，或者 NEXUS Core，是一个充满压迫和集权的政权。主要存在目的是为了<b>反抗天神</b>，极端仇视天神和机构。</p>
+            <p>他们的领袖是<b>福布斯</b>，被称作新神以及<b>联合计划总监</b>。NC 的所有成员皆被福布斯洗脑，视其为唯一的人民精神领袖，希望通过战争统一内华达并战胜天神，并让福布斯成为唯一的新神。</p>
+            <div class="chips">
+              <span class="chip canon">联合计划</span><span class="chip canon">全员洗脑</span><span class="chip canon">压迫集权</span><span class="chip canon">最厌恶天神的人</span>
+            </div>
+          </div>
+          <aside class="factbox">
+            <dl>
+              <dt>编制</dt><dd>母阵营＝大联合军；当前「大联合军」＝其<b>主力部队</b>；后续子阵营＝冲锋队、暴乱实体。</dd>
+              <dt>领袖</dt><dd>福布斯，头衔联合计划总监；英文按原作 Phobos（Director Phobos）；中文沿用旧写「福布斯」。</dd>
+              <dt>目标</dt><dd>取代的是<b>全部天神</b>，成为唯一新神；反抗天神是它存在的理由。</dd>
+              <dt>对敌</dt><dd>一般敌人：无信者、野蛮人、被遗弃者。机构：天神走狗，简称走狗。</dd>
+              <dt>天神</dt><dd>没有任何天神暗中扶持 NC。</dd>
+              <dt>对硅巢</dt><dd>打算等战胜天神再清算外星矿工；除非矿工先招惹，否则不会主动发动大规模进攻。</dd>
+            </dl>
+          </aside>
+        </div>
+
+        <h4>联合计划与「终断」</h4>
+        <div class="chain">
+          <div class="step"><b>统一内华达</b><span>以战争与钢铁把内华达拧成一块</span></div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="step"><b>战胜天神</b><span>反抗天神，摧毁旧神秩序</span></div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="step"><b>福布斯成为唯一新神</b><span>取代全部天神，带领全内华达</span></div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="step"><b>走向光明未来</b><span>联合计划的终点</span></div>
+        </div>
+        <p class="small" style="color:var(--ink-2)"><b>THE FINAL END（TFE）</b>：项目的英文名，也是联合计划的最后阶段——切断天神与内华达之间的联系，终结全部旧天神，由福布斯补位成为唯一新神。不是世界末日，是「旧神时代」的终结。</p>
+
+        <h4>军政与宣传</h4>
+        <div class="two-col">
+          <div class="mini">
+            <h5>政战委员</h5>
+            <p>从狂热者里选出来的狂热者，<b>比掷弹兵更魔怔</b>；为大联合军做思想工作、洗脑其他人、枪毙懦夫、鼓舞士气，<b>更像是福布斯的传道士</b>。</p>
+            <p class="small muted">F 鼓舞士气（CD 30）：25m 内持续 10 秒，每名军官使新增压力 ×0.75，两名 ×0.5625，不扣已有压力，可叠加。</p>
+          </div>
+          <div class="mini">
+            <h5>技术来源</h5>
+            <p><b>近卫尖兵</b>通过克隆「杀神基因」而诞生。<b>杀神基因是汉克</b>。克隆杀神基因把 NC 的技术来源与目的（战胜天神）接上：他们在用天神的敌人造兵。</p>
+            <p><b>完美典范（下称超人）</b>：NC 造物，史上最强大的超级英雄，亦是有史以来最强大的自然个体存在；能力全文见「剧情」页。</p>
+          </div>
+        </div>
+
+        <h4>社会、兵源与战略 <span class="tag tag--canon">增补</span></h4>
+        <div class="two-col">
+          <div class="mini">
+            <h5>文明之光 · 十万兵力的由来</h5>
+            <p>绝大多数其他组织是土匪式武装，甚至不如土匪：只会烧杀掳掠，社会形态近乎原始部落。在这种达尔文式丛林里，NC 的<b>配给制</b>堪称「文明之光」。</p>
+            <p>在大量机构管辖不到的地方，NC 几乎是唯一的救星、近乎<b>解放者</b>；虽仍暴力，但与其他组织相比宛如圣人。这正是它能吸纳大量青壮年、拥兵十万的<strong>根本原因</strong>。</p>
+          </div>
+          <div class="mini">
+            <h5>体量与战争目标</h5>
+            <p>全世界约数十万人口；NC 实行配给制、辖区治安极高，能迅速动员<b>十万</b>兵力。</p>
+            <p>它的目标不是割据一方，也不是与谁分庭抗礼，而是<b>彻底推翻旧秩序</b>：尽可能一次性吸纳更多人，以决定性一击击穿旧世界体系。</p>
+          </div>
+        </div>
+
+        <h4>实验室：N 病毒与生化单位 <span class="tag tag--canon">增补</span></h4>
+        <p class="small" style="color:var(--ink-2)">实验室用<b>普通内华达人或者战俘</b>做实验，想制造<b>生化士兵</b>；失败品后来也投入战场。<b>N 病毒</b>是一种会<b>自我递归进化</b>的病毒，会操控宿主<b>血肉飞升</b>，但很难操控——研发它，是 NC 为了制造<b>生化突击兵</b>。</p>
+        <div class="unit-mini">
+          <div class="um"><b>梦游者</b>T2 · 精神病人：手动摧毁脑神经后改造成疯疯癫癫的作战单位。</div>
+          <div class="um"><b>丧尸</b>人死后被 N 病毒不断再生强行复活，失去智慧如野兽；生化突击兵失败品。</div>
+          <div class="um"><b>憎恶</b>前身是精神病人，被 N 病毒彻底同化；梦游者失败品，纯生化野兽，更狂暴难杀，但不会用武器。</div>
+          <div class="um"><b>半巨人</b>内华达人分支的新人种：更大，略聪明一点，但更迟钝；在实验室当帮工。</div>
+        </div>
+        <p class="small muted" style="margin-top:8px"><b>半巨人 / 巨人：</b>机构的巨型特工，是机构收的半巨人并训练成特工。半巨人之上还有内华达人分支<b>巨人</b>，但巨人是用生化手段造出来的，身高约为普通内华达人的 <b>3 倍</b>（详见 MAG）。</p>
+
+        <h4>当前单位 <span class="tag tag--new">6 常规 + 4 实验室 + 1 英雄</span></h4>
+        <div class="unit-mini">
+          <div class="um"><b>工程兵</b>T1 · 激光冲锋枪 · 探测者无人机</div>
+          <div class="um"><b>侦察兵</b>T1 · MP5 · 探测球</div>
+          <div class="um"><b>掷弹兵</b>T2 · TAR-21 · 投掷</div>
+          <div class="um"><b>暴乱守卫</b>T2 · UZI · 突击姿态</div>
+          <div class="um"><b>政战委员</b>T2 · 左轮 · 鼓舞士气</div>
+          <div class="um"><b>近卫尖兵</b>T3 · MP5 · 无形</div>
+          <div class="um"><b>梦游者</b>T2 实验室 · PP-19 · 解脱</div>
+          <div class="um"><b>半巨人</b>实验室 · 重拳 · 霸体</div>
+          <div class="um"><b>憎恶</b>实验室 · 头颅/利爪 · 挣脱解放</div>
+          <div class="um"><b>丧尸</b>实验室 · 远抓/腐肉投掷 · 腐肉投掷</div>
+          <div class="um" style="grid-column:1/-1"><b>福布斯总监</b>英雄 · 独眼持续激光 · 被动「现世」：50m 红圈内新增压力×0.20、恢复×1.50、移速×1.20</div>
+        </div>
+      </div>
+
+
+      <div class="fpanel" data-faction-panel="silicon" id="panel-silicon" role="tabpanel" aria-labelledby="tab-silicon" hidden>
+        <div class="fp-top">
+          <div>
+            <h3>硅巢 / SILICON NEST</h3>
+            <p class="en">THE SILICON NEST · 天外旅客 · 第三阵营（草案）</p>
+            <p>它们不是真正的外星人，而是<b>其他高等文明投放过来的生物机械矿机</b>——一群挖矿用的基因编程虫子。矿工们称硅基文明为<b>「主人」</b>。</p>
+            <p>它们认为内华达人<b>也是一种矿</b>，只不过这个矿会打人；真正让它们去攻城的是内华达人囤着的<b>贵金属、黄金等宇宙稀缺资源</b>。</p>
+            <div class="chips">
+              <span class="chip canon">正式名：硅巢（09:37 定）</span>
+              <span class="chip canon">内华达俗称：蟑螂</span>
+              <span class="chip">剧情说明名：外星矿工</span>
+              <span class="chip draft">兵种与机制草案</span>
+            </div>
+          </div>
+          <aside class="factbox">
+            <dl>
+              <dt>阵营树</dt><dd>母阵营＝<b>天外旅客</b>；兄弟阵营＝<b>异界人</b>（日后出）。</dd>
+              <dt>主人</dt><dd>硅基文明。认为只有硅基生命体才真正拥有智慧；碳基生命要么是矿物，要么是别家硅基文明制造来卷自己的矿机。</dd>
+              <dt>层级</dt><dd>主人 → <b>主宰</b>（这颗星球的最高指挥官）→ <b>王虫</b>（工头／监工，指挥虫群）→ 工虫／跳虫／盾虫等。</dd>
+              <dt>认知差</dt><dd>普通内华达人完全不知道它们是采矿机，只当外来虫害，叫它们「蟑螂」；机构知道它们在采矿与上供，但不知道从哪来、想干嘛。</dd>
+              <dt>其他组织</dt><dd>怕外星人，为避免被搞而<b>主动上供</b>；只有机构主动去揍外星矿工；外星矿工越来越强，主要就是机构逼出来的。</dd>
+              <dt>NC</dt><dd>打算先战胜天神再清算外星矿工；除非它们先招惹，不会主动大规模进攻。</dd>
+              <dt>兵源</dt><dd>能够摄食生物质并持续繁殖虫群，兵源补充近乎无限。</dd>
+            </dl>
+          </aside>
+        </div>
+
+        <h4>虫种 <span class="tag tag--draft">草案</span></h4>
+        <div class="unit-mini">
+          <div class="um"><b>工虫</b>约 <b>3m 长、1.3m 高</b>（再大就钻不进矿坑）。灵活尖锐的六足，能站在凹凸矿洞任何表面；两只巨大锋利前爪刨土刨矿，把几克的矿石刨出、吃进嘴。肚子很大：取矿→吃进嘴→跑进消化池，把身体连同矿石一起消化并顺便提纯；消化池里有耐消化液的虫子负责收集提纯后的矿石。</div>
+          <div class="um"><b>跳虫</b>更灵巧、体型更小，可以到处跳跃，专门采集缝隙里的小矿石。</div>
+          <div class="um"><b>盾虫</b>一开始只有工虫与跳虫；为防矿难而演化／培养出的特化「保安」，需要用<b>额外资源</b>养育。</div>
+          <div class="um"><b>王虫</b>工头／监工，有智慧的虫子；管纪律、管作业，防止自己人把自己人玩死；<b>虫群指挥所所长腿、能跑</b>，指挥虫群的就是一只王虫。</div>
+        </div>
+        <p class="small muted" style="margin-top:8px">还有这颗星球的最高指挥官<b>主宰</b>。</p>
+
+        <h4>为什么打起来</h4>
+        <div class="two-col">
+          <div class="mini">
+            <h5>从「矿」到「生物机械」</h5>
+            <ul class="list-clean">
+              <li>初衷是采矿，不是来打架的；高级文明没给它们任何战斗数据，它们实际上是第一次面临流血冲突。</li>
+              <li>最初当内华达人是「会打人的矿」「不优质的害矿」「自然灾害」。</li>
+              <li>内华达人是先动手的一方；抢矿与矿难频发之后，它们才跟着学会打架、学到内华达人的东西。</li>
+              <li>随着被持续围剿，它们把内华达人当成「高等生物机械」，不承认是真正的生命文明。</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h5>生物改造与适应</h5>
+            <p>它们会通过<b>自我递归</b>研发新的生物武器，把内华达人爆改成各种掉 San 的玩意儿，作为应对「自然灾害」的适应对策。</p>
+            <p>例子：把内华达人改造成虫子，或者直接做成「<b>豌豆射手</b>」种在地里当炮塔；抓来的实验体被称为「<b>受污染的矿</b>」。改造单位目前是候选方向，不是已定兵种。</p>
+            <p>因为要往地下钻、虫子乱蹦容易塌方，所以它们生命力极顽强、外壳像岩石一样坚硬，很难打死；<b>但用炮还是能一炸一片。</b></p>
+          </div>
+        </div>
+
+        <h4>玩法设想（草案）</h4>
+        <ul class="list-clean">
+          <li><b>所有单位都有采集能力</b>：可以抢对面的矿、饿死对面。</li>
+          <li><b>采矿效率很高</b>：所以内华达人才来抢矿。</li>
+          <li><b>击杀敌军可以获得资源</b>：把内华达人当矿采。</li>
+          <li>单位<b>硬但怕炮</b>：小口径难啃，爆炸与炮击能成片清。</li>
+          <li>需要<b>额外资源养「保安」</b>（盾虫）。</li>
+        </ul>
+      </div>
+
+      <h4 style="font-family:var(--serif); font-size:1.22rem; margin:32px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); letter-spacing:.02em">战略纵深 · 增补</h4>
+      <div class="grid g-2 reveal">
+        <article class="card">
+          <h3>人口与总体力量 <span class="tag tag--canon">已定</span></h3>
+          <p>全世界人口约<b>数十万</b>。仅看短期纸面数据，大联合军强于其他所有组织的总和；但进入持久战，<b>硅巢</b>与<b>机构</b>的兵源补充潜力近乎无限。</p>
+        </article>
+        <article class="card">
+          <h3>硅巢 · 无穷兵源 <span class="tag tag--canon">已定</span></h3>
+          <p>能够摄食<b>生物质</b>并持续繁殖虫群，补充兵源近乎无限。对任何对手而言，这都是一场拖不起的消耗战。</p>
+        </article>
+        <article class="card">
+          <h3>机构 · ATP 与苍城 <span class="tag tag--canon">已定</span></h3>
+          <p>只有机构能量产半机械仿生士兵；产多则维护负担沉重，且 ATP 无法自行维护（占地），历史上出现过 <b>ATP 失控事件</b>。平时常备约上万，战时开足产能；约三个月可产出数万个（估算未定稿）。</p>
+          <p>城市<b>苍穹之鼎</b>（简称苍城）的信标光柱由天神以法则之力维持，提供近乎无限的能源。机构物资长期过剩，瓶颈在<b>储存能力</b>。</p>
+        </article>
+        <article class="card">
+          <h3>大联合军 · 文明之光与十万兵源 <span class="tag tag--canon">已定</span></h3>
+          <p>绝大多数其他组织是土匪式武装，甚至不如土匪：只会烧杀掳掠，社会形态近乎原始部落。在这片达尔文式丛林里，NC 的<b>配给制</b>堪称「文明之光」。</p>
+          <p>在大量机构管辖不到的地方，NC 几乎是唯一的救星、近乎<b>解放者</b>；虽仍暴力，但与其他组织相比宛如圣人——这正是它吸纳大量青壮年、<b>拥兵十万的根本原因</b>。其战争目标不是割据或分庭抗礼，而是彻底推翻旧秩序。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="units">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="idx" aria-hidden="true">03</span>
+        <div class="kicker">ROSTER · 单位速查</div>
+        <h2>当前 <em>18 + 2</em>：常规兵种与英雄</h2>
+        <p class="lede">取自当前试玩与设计记录。数值随版本变动，部分 F 技能仍是设计稿；这里给的是能一眼认人的档案卡，不是最终平衡表。</p>
+      </div>
+
+      <div class="filterbar reveal">
+        <button class="fbtn active" type="button" data-unit-filter="all">全部</button>
+        <button class="fbtn" type="button" data-unit-filter="aahw">机构 · 8</button>
+        <button class="fbtn" type="button" data-unit-filter="nexus">大联合军 · 6</button>
+        <button class="fbtn" type="button" data-unit-filter="lab">NC 实验室 · 4</button>
+        <button class="fbtn" type="button" data-unit-filter="hero">英雄 · 2</button>
+        <span class="fcount" id="unitCount">显示 20 / 20</span>
+      </div>
+
+      <div class="unit-grid" id="unitGrid">
+
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>特工</h3><span class="tier">T1</span></div>
+          <div class="unit-en">AGENT · 1337特工</div>
+          <p class="unit-role">冷静、枪法精准迅捷且脆弱的执法者，身形隐秘，散布内华达的世界警察。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>90</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>武器</dt><dd>手枪</dd></div><div><dt>资源</dt><dd>100</dd></div></dl>
+          <div class="uskill"><b>F 渗透</b>（CD 30）：除非先开火，否则敌人不会发现他；会被反隐形反制。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>ATP 工程师</h3><span class="tier">T1</span></div>
+          <div class="unit-en">ATPE · ENGINEER</div>
+          <p class="unit-role">心思缜密的半机械仿生人工程师，能申请召唤建筑，也能轻易维修一切载具。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>105</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>MP5</dd></div><div><dt>资源</dt><dd>500</dd></div></dl>
+          <div class="uskill"><b>F 能量护盾</b>：切换型护盾，200 血量（轻甲）；未破时可随时开关并缓慢回血，被打爆后 60 秒 CD。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>ATPS</h3><span class="tier">T2</span></div>
+          <div class="unit-en">A.T.P. SOLDAT</div>
+          <p class="unit-role">冷酷无情的半机械仿生人战士，AAHW 仿生人大军的基石，能熟练使用几乎所有武器。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>105</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>M4</dd></div><div><dt>资源</dt><dd>900</dd></div></dl>
+          <div class="uskill"><b>F 投掷</b>（CD 40）：向指定方向投掷手雷，可在兵营绑定冲击／破片／反坦克手雷。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>ATP.C</h3><span class="tier">T2</span></div>
+          <div class="unit-en">A.T.P. COMMANDER</div>
+          <p class="unit-role">半机械仿生人军官，默认武装左轮。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>左轮手枪</dd></div><div><dt>资源</dt><dd>900</dd></div></dl>
+          <div class="uskill"><b>F 鼓舞士气</b>（CD 30）：25m 跟随 10 秒，每名军官新增压力 ×0.75，两名 ×0.5625，不扣已有压力。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>巨型特工</h3><span class="tier">T2</span></div>
+          <div class="unit-en">HALF-MAG · GIANT AGENT</div>
+          <p class="unit-role">半巨人特工，拥有极高的抗击打能力和大口径武器；精度低劣，适合掩护友军。机构收的半巨人，训练成特工。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>1000</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>巨型手枪</dd></div><div><dt>体型</dt><dd>1.3 倍</dd></div></dl>
+          <div class="uskill"><b>F 超人一拳</b>（CD 40）：滑冲 10 米，路径上每个敌军步兵结算 150 并击飞；遇墙停。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>精英特工</h3><span class="tier">T3</span></div>
+          <div class="unit-en">ELITE AGENT</div>
+          <p class="unit-role">浑身弥漫着狂气的强者，AAHW 最强大的特工们，杀戮领域的技艺之巅。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>武器</dt><dd>尚武手枪</dd></div><div><dt>散布</dt><dd>×0.04</dd></div></dl>
+          <div class="uskill"><b>F 销声匿迹</b>（CD 60）：清空所有压力并彻底隐身 10 秒；默认不能攻击，攻击会显形。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>AAHW MAG</h3><span class="tier">T3</span></div>
+          <div class="unit-en">MAG AGENT · 巨人</div>
+          <p class="unit-role">独立巨人物种，普通内华达人约 3 倍高；持超巨型手枪打穿甲弹。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>1500</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>超巨型手枪</dd></div><div><dt>资源</dt><dd>2400</dd></div></dl>
+          <div class="uskill"><b>F 震地</b>（CD 30）：蓄力跃起砸地，5 米内 300、外圈至 12 米 80，击飞步兵；实墙阻断。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="aahw">
+          <div class="unit-top"><h3>ATP.TST 战术突击兵</h3><span class="tier">T3</span></div>
+          <div class="unit-en">A.T.P. TACTICAL ASSAULT</div>
+          <p class="unit-role">机构 T3 先进步兵，重甲、XM7 精确射手步枪。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>120</dd></div><div><dt>护甲</dt><dd>重甲</dd></div><div><dt>武器</dt><dd>XM7</dd></div><div><dt>资源</dt><dd>1250</dd></div></dl>
+          <div class="uskill"><b>F 停机自修</b>（CD 25）：非满血可用，停火 3 秒累计最多回复 90 HP。</div>
+        </article>
+
+
+        <article class="unit-card reveal" data-faction="nexus">
+          <div class="unit-top"><h3>工程兵</h3><span class="tier">T1</span></div>
+          <div class="unit-en">NEXUS ENGINEER</div>
+          <p class="unit-role">大联合军从世界各地找来的最顶尖的工人，为联合计划出一份力。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>激光冲锋枪</dd></div><div><dt>移速</dt><dd>3.15</dd></div></dl>
+          <div class="uskill"><b>F 探测者无人机</b>（CD 60，仅击毁后计时）：30m 跟随侦察、可回收；耐久 24。G 沙袋。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="nexus">
+          <div class="unit-top"><h3>侦察兵</h3><span class="tier">T1</span></div>
+          <div class="unit-en">NEXUS SCOUT</div>
+          <p class="unit-role">大联合军的先锋，迅捷的运动战好手。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>95</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>MP5</dd></div><div><dt>移速</dt><dd>3.45</dd></div></dl>
+          <div class="uskill"><b>F 探测球</b>（CD 40）：22m 内投放，扫描半径 22 米，持续 30 秒。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="nexus">
+          <div class="unit-top"><h3>掷弹兵</h3><span class="tier">T2</span></div>
+          <div class="unit-en">GRENADIER</div>
+          <p class="unit-role">追求荣耀和总监认可，构成数十万大联合军的主体，仅听命于福布斯的精锐武装。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>TAR-21</dd></div><div><dt>散布</dt><dd>×1.1</dd></div></dl>
+          <div class="uskill"><b>F 投掷</b>（CD 30）：兵营切换冲击手雷／高爆手雷／炸药包。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="nexus">
+          <div class="unit-top"><h3>暴乱守卫</h3><span class="tier">T2</span></div>
+          <div class="unit-en">NEXUS RIOT GUARD</div>
+          <p class="unit-role">大联合军重要设施坚实可靠的护卫人员，配备重型护盾，几乎可抵挡正面来袭的一切轻型火力。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>120</dd></div><div><dt>护甲</dt><dd>重甲</dd></div><div><dt>武器</dt><dd>UZI</dd></div><div><dt>护盾</dt><dd>左盾 500</dd></div></dl>
+          <div class="uskill"><b>F 突击姿态</b>（无 CD 切换）：收盾换机动、全力奔跑；取消正面持盾防御，侧面与背面仍可能中弹。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="nexus">
+          <div class="unit-top"><h3>政战委员</h3><span class="tier">T2</span></div>
+          <div class="unit-en">COMMISSAR</div>
+          <p class="unit-role">从狂热者里选出来的狂热者，比掷弹兵更魔怔；做思想工作、洗脑、枪毙懦夫、鼓舞士气，更像福布斯的传道士。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>左轮手枪</dd></div><div><dt>资源</dt><dd>900</dd></div></dl>
+          <div class="uskill"><b>F 鼓舞士气</b>（CD 30）：规则同 ATP.C，可叠加；25m 内持续 10 秒，减轻新增压力。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="nexus">
+          <div class="unit-top"><h3>近卫尖兵</h3><span class="tier">T3</span></div>
+          <div class="unit-en">NEXUS VANGUARD</div>
+          <p class="unit-role">通过克隆杀神基因而诞生的完美杀戮机器，带着一丝无情且残暴的神性，武艺与体质都无可挑剔。杀神基因＝汉克。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>110</dd></div><div><dt>护甲</dt><dd>重甲</dd></div><div><dt>武器</dt><dd>MP5</dd></div><div><dt>资源</dt><dd>1150</dd></div></dl>
+          <div class="uskill"><b>F 无形</b>（CD 60，10 秒）：闪过轻型枪弹、防压力。</div>
+        </article>
+
+
+        <article class="unit-card reveal" data-faction="lab">
+          <div class="unit-top"><h3>梦游者</h3><span class="tier">T2 · 实验室</span></div>
+          <div class="unit-en">SLEEPWALKER</div>
+          <p class="unit-role">精神癫狂，渴望死亡，于梦境实践中诞生出的实验体；未彻底摧毁前便会一直重返战场。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>武器</dt><dd>PP-19</dd></div><div><dt>资源</dt><dd>420</dd></div></dl>
+          <div class="uskill"><b>F 解脱</b>（无 CD）：冲向目标引爆失衡能量；消耗一次复活次数。最多复活 3 次，每次 60% HP。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="lab">
+          <div class="unit-top"><h3>半巨人</h3><span class="tier">实验室</span></div>
+          <div class="unit-en">LAB HALF</div>
+          <p class="unit-role">内华达人分支的新人种，实验室里的帮工；更大、略聪明一点，但更迟钝。空手大摆拳。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>500</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>攻击</dt><dd>重拳 50/次</dd></div><div><dt>资源</dt><dd>780</dd></div></dl>
+          <div class="uskill"><b>F 霸体</b>（CD 25）：6 秒内清压、防压制与击倒，不免伤害。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="lab">
+          <div class="unit-top"><h3>憎恶</h3><span class="tier">实验室</span></div>
+          <div class="unit-en">LAB ABOMINATION</div>
+          <p class="unit-role">前身是精神病人，被 N 病毒彻底同化；梦游者的失败品，纯粹生化野兽，更狂暴、更难被击杀，但不会使用武器。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>300</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>攻击</dt><dd>头颅／利爪</dd></div><div><dt>资源</dt><dd>520</dd></div></dl>
+          <div class="uskill"><b>F 主动挣脱</b>：束缚态（头颅冲锋 40）脱出，消耗原有变身机会，切入解放态快爪 50/次。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="lab">
+          <div class="unit-top"><h3>丧尸</h3><span class="tier">实验室</span></div>
+          <div class="unit-en">LAB ZOMBIE</div>
+          <p class="unit-role">人死后被 N 病毒不断再生强行复活，失去智慧如野兽；生化突击兵的失败品。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>300</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>攻击</dt><dd>远抓 30/次</dd></div><div><dt>资源</dt><dd>160</dd></div></dl>
+          <div class="uskill"><b>F 腐肉投掷</b>（CD 10）：12m 内指定敌军，落点附近只取一个目标，基础 30 伤害、50 压力。</div>
+        </article>
+
+
+        <article class="unit-card reveal" data-faction="hero">
+          <div class="unit-top"><h3>一号特工（01）</h3><span class="tier">T4 · 英雄</span></div>
+          <div class="unit-en">AGENT ONE · 神王之使</div>
+          <p class="unit-role">神王在内华达的权威象征，史上最强 1337 特工。只服从神王，只对 AAHW 负责。</p>
+          <dl class="ugrid"><div><dt>资源</dt><dd>1850</dd></div><div><dt>名额</dt><dd>限 1 名</dd></div><div><dt>武器</dt><dd>冷热全能</dd></div><div><dt>阵亡</dt><dd>可再招</dd></div></dl>
+          <div class="uskill"><b>F 凌空旋击 / G 黑焰冲击</b>；完整神力见「阵营 · 机构」。</div>
+        </article>
+        <article class="unit-card reveal" data-faction="hero">
+          <div class="unit-top"><h3>福布斯总监</h3><span class="tier">T4 · 英雄</span></div>
+          <div class="unit-en">DIRECTOR PHOBOS · 联合计划总监</div>
+          <p class="unit-role">大联合军领袖，中型英雄，500 HP、重型防弹衣；通过 NC 指挥所招募，1850 资金、8 秒、同队限 1 名。</p>
+          <dl class="ugrid"><div><dt>生命</dt><dd>500</dd></div><div><dt>护甲</dt><dd>重型</dd></div><div><dt>激光</dt><dd>80 米</dd></div><div><dt>资源</dt><dd>1850</dd></div></dl>
+          <div class="uskill"><b>独眼持续激光</b>：蓄能后持续追踪，实墙可挡。<b>被动「现世」</b>：50m 红圈内己方步兵新增压力 ×0.20、恢复 ×1.50、移速 ×1.20。</div>
+        </article>
+      </div>
+
+      <p class="note-line">数值及技能为开发中版本，部分技能仍为草案，请以游戏实际发布内容为准。</p>
+    </div>
+  </section>
+
+
+  <section class="section" id="vehicles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="idx" aria-hidden="true">04</span>
+        <div class="kicker">VEHICLES · 载具名册（草案）</div>
+        <h2>T2–T4 载具：<em>叫得出名字的钢铁</em></h2>
+        <p class="lede">现行四台载具已有 3D 模型，其余为待确认的构想。</p>
+      </div>
+
+      <div class="draft-banner reveal">
+        <b>草案 · 待确认</b>
+        <span>载具名与编成为草案。「现役」已有模型，「构想」尚未定型。</span>
+      </div>
+
+      <div class="veh-wrap">
+        <div class="vpanel reveal">
+          <div class="vhead">
+            <div class="en">AAHW · T2 – T4</div>
+            <h3>机构载具</h3>
+          </div>
+          <table class="vtable">
+            <thead><tr><th>阶段</th><th>名字</th><th>类型</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>T2</td><td class="vname">白鸦</td><td class="vtype">装甲车（装甲轿车，载 3 特工）</td><td class="vstate live">现役</td></tr>
+              <tr><td>T2</td><td class="vname">极昼</td><td class="vtype">步兵战车</td><td class="vstate live">现役类型</td></tr>
+              <tr><td>T2</td><td class="vname">长弓</td><td class="vtype">牵引火炮（两人炮组）</td><td class="vstate live">现役类型</td></tr>
+              <tr><td>T3</td><td class="vname">方舟</td><td class="vtype">装甲运兵车</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T3</td><td class="vname">猎鹰</td><td class="vtype">侦察突击车</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T3</td><td class="vname">标枪</td><td class="vtype">自行反坦克炮</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T3</td><td class="vname">穹顶</td><td class="vtype">自行防空炮</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T4</td><td class="vname">耀斑</td><td class="vtype">主战坦克</td><td class="vstate live">现役</td></tr>
+              <tr><td>T4</td><td class="vname">裁决</td><td class="vtype">重型突击炮</td><td class="vstate concept">构想</td></tr>
+            </tbody>
+          </table>
+          <div class="vfoot">造型：暖白折面、长炮塔侧颊、无人自动机枪、金灯。</div>
+        </div>
+
+        <div class="vpanel nexus reveal">
+          <div class="vhead">
+            <div class="en">NEXUS CORE · T2 – T4</div>
+            <h3>大联合军载具</h3>
+          </div>
+          <table class="vtable">
+            <thead><tr><th>阶段</th><th>名字</th><th>类型</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>T2</td><td class="vname">豺狼</td><td class="vtype">轻型吉普（露胎开舱、后部站台重机枪）</td><td class="vstate live">现役</td></tr>
+              <tr><td>T2</td><td class="vname">重锤</td><td class="vtype">步兵战车</td><td class="vstate live">现役类型</td></tr>
+              <tr><td>T2</td><td class="vname">战斧</td><td class="vtype">牵引火炮（两人炮组）</td><td class="vstate live">现役类型</td></tr>
+              <tr><td>T3</td><td class="vname">蜂群</td><td class="vtype">多管火箭炮车</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T3</td><td class="vname">壁垒</td><td class="vtype">装甲输送车</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T3</td><td class="vname">长钉</td><td class="vtype">自行反坦克炮</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T3</td><td class="vname">火网</td><td class="vtype">自行防空炮</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T4</td><td class="vname">赤潮</td><td class="vtype">主战坦克（厚侧裙、车顶士兵机枪）</td><td class="vstate live">现役</td></tr>
+              <tr><td>T4</td><td class="vname">征服者</td><td class="vtype">重型坦克</td><td class="vstate concept">构想</td></tr>
+              <tr><td>T4</td><td class="vname">流星</td><td class="vtype">重型火箭炮车</td><td class="vstate concept">构想</td></tr>
+            </tbody>
+          </table>
+          <div class="vfoot">造型：深灰模块甲、厚侧裙、暗红识别灯、士兵操作车顶机枪。</div>
+        </div>
+      </div>
+
+      <p class="veh-note reveal">矿车属于经济／采集单位，不编战斗名；硅巢是生物虫群，不走常规载具。数值、造价、建造建筑与实际单位数量全部未定。</p>
+    </div>
+  </section>
+
+
+  <section class="section" id="story">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="idx" aria-hidden="true">05</span>
+        <div class="kicker">STORY · 主线剧情</div>
+        <h2><em>大联合军</em>的故事</h2>
+        <p class="lede">《终断：大联合军》的主线。从福布斯的前史到内华达的命运。</p>
+      </div>
+
+      <details id="spoilers" data-nosnippet><summary><span class="tag tag--spoiler">含完整剧透</span> <span class="open-story">展开主线剧情与结局</span><span class="close-story">收起主线剧情与结局</span></summary>
+
+      <div class="where-box reveal">
+        <h3>游戏本体在哪一段？</h3>
+        <p><b>世界联军成立之前</b>——大联合军刚刚发起统一世界的战争，福布斯还没有登神。</p>
+        <p class="small muted">后半的联军、神战、白太阳、造物主与重启后的街景属于<b>未来剧情（终局线）</b>，不是当前游戏开局就能用到的内容。</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-col reveal">
+          <h3>福布斯前史</h3>
+          <div class="sub">BEFORE THE COALITION · 从工人到联合计划总监</div>
+          <ol class="timeline">
+            <li class="tl-item">
+              <span class="tl-tag">01 / 女儿与空袭</span>
+              <h4>下班接女儿，小道与大道</h4>
+              <p>他还是普通工人时，说走小道最近；女儿想走大道，因为可以沿街玩耍，他同意了。那里正好发生空袭，他失去了唯一的亲人。抬头看天神，天神过一会儿就消失了。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">02 / 战俘与火灾</span>
+              <h4>「这都是自然规律，包括正在燃烧的你。」</h4>
+              <p>被当作战俘带到另一座城市继续修东西。听到破空声触发 PTSD，他警告周围人轰炸要来了，所有人都笑他。对面店铺被大火吞噬，他冲进火里救那个尖叫的人，中途看见天神也没在意。全身皮肉被烧焦，人没救出来，只能看着对方烤成焦炭。他强忍剧痛向天神嘶吼：为什么不在高空拦住炸弹。天神答：「这都是自然规律，包括正在燃烧的你。」他想说什么，但皮已经烧烂了。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">03 / 联合核心</span>
+              <h4>被改造成半机械人，加入中立人道组织</h4>
+              <p>醒来时全身缠满绷带，在联合核心——一个世界性、完全中立、驻扎战区只为人道援助与恢复的和平组织。很多器官被烧坏，他被改造成半机械人；为还这份恩情加入。战区里他见过士兵把炸弹绑在孩童腿上，用哭喊引来家人再一并炸死。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">04 / 空弹匣</span>
+              <h4>「枪里没有子弹」</h4>
+              <p>他问联合核心成员：手里有枪，为什么不阻止他们？回答是枪里没子弹，拿枪只是让武装分子看见他们有武器、不敢轻举妄动。他有时也想开枪，但只能看着。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">05 / 颁奖广场</span>
+              <h4>议长亲自挂彩，然后炸弹落下</h4>
+              <p>因多次积极助人被提名，议长亲自为他挂彩。他不想去，被大家推上台；刚放下心，整个广场被爆炸覆盖，自己被炸掉半截身子，台下死伤无数。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">06 / 崩溃</span>
+              <h4>像无助的野鹿一样抽搐的朋友</h4>
+              <p>养伤时听到枪响，拦住想出去看的朋友；朋友没听，掀开帘布就被几枪撂倒，抽搐、补枪，土匪看着奄奄一息的半机械人，决定留他痛苦地活下去。福布斯彻底崩溃，一直念叨：只有自己是对的，为什么他们都要这样，明明自己是对的。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">07 / 满弹匣</span>
+              <h4>枪里终于有子弹了</h4>
+              <p>伤好后继续执行任务，这次他悄悄把空弹匣压满子弹。看到有人行凶就果断开枪，并让惊讶的队友也试试；尝到手刃恶人的快感后，福布斯开始有了党羽，慢慢取代议长。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">08 / 绞刑架与改名</span>
+              <h4>「从现在起，他们不叫联合核心，叫大联合军。」</h4>
+              <p>议长警告他会走向深渊，也说自己理解他接下来要做的事。福布斯很痛苦，但仍让两名士兵把议长押上绞刑架。议长死时，所有联合核心工作人员填满弹匣朝天开枪，向出现在联合城最高处的福布斯欢呼，身后是被吊死的前保守派议员。白天神隐身旁观了全程。</p>
+            </li>
+          </ol>
+          <blockquote class="quote-line" style="--fc:var(--red)">「世上的所有人，他们都错误百出，特别是天神。唯有福布斯，他是绝对正确的。违逆他的都将陷入痛苦和死亡，包括他自己，他也会用行动证明这一点。」
+            <small>大联合军成立时的信条</small>
+          </blockquote>
+        </div>
+
+        <div class="story-col reveal">
+          <h3>终局线</h3>
+          <div class="sub">THE FINAL END · 世界联军、神战与新神</div>
+          <ol class="timeline red">
+            <li class="tl-item">
+              <span class="tl-tag">01 / 联军</span>
+              <h4>6 万对 10 万</h4>
+              <p>2BD（也叫医生）说服大部分组织组成世界联军对抗 NC，白天神在众神那里碰壁后回来说服了机构。联军 <b>6 万</b>，大联合军 <b>10 万</b>。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">02 / 1号出动</span>
+              <h4>超人被打败，城市被打残</h4>
+              <p>天神派 1 号想把 NC 打对穿，却遇上完美典范（简称超人）——NC 造物。战斗余波把许多组织的城市打残，间接让 NC 推进更顺利。1 号解决超人后，想去解决福布斯时被白天神拦住：目睹其悲惨，白天神想饶福布斯和那十万人一命。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">03 / 登神</span>
+              <h4>五件成神器具，把力量改成正无穷</h4>
+              <p>福布斯原地登神；1 号撞开白天神想用身体撞死他没成功。福布斯融合五件成神器具，力量数值改到正无穷，把 1 号甩飞得沿世界飞好几圈、撞塌无数建筑，不知埋哪了。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">04 / 3v1</span>
+              <h4>白天神加汉克加 1 号</h4>
+              <p>白天神把福布斯抓到世界边界单挑，又传 1 号与汉克过来展开 3v1。本来快赢了，白天神却硬要嘴炮他：动物性不代表人性，克服动物性而催生的美好品质才是真正的人性。福布斯按着天神脑袋摩擦，一拳打碎其肉身；一个意念把汉克炸成肉末；与 1 号回主世界后当众回收了他的神力。1 号不带神力仍是最强，艰难解决几个汉克克隆体后逃脱，把福布斯要成神的消息带回。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">05 / 唯一的最后一步</span>
+              <h4>二进制之剑，插在联合城最顶端</h4>
+              <p>神王召集全部天神围剿。福布斯还没有真正成神：最后一步是把<b>二进制之剑</b>插在联合城最顶端，献祭全城人口充当算力源，激活融合自己的五件成神器具，彻底登神。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">06 / 神战</span>
+              <h4>世界变成废墟，天神全部陨落</h4>
+              <p>天神各自动用移山填海、规则抹除。世界出现巨量 bug：天上落枪械雨、街道空间撕裂、死去很久的人再度现身、他维度军队入侵、时间忽快忽慢。持续几天后平息——代价是全世界废墟、天神全部陨落，福布斯成为货真价实唯一新神。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">07 / 我永远是对的</span>
+              <h4>2BD 的最后一次劝说</h4>
+              <p>2BD 从废墟爬出，劝他：收手吧，否则文明将迎来死亡，不是地上天国。福布斯最后一次动容：想起女儿、想起火海街坊、想起抽搐的朋友，然后回了一句：「<b>我永远是对的。</b>」神剑指向前方，大军踏声覆盖一切，世界寂灭。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">08 / 白太阳</span>
+              <h4>苍穹之鼎市中心，上万年来第一次</h4>
+              <p>联军筑防线当炮灰，行动小组由只剩意识的白天神引向苍穹之鼎市中心，启动装置升起<b>白太阳</b>——上万年来从未升起过，因为天神不屑于用。福布斯从恶魔咒骂里得知此事，催军猛攻，但白太阳还是升起来了。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">09 / 造物主的茶</span>
+              <h4>「你一直是对的，但从来没选对过一次。」</h4>
+              <p>福布斯挥神剑斩白太阳，被白光吞没，回神时神力尽失、大军消失、神躯变残骸。他在纯白空间与造物主对坐，造物主为他倒茶：他可以走小道，可以提前报警，可以让朋友一直跟着，可以听白天神解散大军，可以听 2BD 停手——但他都没做。造物主话锋一转：他仍是最善良、最有能力的内华达人，以后去做真正擅长的事。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-tag">10 / 尾声</span>
+              <h4>全员遗忘，福布斯走向报社</h4>
+              <p>所有人忘却记忆。桑福德在街边浇花叫卖，2BD 在咖啡厅看报，其他主角团在玩手机、卖热狗。福布斯在候车站惊醒，看见对面长椅上的神秘人对他笑了笑。他想起自己该做擅长的事，于是前往报社：他要创建一个公益组织，名字叫「<b>联合核心</b>」。</p>
+            </li>
+          </ol>
+          <p class="small muted" style="margin-top:10px">结局重启后的街景也算同一个世界观：「也许一切只是一场长噩梦」只是福布斯的个人感受。</p>
+        </div>
+      </div>
+
+      <h3 class="reveal" style="font-family:var(--serif); font-size:1.4rem; margin:34px 0 4px">角色速查</h3>
+      <div class="cast-grid reveal">
+        <article class="cast-card"><h4>福布斯</h4><div class="role">DIRECTOR · PHOBOS</div><p>前工人 → 联合核心半机械人 → 大联合军领袖 → 唯一新神 → 报社里发起新「联合核心」的人。中文沿用福布斯，英文 Phobos。</p></article>
+        <article class="cast-card"><h4>白天神 · 普罗米修斯</h4><div class="role">THE DAY GOD</div><p>2BD 的地下党参透了 NC 与福布斯的真实目的，白天神因此来帮凡人。肉身被福布斯打碎，只剩意识，未参加神战因而未被抹除。</p></article>
+        <article class="cast-card"><h4>2BD / 医生</h4><div class="role">THE DOCTOR</div><p>带领地下党；说服大部分组织成立世界联军；废墟上劝福布斯收手；重启后在咖啡厅看报。</p></article>
+        <article class="cast-card"><h4>1号（01）</h4><div class="role">ENVOY OF THE GOD-KING</div><p>神王之使。被天神派去打穿 NC；解决超人；被福布斯回收神力后仍是最强；击退汉克克隆体并逃走报信。</p></article>
+        <article class="cast-card"><h4>汉克</h4><div class="role">THE GOD-KILLING GENE</div><p>「杀神基因」的来源。被白天神找来参战，被福布斯一个意念炸成肉末；死后仍有汉克克隆体。</p></article>
+        <article class="cast-card"><h4>0</h4><div class="role">DEFERRED</div><p>福布斯犹豫时「0 已经成一坨烂肉了」。</p></article>
+        <article class="cast-card"><h4>超人 · 完美典范</h4><div class="role">NC 造物 · THE PARAGON</div><p>NC 造物，史上最强大的超级英雄，也是有史以来最强大的自然个体存在；终局被 1 号解决。</p></article>
+        <article class="cast-card"><h4>造物主</h4><div class="role">THE CREATOR</div><p>纯白空间中倒茶的神，点评福布斯「一直是对的，但从来没选对过一次」；让世界重启。</p></article>
+        <article class="cast-card"><h4>联合核心 / 联合城</h4><div class="role">NEXUS CORE · BEFORE</div><p>世界性中立和平组织，大本营是联合城；福布斯夺权后改名为大联合军。</p></article>
+        <article class="cast-card"><h4>世界联军</h4><div class="role">THE COALITION</div><p>2BD 联合多数组织，加白天神说服加入的机构；6 万人，筑防线、护送行动小组升白太阳。</p></article>
+      </div>
+
+      <details class="card more reveal" style="margin-top:18px; padding:22px">
+        <summary style="font-family:var(--serif); font-size:1.15rem; color:var(--ink)">附：完美典范（超人）· 能力全录</summary>
+        <div class="inner">
+          <p class="small" style="color:var(--ink-2)">「完美典范，下称超人。NC 造物，史上最强大的超级英雄，亦是有史以来最强大的自然个体存在，远超以往的一切。」</p>
+          <ul class="power-list">
+            <li>身体时常被立场覆盖；防御力可做到世上目前所有已知手段无法稳定造成伤害。</li>
+            <li>身躯坚不可摧，普通人与之相比如豆腐与钢铁；辅以飞行，可凭动能与质量撞碎所遭遇的一切，已知所有事物被证实无法阻止其前进。</li>
+            <li>可瞬间爆发冲出达到最大速度，远超光速，可做到时间静止的效果，直到他主动慢于光速。</li>
+            <li>吹气便可使人骨肉分离；生物立场无需支撑便可托起长达数公里的空天舰。</li>
+            <li>全力飞行余波可震碎自身直径五米内的混凝土；从天而降引发短暂地震；一拳余波可令整座中大型城市大规模建筑倒塌。</li>
+            <li>瞳孔可聚焦发射超高温等离子光束，几乎湮灭一切，可自主控制功率，需要预热。</li>
+            <li>拥有超级感官：极端状态下几公里外一根针掉落都会引起注意；可凭嗅觉准确追踪。</li>
+            <li>动态视力可捕捉光的运动轨迹；目光所及之处皆可透视。</li>
+          </ul>
+        </div>
+      </details>
+
+      <p class="hero-rule reveal">「他还是 <span>对的</span>，只是没有再选对一次。」</p></details>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="wrap foot-in">
+      <p>《终断：大联合军》世界观档案 · 网页版<br>
+      <a href="index.html">终断官网</a>　/　<a href="conflict.html">终断：冲突</a></p>
+      <div>
+        <button class="to-top" id="toTop" type="button">返回顶部</button>
+        <div class="mono">THE FINAL END · TFE</div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+
+<div class="search-overlay" id="searchOverlay" hidden role="dialog" aria-modal="true" aria-label="搜索档案">
+  <div class="search-panel">
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索：福布斯、艾迪特、白太阳、硅巢、主战坦克…" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+    <div class="sr-foot"><span>剧情展开后才会加入搜索</span><span id="searchHint">输入至少 1 个字</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---- topbar scroll ---- */
+  var topbar = $('#topbar');
+  function onScroll(){
+    if (window.scrollY > 16) topbar.classList.add('scrolled'); else topbar.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---- mobile menu ---- */
+  var menuBtn = $('#menuBtn'), mainnav = $('#mainnav');
+  function closeMenu(){
+    mainnav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', '打开导航');
+  }
+  menuBtn.addEventListener('click', function(){
+    var open = mainnav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+  });
+  $$('#mainnav a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* ---- active nav ---- */
+  var navLinks = $$('#mainnav a');
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.id;
+          navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+        }
+      });
+    }, {rootMargin:'-35% 0px -55% 0px', threshold:0});
+    sections.forEach(function(s){ navIO.observe(s); });
+  }
+
+  /* ---- reveal on scroll ---- */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revIO = new IntersectionObserver(function(entries, ob){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); ob.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.06});
+    reveals.forEach(function(el){ revIO.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---- faction tabs ---- */
+  var ftabs = $$('[data-faction-tab]');
+  var fpanels = $$('[data-faction-panel]');
+  function setFaction(name){
+    var found = false;
+    fpanels.forEach(function(p){ if (p.dataset.factionPanel === name) found = true; });
+    if (!found) name = 'aahw';
+    ftabs.forEach(function(t){
+      var on = t.dataset.factionTab === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    fpanels.forEach(function(p){ p.hidden = p.dataset.factionPanel !== name; });
+  }
+  ftabs.forEach(function(t){
+    t.addEventListener('click', function(){ setFaction(t.dataset.factionTab); });
+    t.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var i = ftabs.indexOf(t), n = ftabs.length, next = ftabs[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n];
+      next.focus(); setFaction(next.dataset.factionTab);
+    });
+  });
+  $$('[data-open-faction]').forEach(function(a){
+    a.addEventListener('click', function(){ setFaction(a.dataset.openFaction); });
+  });
+  setFaction('aahw');
+
+  /* ---- unit filters ---- */
+  var fbtns = $$('[data-unit-filter]');
+  var unitCards = $$('#unitGrid .unit-card');
+  var unitCount = $('#unitCount');
+  function setUnitFilter(val){
+    var shown = 0;
+    fbtns.forEach(function(b){ b.classList.toggle('active', b.dataset.unitFilter === val); });
+    unitCards.forEach(function(c){
+      var ok = (val === 'all') || (c.dataset.faction === val);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    unitCount.textContent = '显示 ' + shown + ' / ' + unitCards.length;
+  }
+  fbtns.forEach(function(b){ b.addEventListener('click', function(){ setUnitFilter(b.dataset.unitFilter); }); });
+  setUnitFilter('all');
+
+  /* ---- copy link ---- */
+  var copyBtn = $('#copyLink');
+  copyBtn.addEventListener('click', function(){
+    var done = function(){ var old = copyBtn.textContent; copyBtn.textContent = '链接已复制'; setTimeout(function(){ copyBtn.textContent = old; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(done, function(){ fallbackCopy(); });
+    } else fallbackCopy();
+    function fallbackCopy(){
+      var ta = document.createElement('textarea'); ta.value = location.href; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---- to top ---- */
+  $('#toTop').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---- search ---- */
+  var overlay = $('#searchOverlay'), input = $('#searchInput'), results = $('#searchResults'), hint = $('#searchHint');
+  var index = [];
+  var seen = {};
+  function addIndex(el, title, body, group){
+    if (!el || !title || !body) return;
+    var key = title + '|' + body.slice(0, 40);
+    if (seen[key]) return; seen[key] = true;
+    if (!el.id) el.id = 'sr-' + index.length;
+    index.push({el:el, title:title.trim(), text:body.replace(/\s+/g,' ').trim(), group:group || ''});
+  }
+  $$('#main h2, #main h3, #main h4').forEach(function(h){
+    var body = '';
+    var n = h.nextElementSibling;
+    if (n && /^(P|DIV|UL|DL)$/.test(n.tagName)) body = n.textContent;
+    if (!body) body = h.textContent;
+    addIndex(h, h.textContent.replace(/\s+/g,' ').trim(), body, '章节');
+  });
+  $$('#main .unit-card').forEach(function(c){ addIndex(c, $('h3', c).textContent.trim(), c.textContent, '单位'); });
+  $$('#main .god-card').forEach(function(c){ addIndex(c, $('h3', c).textContent.trim(), c.textContent, '神代'); });
+  $$('#main .cast-card').forEach(function(c){ addIndex(c, $('h4', c).textContent.trim(), c.textContent, '角色'); });
+  $$('#main .tl-item').forEach(function(c){ addIndex(c, $('h4', c).textContent.trim(), c.textContent, '剧情'); });
+  $$('#main .vpanel').forEach(function(c){ addIndex(c, $('h3', c).textContent.trim(), c.textContent, '载具'); });
+  $$('#main .ore').forEach(function(){});
+
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function highlight(text, q){
+    var i = text.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return escapeHtml(text);
+    return escapeHtml(text.slice(0, Math.max(0, i - 20))) +
+      (i > 20 ? '…' : '') + '<mark>' + escapeHtml(text.slice(i, i + q.length)) + '</mark>' +
+      escapeHtml(text.slice(i + q.length, i + q.length + 70)) + (text.length > i + q.length + 70 ? '…' : '');
+  }
+  var lastResults = [];
+  function renderSearch(){
+    var q = input.value.trim();
+    results.innerHTML = ''; lastResults = [];
+    if (!q) { hint.textContent = '输入至少 1 个字'; results.innerHTML = '<div class="sr-empty">输入关键词，快速跳到对应的设定、单位或剧情段落。</div>'; return; }
+    var lower = q.toLowerCase();
+    var matches = index.filter(function(item){ if(item.el.closest('#spoilers:not([open])'))return false; return item.text.toLowerCase().indexOf(lower) >= 0 || item.title.toLowerCase().indexOf(lower) >= 0; });
+    matches.sort(function(a, b){
+      var at = a.title.toLowerCase().indexOf(lower) >= 0 ? 0 : 1;
+      var bt = b.title.toLowerCase().indexOf(lower) >= 0 ? 0 : 1;
+      return at - bt;
+    });
+    hint.textContent = matches.length + ' 条结果';
+    if (!matches.length) { results.innerHTML = '<div class="sr-empty">没有找到「' + escapeHtml(q) + '」。</div>'; return; }
+    matches.slice(0, 14).forEach(function(item, idx){
+      lastResults.push(item);
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'sr-item';
+      btn.innerHTML = '<b>' + highlight(item.title, q) + '</b><span>' + (item.group ? '[' + item.group + '] ' : '') + (item.text.toLowerCase().indexOf(lower) >= 0 ? highlight(item.text, q) : escapeHtml(item.text.slice(0, 90))) + '</span>';
+      btn.addEventListener('click', function(){ goResult(item); });
+      results.appendChild(btn);
+    });
+  }
+  function revealTarget(el){
+    var panel = el.closest && el.closest('[data-faction-panel]');
+    if (panel) setFaction(panel.dataset.factionPanel);
+    var card = el.closest && el.closest('.unit-card');
+    if (card) { setUnitFilter('all'); }
+    var hidden = el.closest && el.closest('[hidden]');
+    if (hidden) hidden.hidden = false;
+    var d = el.closest && el.closest('details');
+    if (d) d.open = true;
+    if (el.tagName === 'SUMMARY' && el.parentElement) el.parentElement.open = true;
+  }
+  function goResult(item){
+    revealTarget(item.el);
+    closeSearch();
+    setTimeout(function(){
+      item.el.scrollIntoView({behavior:'smooth', block:'center'});
+      item.el.classList.remove('flash'); void item.el.offsetWidth; item.el.classList.add('flash');
+      setTimeout(function(){ item.el.classList.remove('flash'); }, 1700);
+    }, 60);
+  }
+  function openSearch(){
+    overlay.hidden = false; document.body.style.overflow = 'hidden';
+    renderSearch(); setTimeout(function(){ input.focus(); input.select(); }, 30);
+  }
+  function closeSearch(){
+    overlay.hidden = true; document.body.style.overflow = '';
+  }
+  $('#searchOpen').addEventListener('click', openSearch);
+  input.addEventListener('input', renderSearch);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeSearch(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { if (!overlay.hidden) closeSearch(); closeMenu(); }
+    if (e.key === '/' && overlay.hidden) {
+      var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea') { e.preventDefault(); openSearch(); }
+    }
+    if (overlay.hidden || lastResults.length === 0) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      var items = $$('.sr-item', results); if (!items.length) return;
+      var cur = document.activeElement && document.activeElement.classList.contains('sr-item') ? items.indexOf(document.activeElement) : -1;
+      var next = e.key === 'ArrowDown' ? Math.min(items.length - 1, cur + 1) : Math.max(0, cur - 1);
+      items[next].focus();
+    }
+    if (e.key === 'Enter') {
+      var first = $('.sr-item', results); if (first && !(document.activeElement && document.activeElement.classList.contains('sr-item'))) { e.preventDefault(); first.click(); }
+    }
+  });
+  renderSearch();
+})();
+</script>
+</body>
+</html>

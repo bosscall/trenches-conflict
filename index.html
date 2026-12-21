@@ -1,53 +1,43 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101411"><meta name="description" content="俯瞰战场，操控你的战士，直至你的组织控制内华达的每一寸疆土。">
-<title>终断：冲突 · 官网与玩家 Wiki</title><link rel="stylesheet" href="style.min.css">
-<script defer src="wind.min.js"></script><script defer src="site.min.js"></script><link rel="canonical" href="https://bosscall.github.io/trenches-conflict/"></head>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>终断官网 · MADNESS:TFE</title>
+<meta name="description" content="终断系列游戏与内华达世界观档案。下载《终断：冲突》，探索《终断：大联合军》的阵营、兵种与剧情。">
+<meta name="theme-color" content="#101311"><link rel="canonical" href="https://bosscall.github.io/trenches-conflict/">
+<script>if(/^#(wiki|download|news|maps|atlas|guides|units|downloads|installer|teams|version|availability|query|label)$/.test(location.hash))location.replace('conflict.html'+location.search+location.hash)</script>
+<link rel="stylesheet" href="series.css"><script defer src="wind.min.js"></script><script defer src="series.js"></script>
+</head>
 <body id="home">
-<header><a class="brand" href="#home" aria-label="终断：冲突 首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 36" aria-hidden="true" fill="currentColor"><text x="10" y="30" transform="skewX(-15)" textLength="239" lengthAdjust="spacingAndGlyphs" font-family="Arial Black,Arial,sans-serif" font-size="34" font-weight="1000" stroke="currentColor" stroke-width="0.8" letter-spacing="0.35">MADNESS:TFE</text></svg></a>
-<nav aria-label="主导航"><a href="#wiki">玩家 Wiki</a><a href="#maps">地图图鉴</a><a href="#news">更新日志</a></nav>
-<a class="topdl" href="#download">下载游戏</a></header>
+<header><div class="wrap bar"><a class="brand" href="#home">MADNESS:TFE</a><nav class="links"><a href="#games" data-key="games">系列游戏</a><a href="world.html" data-key="world">世界观档案</a><a href="conflict.html#news" data-key="news">更新日志</a></nav>
+<a class="topdl" href="conflict.html#download" data-key="get">下载《冲突》</a></div></header>
 <main>
-<section class="hero" aria-labelledby="title">
+<section class="hero">
 <div class="field"><img src="assets/wheat.png" alt="" fetchpriority="high"><canvas hidden aria-hidden="true"></canvas></div>
-<div class="intro">
-<div class="kicker">TFE &nbsp; / &nbsp; CONFLICT</div>
-<h1 id="title">终断<span>：</span>冲突</h1>
-<p>俯瞰战场，操控你的战士<br>直至你的组织控制内华达的每一寸疆土</p>
-<div class="actions"><a class="gold" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>下载客户端</a><a class="outline" href="#wiki">新兵指南</a></div>
-<div class="meta" id="version"></div></div>
-<div class="controls"><button id="motion">暂停动效</button><a href="wallpaper.html">动态壁纸</a></div>
-<span class="stamp">NEVADA &nbsp; / &nbsp; 内华达</span>
+<div class="wrap caption">
+<div class="copy"><div class="eyebrow"><i></i> NEVADA &nbsp; / &nbsp; THE FINAL END</div>
+<h1>终断</h1>
+<p data-key="lead">天神统治着内华达。<br>有人为他们而战，有人要终结他们的时代。</p>
+<div class="buttons"><a href="#games" class="gold" data-key="games">系列游戏</a><a href="world.html" data-key="explore">探索世界观</a></div>
+</div></div>
+<div class="wrap extras"><a href="wallpaper.html" data-key="wall">麦浪 · 动态壁纸</a><button id="motion">暂停动效</button></div>
 </section>
-<section id="wiki" class="section">
-<div class="heading"><div><div class="kicker">01 &nbsp; / &nbsp; FIELD MANUAL</div><h2>玩家 Wiki</h2></div>
-<label class="search"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 6 6"/></svg>
-<input id="query" type="search" placeholder="搜索入门、按键、联机…" aria-label="搜索玩家 Wiki"><kbd>/</kbd></label></div>
-<div id="guides"></div>
-<div class="row"><h3>阵营与兵种</h3><div id="teams"><button aria-pressed="true" data-team="nc">联合核心</button><button aria-pressed="false" data-team="agency">反汉克机构</button></div></div>
-<div id="units" aria-live="polite"></div></section>
-<section id="maps" class="section">
-<div class="heading"><div><div class="kicker">02 &nbsp; / &nbsp; MAP ATLAS</div><h2>地图图鉴</h2></div><p>选择地图查看布局 · 游戏内按 <kbd>F6</kbd></p></div>
-<div id="atlas"></div>
+<section class="wrap block" id="games">
+<h2><span data-key="games">系列游戏</span><small>GAMES</small></h2>
+<div class="collection">
+<article class="game combat"><div class="icon"><img width="200" height="200" src="assets/agency_assault.png" alt=""></div>
+<div class="meta" data-key="status">可免费下载 · Windows 64 位</div><h3><a href="conflict.html" data-key="conflict">终断：冲突</a></h3>
+<p data-key="cintro">俯瞰战场，操控你的战士。与队友争夺内华达的每一寸疆土。</p>
+<div class="actions"><a href="conflict.html#download" data-key="download">下载游戏</a><a href="conflict.html#wiki" data-key="wiki">玩家 Wiki</a><a href="conflict.html#maps" data-key="maps">地图图鉴</a></div>
+</article>
+<article class="game nexus"><div class="icon"><svg viewBox="0 0 110 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M55 2 106 31V89L55 118 4 89V31Z M55 16 94 38V82L55 104 16 82V38Z M55 16V104M16 38 94 82M94 38 16 82"/><circle cx="55" cy="60" r="14" fill="#722e22"/></svg></div>
+<div class="meta" data-key="dev">开发中 · 即时战略</div><h3><a href="world.html#overview" data-key="army">终断：大联合军</a></h3>
+<p data-key="nintro">世界联军尚未成立。福布斯麾下的大联合军，刚刚打响统一内华达的战争。</p>
+<div class="actions"><a href="world.html#factions" data-key="factions">阵营</a><a href="world.html#units" data-key="units">兵种</a><a href="world.html#vehicles" data-key="vehicles">载具</a><a href="world.html#story" data-key="story">主线剧情</a></div>
+</article></div>
 </section>
-<section id="news" class="section"><div class="kicker">03 &nbsp; / &nbsp; PATCH NOTES</div><h2>更新日志</h2>
-<article><div><time datetime="2026-12-15">2026-12-15</time><h3>v0.1.49008 · Hub49-Balance1</h3></div><div><h3 id="balanceTitle49008">联机与平衡更新</h3><p id="serverGate49008">联机提示：房内改地图、难度、防堵模式及新版专服判定，需要服务器更新到 DS49-2。旧服务器不会开放新版房间设置。</p><dl id="balance49008"></dl></div></article>
-<article><div><time id="when"></time><h3 id="label"></h3></div>
-<div><h3>两队席位与 AI 队友</h3>
-<p>过渡期：新大厅无响应时，可尝试「终断一区」直连旧服。旧服需要在线。收到新大厅的房间列表后，该入口自动撤下。</p>
-<p>建房时预览地图、选择兵种。进入房间后，两列分别显示双方的真人、AI 和空位。</p>
-<p>房主点空位添加 AI，点 AI 移除。真人加入时优先替换 AI。调整后请重新准备。</p>
-<p>编辑 AI 需要 Rooms4 客户端和专服。主菜单的兵种配置只保存设置，单人练习在本机运行。</p></div></article>
-<article><div><time>2026-12-14</time><h3>Hub49-Web1 · 协议 49</h3></div>
-<div><h3>无损压缩与游戏内更新</h3><p>动作与语音采用无损压缩，保留全部七首本地配乐。</p>
-<p>主菜单右上角新增「检查更新」。确认后自动校验、安装并重启。</p></div></article></section>
-<section id="download" class="section"><div class="kicker">04 &nbsp; / &nbsp; WINDOWS 64-BIT</div><h2>下载游戏</h2>
-<p id="availability">Windows 64 位 · v0.1.49008 · Hub49-Balance1 · 协议 49</p>
-<div id="downloads"><section><h3>首次安装</h3><p>完整解压至空文件夹，进入 Client，双击 ConflictConnect.exe 启动游戏。</p>
-<a class="gold" id="installer" href="https://github.com/bosscall/trenches-conflict/releases/download/v0.1.49008/Conflict-Hub49-Balance1-Client-Win64.zip">下载 ZIP · 458.4 MiB</a><details><summary>SHA-256 校验值</summary><code style="overflow-wrap:anywhere">bdcaf6054e83e774f6bfbbff59ef41a38bf18a34a821e517c27d75c00632368e</code></details></section>
-<section><h3>已经安装？</h3><p>在主菜单右上角选择「检查更新」。确认后，游戏会自动下载、校验并重启。若旧版不支持在线更新，请下载完整包，解压到新目录。</p><a class="outline" href="https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49008">发行说明</a></section></div></section>
+<section class="wrap block archive"><h2><span data-key="world">世界观档案</span><small>WORLD ARCHIVE</small></h2>
+<p data-key="context">造物主、天神与神王，反汉克机构、大联合军和远道而来的硅巢。沿着神代的经文，读到内华达的战争。</p>
+<div class="toc"><a href="world.html#gods" data-key="gods">天神与神王</a><a href="world.html#factions" data-key="sides">三大阵营</a><a href="world.html#units" data-key="roster">单位与英雄</a><a href="world.html#story" data-key="plot">剧情 · 含剧透</a></div>
+</section>
 </main>
-<footer><a href="#home">终断：冲突 &nbsp; / &nbsp; TFE</a><a href="wallpaper.html">麦浪 · 动态壁纸</a><a href="#wiki">玩家 Wiki</a></footer>
-<dialog id="map" aria-labelledby="maptitle"><form method="dialog"><button aria-label="关闭地图">×</button></form><div id="detail"></div></dialog>
-</body></html>
-
+<footer class="wrap"><a href="#home" data-key="official">终断官网</a><span>MADNESS:TFE</span></footer></body></html>
