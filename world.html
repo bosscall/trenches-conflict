@@ -502,6 +502,79 @@
 #spoilers .tag{margin:0 .75rem 0 .25rem}
 footer a{color:var(--gold)}
 @media(max-width:620px){#spoilers>summary{padding:.95rem .4rem;font-size:.92rem}#spoilers .tag{margin:0 .2rem}}
+</style><style>
+html{scroll-behavior:auto;--muted:#aaa59b;--font:17px}
+html.large{--font:20px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.topbar{gap:12px;background:#090a0df2}
+.tools{gap:7px;margin-left:auto}
+.tools select,.tools #size,#dismiss,.dock>*{background:#121317;border:1px solid #554933;color:var(--gold);font:14px var(--sans);padding:0 10px;min-height:40px;cursor:pointer;border-radius:3px}
+.tools .search-btn{height:40px}
+.mainnav a{padding-inline:8px;white-space:nowrap}
+.mainnav{max-height:calc(100dvh - 70px);overflow-y:auto}
+.front{position:relative;isolation:isolate;display:flex;align-items:center;padding:clamp(110px,15vh,165px) 0 60px;min-height:60vh}
+.front>div:first-child{width:min(68%,48rem)}
+.front h2{font:700 clamp(3.2rem,6.6vw,6.3rem)/1.15 var(--serif);margin:26px 0;text-wrap:balance;letter-spacing:.06em}
+.edition:not([lang=zh]) .front h2{font-size:clamp(2.45rem,5vw,5.2rem);letter-spacing:.005em}
+.front p{color:#d5cdbc;font:var(--font)/1.9 var(--sans);max-width:32em;margin:0 0 24px}
+.front small,.see small{color:var(--muted);font-size:14px}
+.front .hero-actions{margin:0 0 16px}
+.seal{position:absolute;z-index:-1;right:5%;top:52%;transform:translateY(-50%);width:min(26vw,315px);aspect-ratio:1;border:1px solid #b088526b;border-radius:50%;background:radial-gradient(circle at 50% 40%,#401c1d 0,#150e11 60%,#b7864826 69%,transparent 70%);box-shadow:0 0 75px #a340272b,inset 0 0 30px #cc813624}
+.seal:before,.seal:after,.seal i,.seal b{position:absolute;content:"";display:block}
+.seal:before{inset:6%;border-radius:50%;border:1px dashed #d3ac675e}
+.seal:after{inset:17%;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 24px #f99c4e47,inset 0 0 32px #ad47182e}
+.seal i{inset:-9% 40% -12%;background:linear-gradient(90deg,#af5551,#f9dc98 50%,#be362d 50%,#8d2623);clip-path:polygon(50% 0,61% 4%,54% 7%,54% 29%,69% 33%,50% 100%,31% 33%,46% 29%,46% 7%,39% 4%);z-index:1}
+.seal b{inset:25% 12% 65%;background:var(--gold);clip-path:polygon(0 0,46% 35%,50% 0,54% 35%,100% 0,50% 100%)}
+.binding{display:grid;grid-template-columns:26% minmax(0,42rem);gap:8%;align-items:start;padding:44px 0 80px;border-top:1px solid var(--line-2)}
+.rail{position:sticky;top:100px;max-height:calc(100dvh - 180px);overflow:auto}
+.rail a{display:flex;align-items:baseline;gap:16px;padding:12px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.rail small,.folio{font:13px/1.6 var(--mono);letter-spacing:.08em;color:var(--gold)}
+.rail .folio{margin:0 0 16px}
+.rail a:hover,.rail a.current,.paths a:hover,.see a:hover{background:var(--gold-soft);color:#ffdd9c}
+.rail a.current{box-shadow:inset 2px 0 var(--gold)}
+.leaf{margin-bottom:70px}
+.leaf h3{font:700 clamp(1.8rem,3.2vw,2.8rem)/1.3 var(--serif);margin:14px 0 1.5rem;text-wrap:balance}
+.leaf p{font-size:calc(var(--font) + 1px);line-height:2;color:#ded9ce;letter-spacing:.025em;margin:0 0 1.1em}
+.edition:not([lang=zh]) .leaf p{letter-spacing:normal;line-height:1.8}
+.see,.paths{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0;padding-top:18px;border-top:1px solid var(--line)}
+.paths a,.see a,.cross{color:var(--gold);font-size:15px}
+.paths a,.see a{padding:7px 10px;border:1px solid var(--line-2)}
+.dock{position:fixed;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:6px}
+.dock>*{display:flex;align-items:center;box-shadow:0 5px 20px #0007}
+#main footer{padding-bottom:88px}
+#main .section :is(p:not(.sub,.en,.ep),li:not(.tl-item),dd){font-size:var(--font);line-height:1.9}
+#main .reveal{opacity:1;transform:none}
+#main :focus:not(:focus-visible){outline:none}
+#main :focus-visible,.tools :focus-visible{outline:2px solid var(--gold)}
+@media(max-width:1150px){.brand-text small,.search-btn span,.search-btn kbd{display:none}.topbar{padding:0 14px}.mainnav a{font-size:13px;padding-inline:6px}}
+@media(max-width:980px){.mainnav:not(.open){visibility:hidden}.mainnav a{font-size:16px}.binding{gap:5%}.brand-text small{display:block}}
+@media(max-width:760px){
+ .front{padding:108px 0 30px;min-height:auto}.front>div:first-child{width:100%}
+ .front h2{font-size:clamp(2.25rem,9vw,3.6rem);margin:20px 0}
+ .seal{opacity:.22;width:180px;right:-35px;top:34%}
+ #home{overflow:clip}
+ .binding{display:block;padding:26px 0 0}
+ .rail{position:static;display:grid;grid-template-columns:1fr 1fr;max-height:none;overflow:visible;margin-bottom:36px}
+ .rail .folio,.rail a:last-child{grid-column:1/-1}
+ .rail a{font-size:15px;gap:7px;padding:10px 4px}
+ .rail small{font-size:11px}.rail a.current{box-shadow:none}
+ .leaf{margin-bottom:50px}
+ .leaf p{font-size:var(--font);line-height:1.95}
+ .topbar,.tools,.brand{gap:5px}.topbar{padding-inline:10px}.brand-text small{display:none}
+ .tools select,.tools #size,.tools .search-btn{padding-inline:7px}
+ .dock{right:10px}
+ .search-results{max-height:52dvh}
+ .hero-actions{gap:6px}
+ .front .btn{padding:11px 14px}
+}
+@media(max-width:375px){.brand-mark{width:23px}.topbar{padding-inline:5px}.tools .menu-btn{width:33px}.rail a{font-size:14px}.tools select,.tools #size{padding-inline:4px}}
+
+.dispatch{max-width:44rem;padding:24px;border-block:1px solid #887046;background:#b789450a}
+.dispatch h3{font:700 1.7rem var(--serif);margin:14px 0}
+.dispatch p{font:var(--font)/2 var(--serif)}
+.front p{text-wrap:balance}
+@media(max-width:760px){.dock{background:#090a0dfc;right:0;bottom:0;padding:6px 12px max(6px,env(safe-area-inset-bottom));left:0;justify-content:flex-end}.dock:not(:has(:not([hidden]))){display:none}html{scroll-padding-bottom:62px}}
 </style></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -517,7 +590,7 @@ footer a{color:var(--gold)}
     <span class="brand-text">终断官网<small>WORLD ARCHIVE · 世界观档案</small></span>
   </a>
   <nav class="mainnav" id="mainnav" aria-label="主导航">
-    <a href="#overview">总览</a>
+    <a href="#home">纪事</a><a href="#overview">总览</a>
     <a href="#gods">神代</a>
     <a href="#factions">阵营</a>
     <a href="#units">单位</a>
@@ -525,6 +598,8 @@ footer a{color:var(--gold)}
     <a href="#story">剧情</a>
   </nav>
   <div class="tools">
+    <select id="language" aria-label="语言 / Language / Язык"><option value="zh">中文</option><option value="en">EN</option><option value="ru">RU</option></select>
+    <button id="size" type="button" aria-label="放大正文" aria-pressed="false">A+</button>
     <button class="search-btn" id="searchOpen" type="button" aria-label="搜索档案">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
       <span>搜索</span><kbd>/</kbd>
@@ -537,31 +612,75 @@ footer a{color:var(--gold)}
   <span id="top"></span>
 
 
-  <section class="hero" id="home">
-    <div class="hero-halo" aria-hidden="true"></div>
-    <div class="hero-bg" aria-hidden="true">终断</div>
-    <div class="hero-streak" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="kicker">MADNESS:TFE · WORLD ARCHIVE</div>
-      <h1>终断<span>：大联合军</span></h1>
-      <p class="hero-en">THE FINAL END : NEXUS CORE</p>
-      <p class="hero-lede">内华达世界观的公开档案。造物主、天神与神王，机构与大联合军，以及误入矿区的硅巢。这里收录已经定下的设定，也标出尚在构思的草案。</p>
-      <div class="hero-actions">
-        <a class="btn btn--solid" href="#overview">进入档案
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn" href="#story">主线剧情（含剧透）</a>
-        <button class="btn" id="copyLink" type="button">复制本页链接</button>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><b>03</b><span>FACTIONS · 三个阵营</span></div>
-        <div class="hero-stat"><b>18 + 2</b><span>UNITS &amp; HEROES · 常规兵种＋英雄</span></div>
-        <div class="hero-stat"><b>8</b><span>AAHW UNITS · 机构常规兵种</span></div>
-        <div class="hero-stat"><b>TFE</b><span>THE FINAL END</span></div>
-      </div>
-    </div>
-    <div class="hero-scroll" aria-hidden="true">SCROLL</div>
-  </section>
+  <section id="home"><h1 class="sr-only">终断 · 世界观档案</h1>
+    <div class="edition" lang="zh" >
+    <div class="front wrap"><div><div class="kicker">THE FINAL END　/　VOL. 01</div>
+    <h2>内华达纪事</h2><p>神王的光环，封印杀戮的剑，还有十万凡人为何肯随一位昔日的工人向天开战。</p>
+    <div class="hero-actions"><a class="btn btn--solid" href="#origin">从第一章读起 →</a>
+    <a class="btn" href="#overview">档案目录</a></div>
+    <small>按章顺读，或沿每章末的关系索引走进档案。主线结局另卷封存。</small></div>
+    <div class="seal" aria-hidden="true"><i></i><b></b></div></div>
+    <div class="binding wrap" id="contents-list"><nav class="rail" aria-label="内华达纪事"><div class="folio">卷一　/　七章</div><a href="#origin"><small>01</small>枯树与万物</a><a href="#crown"><small>02</small>谁的光环</a><a href="#blade"><small>03</small>拔剑之日</a><a href="#hank"><small>04</small>死者也在杀戮之中</a><a href="#twelve"><small>05</small>拳王的最后一招</a><a href="#war"><small>06</small>苍城的长夜</a><a href="#march"><small>07</small>十万人为何行军</a></nav>
+    <div class="leaves"><article class="leaf" id="origin" data-key="origin">
+        <div class="folio">01　/　创世主</div><h3>枯树与万物</h3><p>内华达最古老的地标，是一棵从未有过绿荫的树。</p><p>世界初成，生灵已遍布荒原。它们走过大地的中央，走过那棵枯树，却不知道该往哪里去。赐予它们生命的父神没有指明道路。后来，凡人中最先迈步的那些人，从祂手里接过了足以改天换日的力量。</p><p>最初的天神为大地敷上颜色，汇水成湖，教人以文字。又过了许多世代，内华达人围绕枯树筑起苍穹之鼎。一道信标自城心直贯长空，为机构供给几乎无尽的能源。若有一日连诸神也无力挽回危局，人们便可在这里升起白太阳，唤醒沉睡的父神。</p><p>然而，有一件事，连清醒时的父神也做不到。祂创造了这个世界，却不能随意裁定它此后会长出什么。暴力一旦有了自己的形体，祂也无法将之抹去。</p><p>那形体有一个名字。汉克。</p>
+        <div class="see"><small>关联阅读</small><a href="#crown">谁的光环 ↗</a><a href="#hank">死者也在杀戮之中 ↗</a><a href="#gods">神代经文 ↗</a></div></article><article class="leaf" id="crown" data-key="crown">
+        <div class="folio">02　/　克里斯托弗 · 艾迪特</div><h3>谁的光环</h3><p>创世主为神王之位选定了克里斯托弗。只要他活着，王座便属于他；唯有他死去，才轮得到旁人。</p><p>克里斯托弗与汉克同为概念神。他愿与父神携手。天神大多须出于己愿才会消散，他却能杀死天神；反过来，诸神赖以移山易海的法则之力，却不能取他的性命。</p><p>今日居于王座的是红色的艾迪特。古老的天神相继退场，他留了下来。论及往昔同侪，他自知平凡；论及留下的秩序，他决意一人守住。因此他立下禁令，不许天神亲自干涉人间。远古诸神教凡人书写时，世上还没有这条律令。</p><p>艾迪特也不愿交还王座。他将克里斯托弗的光环戴在了自己头上。只要他不肯摘下，受命的王便不能复生。</p><p>于是，仰望苍穹的内华达人，每一次都能看见神王的光环。只是戴着它的，另有其人。</p>
+        <div class="see"><small>关联阅读</small><a href="#origin">枯树与万物 ↗</a><a href="#blade">拔剑之日 ↗</a><a href="#aidite">神王档案 ↗</a></div></article><article class="leaf" id="blade" data-key="blade">
+        <div class="folio">03　/　神剑 · 福布斯</div><h3>拔剑之日</h3><p>父神陷入深眠以后，世上只剩克里斯托弗能制住汉克。</p><p>他用的是一柄神剑。剑锋贯入汉克的身体，便如封印落下，令杀戮的化身再也不能脱身。许多年里，那柄剑始终留在原处。</p><p>岁月流转，内华达人渐失淳朴。终于有人觊觎剑中的力量，把它拔了出来。人们如愿得到了剑。内华达重新得到了汉克。</p><p>神剑几经易手，辗转落入大联合军领袖福布斯手中。他起初打算将剑送回原处，重新封印汉克。可是，握得住剑的人胜不了汉克，有力量过问此事的天神又不愿过问。</p><p>福布斯本就要推翻诸神。这一次，他更确信那是非走不可的路。等到旧日的神座尽倾，他要亲自把剑刺回去。</p>
+        <div class="see"><small>关联阅读</small><a href="#crown">谁的光环 ↗</a><a href="#hank">死者也在杀戮之中 ↗</a><a href="#march">十万人为何行军 ↗</a></div></article><article class="leaf" id="hank" data-key="hank">
+        <div class="folio">04　/　汉克 · SQ · 2BD</div><h3>死者也在杀戮之中</h3><p>汉克所体现的，是暴力与杀戮的全部过程。挥刀的手属于它，倒在刀下的人也属于它。因此，汉克当然会死。</p><p>重火力能撕碎他的肉身，却不能让暴力从世上绝迹。只要世间暴力尚存，这位凌驾于天神之上的概念神就会归来。没人能预知他下一次现身何地。更坏的是，他还记得自己上一次如何死去。</p><p>迎面交锋，汉克能在速度上越过一号特工，也能同完美典范角力。他能把后者摔倒，却很难真正伤到他。独战时，没能在第一击结束战斗的对手，往往要亲眼看着自己的招式一一失效。但战场上没有人非得同他决斗。密集炮火覆盖一片土地时，武艺再高，也无处落脚。</p><p>为了对付现代火力，他甚至翻开了操作手册，学会驾驶坦克和各式载具。杀戮以外的学问，很少值得他花这样的工夫。</p><p>医生 2BD 说服他为 SQ 出战。SQ 能给他的，恰是他永远不会厌倦的东西：下一个对手。</p>
+        <div class="see"><small>关联阅读</small><a href="#blade">拔剑之日 ↗</a><a href="#twelve">拳王的最后一招 ↗</a><a href="#envoy">神王之使 ↗</a></div></article><article class="leaf" id="twelve" data-key="twelve">
+        <div class="folio">05　/　十二号 · 零号 · 一号</div><h3>拳王的最后一招</h3><p>零号与十二号都曾遇见汉克。十二号是前世界拳王，七十余岁，站立格斗已臻绝顶。他与汉克徒手相搏，打了很久。</p><p>汉克遇见罕有的强手，往往甘愿先挨几拳，任血流过面颊，任骨头折断。等他真正还手，拳王便只撑过了寥寥数招。汉克擒住了十二号，几乎要生生啃去他的脸。</p><p>拳王还藏着一肘。</p><p>那记泰拳肘击将汉克撞开，两名精英特工恰在此时赶到。十二号趁隙脱身。对一个活过数万年、见过无数拳师的对手，拳王将半生所学打到了最后，救命的却是唯一还没使过的一招。</p><p>一号另有办法。神王之使可以召来整座建筑，让其中的精英特工一拥而出。寻常精英七人左右，汉克尚能周旋；若是更高阶的精英，三人合围，胜负便难说了。杀死他一次，与叫他永不归来，终究是两件事。</p>
+        <div class="see"><small>关联阅读</small><a href="#hank">死者也在杀戮之中 ↗</a><a href="#envoy">神王之使 ↗</a><a href="#panel-aahw">机构 ↗</a></div></article><article class="leaf" id="war" data-key="war">
+        <div class="folio">06　/　机构 · 硅巢 · 异界人</div><h3>苍城的长夜</h3><p>苍城的信标昼夜长明。它供得起日夜运转的生产线，却照不见机构必须同时守住的每一条战线。</p><p>作为内华达唯一合法的执法组织，机构既要镇压各地作乱的武装，又把来自天外的矿虫与异界人列为首要目标。起初，他们并不明白自己在讨伐什么。硅巢的矿虫原为采掘而来，机构一次次出兵，反倒教会了它们怎样打仗。</p><p>论眼前的兵力，机构仍占上风。硅巢可以回收尸体，化为繁衍所需的生物质，但卵要孵化，幼虫要长成。机构则储有数以万计的克隆人，植入芯片，配发衣装与枪械，便能迅速填补前线的空缺。</p><p>可仓库里的最后一名士兵，迟早会领走最后一支配给他的枪。只要还有可供摄食的生物质，虫群就能再生一代。若任这场战争绵延下去，先耗尽兵源的将是机构。</p>
+        <div class="see"><small>关联阅读</small><a href="#panel-silicon">硅巢 ↗</a><a href="#panel-aahw">机构 ↗</a><a href="#march">十万人为何行军 ↗</a></div></article><article class="leaf" id="march" data-key="march">
+        <div class="folio">07　/　大联合军 · 福布斯</div><h3>十万人为何行军</h3><p>在机构鞭长莫及的地方，许多武装只懂得从居民手里拿走东西。大联合军带来的第一种秩序，是配给。</p><p>在它治下，犯罪几乎绝迹。一个青壮年愿意留下，愿意服从军纪，愿意与同袍并肩赴死，原因正在这里。等诸方警觉，福布斯麾下已有约十万人。整个内华达，也不过数十万人。</p><p>然而，被视作解放者的军队，同样以暴力维系服从。政战委员在队列间宣讲总监的意志，也会将畏战者处决。实验室从俘虏与平民中取材，近卫尖兵的身上则延续着来自汉克的「杀神基因」。</p><p>福布斯无意割据一隅。他要趁兵锋最盛，一举击穿旧秩序，哪怕暂且把硅巢留在身后。这便是《终断：大联合军》开篇的时刻。世界联军尚未成立，福布斯仍未登神。</p><p>从前，凡人从神手里接过了改天换日的力量。如今，十万凡人正向天上索取决定明日的权柄。</p>
+        <div class="see"><small>关联阅读</small><a href="#blade">拔剑之日 ↗</a><a href="#war">苍城的长夜 ↗</a><a href="#panel-nexus">大联合军 ↗</a><a href="#story">剧情 · 含剧透 ↗</a></div></article><a class="btn" href="#overview">下一卷　设定档案 →</a></div></div></div><div class="edition" lang="en" hidden>
+    <div class="front wrap"><div><div class="kicker">THE FINAL END　/　VOL. 01</div>
+    <h2>Chronicles of Nevada</h2><p>A king’s halo, a sword that held violence captive, and the hundred thousand who marched against the heavens.</p>
+    <div class="hero-actions"><a class="btn btn--solid" href="#en-origin">Start reading →</a>
+    <a class="btn" href="#overview">Archive · 中文</a></div>
+    <small>Read in order or follow the links between chapters. The reference archive is in Chinese. The ending stays sealed.</small></div>
+    <div class="seal" aria-hidden="true"><i></i><b></b></div></div>
+    <div class="binding wrap" id="en-contents-list"><nav class="rail" aria-label="Chronicles of Nevada"><div class="folio">VOL. I　/　INDEX</div><a href="#en-origin"><small>01</small>The barren tree</a><a href="#en-crown"><small>02</small>Whose halo?</a><a href="#en-blade"><small>03</small>The sword drawn</a><a href="#en-hank"><small>04</small>Both sides of the blade</a><a href="#en-twelve"><small>05</small>The champion’s last move</a><a href="#en-war"><small>06</small>The city’s long night</a><a href="#en-march"><small>07</small>Why a hundred thousand march</a></nav>
+    <div class="leaves"><article class="leaf" id="en-origin" data-key="origin">
+        <div class="folio">01　/　The Creator</div><h3>The barren tree</h3><p>At the heart of Nevada stood a tree that had never cast the shade of a single leaf. Life roamed the wastes, but the Father who gave it breath had shown it no road. To the first mortals who struck out on their own, he gave the power to remake the world.</p><p>Those first gods gave the earth colour, gathered water into lakes and taught mortals to write. Generations later a city rose around the tree. Its beacon still feeds the Agency with almost limitless power. Here the White Sun can be raised to wake the Father when even the gods are helpless.</p><p>Yet even awake, the Creator could not dictate all that his creation would become. When violence took flesh, he could not erase it. Its name was Hank.</p>
+        <div class="see"><small>Related</small><a href="#en-crown">Whose halo? ↗</a><a href="#en-hank">Both sides of the blade ↗</a><a href="#gods">Gods ↗</a></div></article><article class="leaf" id="en-crown" data-key="crown">
+        <div class="folio">02　/　Christoff · Aidite</div><h3>Whose halo?</h3><p>The Creator chose Christoff as God-King. While he lived, the throne was his by right. Only his death could make way for another.</p><p>Like Hank, Christoff was a concept made divine. He chose to work with the Father. Most gods fade only by their own will. Christoff can kill them, yet the power of law itself cannot kill him.</p><p>Today the red god Aidite sits on the throne. Last of the ancient gods, he thought himself unremarkable beside his peers, but took their order into his keeping. He forbade divine intervention in mortal affairs. No such law had bound the gods who taught mortals their letters.</p><p>Unwilling to surrender his throne, Aidite put on Christoff’s halo. Until he takes it off, the chosen king cannot rise again.</p>
+        <div class="see"><small>Related</small><a href="#en-origin">The barren tree ↗</a><a href="#en-blade">The sword drawn ↗</a><a href="#aidite">God-King ↗</a></div></article><article class="leaf" id="en-blade" data-key="blade">
+        <div class="folio">03　/　The seal · Phobos</div><h3>The sword drawn</h3><p>When the Father fell into deep slumber, only Christoff could hold Hank. He drove his sword into Hank’s body. There it stayed for years, a seal from which violence itself could not break free.</p><p>In time the people of Nevada lost their innocence. Someone coveted the power of the blade and drew it out. They got the sword. Nevada got Hank back.</p><p>The blade passed through countless hands before reaching Director Phobos. He meant to seal Hank again. None of those willing to try could defeat Hank, and the gods would not intervene. It hardened his resolve to bring them down. Then he would wield the sword himself.</p>
+        <div class="see"><small>Related</small><a href="#en-crown">Whose halo? ↗</a><a href="#en-hank">Both sides of the blade ↗</a><a href="#en-march">Why a hundred thousand march ↗</a></div></article><article class="leaf" id="en-hank" data-key="hank">
+        <div class="folio">04　/　Hank · SQ · 2BD</div><h3>Both sides of the blade</h3><p>Hank embodies the whole act of killing, from the hand that strikes to the life that ends. Of course he can die.</p><p>Heavy fire can tear his body apart. But as long as violence exists, this being who outranks the gods will return. No one knows where. He remembers how he died.</p><p>In a duel he can outpace Agent 01 and grapple with the Paragon, even throw him without doing lasting harm. Fail to end the fight at once and Hank will learn your every move. A barrage gives him nowhere to step.</p><p>To master modern weapons he read manuals and taught himself to drive tanks and other vehicles. Little else holds his attention. The Doctor, 2BD, persuaded him to fight for SQ. They could always find him another opponent.</p>
+        <div class="see"><small>Related</small><a href="#en-blade">The sword drawn ↗</a><a href="#en-twelve">The champion’s last move ↗</a><a href="#envoy">Agent 01 ↗</a></div></article><article class="leaf" id="en-twelve" data-key="twelve">
+        <div class="folio">05　/　Twelve · Zero · Agent 01</div><h3>The champion’s last move</h3><p>Zero and Twelve have both encountered Hank. Twelve, a former world boxing champion in his seventies, fought him barehanded for a long time.</p><p>Hank likes to take the measure of a rare fighter in blood and broken bones, even his own. When he fought in earnest, a few exchanges were enough to pin the champion. Hank nearly bit his face off.</p><p>Twelve had saved one Muay Thai elbow strike. It knocked Hank away just as two elite agents arrived. Twelve escaped. Against a foe tens of thousands of years old, the one move he had never shown was the one that saved him.</p><p>Agent 01 can summon an entire building full of reinforcements. Hank can handle seven lesser elites, yet three of the finest together might beat him. Killing him once is a far cry from keeping him dead.</p>
+        <div class="see"><small>Related</small><a href="#en-hank">Both sides of the blade ↗</a><a href="#envoy">Agent 01 ↗</a><a href="#panel-aahw">Agency ↗</a></div></article><article class="leaf" id="en-war" data-key="war">
+        <div class="folio">06　/　Agency · Silicon Nest · Otherworlders</div><h3>The city’s long night</h3><p>The city beacon can keep the lines running night and day. It cannot guard every front. The Agency, Nevada’s sole lawful authority, fights local warbands while giving priority to the alien miners and Otherworlders. The miners came to extract ore. In trying to exterminate them, the Agency taught them war.</p><p>For now the Agency has the numbers. The Nest reclaims bodies as biomass, but eggs must hatch and young must grow. The Agency has tens of thousands of clones in reserve. A chip, a uniform, a weapon, and another soldier can go to the front.</p><p>One day the reserves will run dry. As long as the swarm can feed, there will be another generation.</p>
+        <div class="see"><small>Related</small><a href="#panel-silicon">Silicon Nest ↗</a><a href="#panel-aahw">Agency ↗</a><a href="#en-march">Why a hundred thousand march ↗</a></div></article><article class="leaf" id="en-march" data-key="march">
+        <div class="folio">07　/　Nexus Core · Phobos</div><h3>Why a hundred thousand march</h3><p>Beyond the Agency’s reach most warbands knew only how to take. Nexus Core brought rationing. Where it ruled, crime all but vanished. Young people had reason to stay and fight. By the time its rivals took notice, Phobos commanded some hundred thousand soldiers in a world of only a few hundred thousand people.</p><p>Yet the liberators enforce obedience with violence. Commissars preach the Director’s will and execute those who falter. Laboratories experiment on captives and civilians. The vanguard carries a legacy taken from Hank, the god-killing gene.</p><p>Phobos means to break the old order in one stroke, even if the Nest must wait. Here the game begins, before the Coalition, before his ascension. Once mortals received the power to shape the earth. Now they march for the right to shape tomorrow.</p>
+        <div class="see"><small>Related</small><a href="#en-blade">The sword drawn ↗</a><a href="#en-war">The city’s long night ↗</a><a href="#panel-nexus">Nexus Core ↗</a><a href="#story">Story · Spoilers ↗</a></div></article><a class="btn" href="#overview">Reference · 中文 →</a></div></div></div><div class="edition" lang="ru" hidden>
+    <div class="front wrap"><div><div class="kicker">THE FINAL END　/　VOL. 01</div>
+    <h2>Летопись Невады</h2><p>Нимб царя, меч, сковавший само насилие, и сто тысяч смертных, восставших против небес.</p>
+    <div class="hero-actions"><a class="btn btn--solid" href="#ru-origin">Читать →</a>
+    <a class="btn" href="#overview">Архив · 中文</a></div>
+    <small>Читайте по порядку или переходите по ссылкам между главами. Справочник на китайском. Финал скрыт.</small></div>
+    <div class="seal" aria-hidden="true"><i></i><b></b></div></div>
+    <div class="binding wrap" id="ru-contents-list"><nav class="rail" aria-label="Летопись Невады"><div class="folio">ТОМ I　/　ГЛАВЫ</div><a href="#ru-origin"><small>01</small>Сухое дерево</a><a href="#ru-crown"><small>02</small>Чей это нимб?</a><a href="#ru-blade"><small>03</small>Когда извлекли меч</a><a href="#ru-hank"><small>04</small>По обе стороны клинка</a><a href="#ru-twelve"><small>05</small>Последний приём чемпиона</a><a href="#ru-war"><small>06</small>Долгая ночь города</a><a href="#ru-march"><small>07</small>Зачем идут сто тысяч</a></nav>
+    <div class="leaves"><article class="leaf" id="ru-origin" data-key="origin">
+        <div class="folio">01　/　Создатель</div><h3>Сухое дерево</h3><p>В самом сердце Невады стояло дерево, ни один лист которого не давал тени. Жизнь уже бродила по пустошам, но Отец, даровавший ей дыхание, не указал пути. Тем из смертных, кто первым проложил собственную дорогу, он дал силу преобразить мир.</p><p>Первые боги раскрасили землю, собрали воды в озёра и научили людей письму. Через много поколений вокруг дерева вырос город. Его маяк по сей день даёт Агентству почти неисчерпаемую энергию. Здесь можно поднять Белое Солнце и разбудить Отца, если даже боги окажутся бессильны.</p><p>Но и наяву Создатель не мог предрешить всю судьбу своего творения. Когда насилие обрело плоть, он не смог стереть его из мира. Имя ему было Хэнк.</p>
+        <div class="see"><small>Связи</small><a href="#ru-crown">Чей это нимб? ↗</a><a href="#ru-hank">По обе стороны клинка ↗</a><a href="#gods">Боги ↗</a></div></article><article class="leaf" id="ru-crown" data-key="crown">
+        <div class="folio">02　/　Кристофф · Айдит</div><h3>Чей это нимб?</h3><p>Создатель избрал Кристоффа царём богов. Пока тот жив, престол по праву принадлежит ему. Лишь его смерть открывает дорогу другому.</p><p>Как и Хэнк, Кристофф — воплощённое понятие, обретшее божественность. Он стал союзником Отца. Обычно лишь по собственной воле боги уходят в небытие. Кристофф способен их убить, а его самого не убьёт даже сила законов мироздания.</p><p>Ныне на престоле восседает красный бог Айдит, последний из древних. Он считал себя заурядным среди равных, но взялся один хранить их порядок. Он запретил богам вмешиваться в дела смертных. Когда боги учили людей писать, такого закона ещё не было.</p><p>Не желая уступать трон, Айдит надел нимб Кристоффа. Пока он не снимет его, избранный царь не воскреснет.</p>
+        <div class="see"><small>Связи</small><a href="#ru-origin">Сухое дерево ↗</a><a href="#ru-blade">Когда извлекли меч ↗</a><a href="#aidite">Царь богов ↗</a></div></article><article class="leaf" id="ru-blade" data-key="blade">
+        <div class="folio">03　/　Печать · Фобос</div><h3>Когда извлекли меч</h3><p>Когда Отец погрузился в глубокий сон, лишь Кристофф мог удержать Хэнка. Он пронзил его мечом. Долгие годы клинок оставался в теле Хэнка, словно печать, из-под которой не вырваться даже самому насилию.</p><p>Со временем жители Невады утратили простодушие. Кто-то позарился на силу клинка и извлёк его. Ему достался меч. Неваде вернулся Хэнк.</p><p>Сменив бесчисленных владельцев, меч попал к директору Фобосу. Он хотел вновь наложить печать. Но никто из готовых сразиться с Хэнком не мог его одолеть, а боги остались в стороне. Фобос ещё твёрже решил свергнуть их и тогда сам взяться за меч.</p>
+        <div class="see"><small>Связи</small><a href="#ru-crown">Чей это нимб? ↗</a><a href="#ru-hank">По обе стороны клинка ↗</a><a href="#ru-march">Зачем идут сто тысяч ↗</a></div></article><article class="leaf" id="ru-hank" data-key="hank">
+        <div class="folio">04　/　Хэнк · SQ · 2BD</div><h3>По обе стороны клинка</h3><p>Хэнк воплощает весь акт убийства. И руку, наносящую удар, и жизнь, которую она обрывает. Конечно, он может умереть.</p><p>Тяжёлые орудия способны разорвать его тело. Но пока существует насилие, тот, кто стоит выше небесных богов, будет возвращаться. Никто не знает где. А он помнит, как погиб.</p><p>В поединке Хэнк может опередить агента 01 и даже повалить Совершенный Образец, хотя едва ли причинит ему серьёзный вред. Если не покончить с боем сразу, Хэнк разгадает каждый приём. И всё же под сплошным обстрелом даже ему некуда ступить.</p><p>Ради современной техники он засел за инструкции и научился водить танки и другие машины. Мало что ещё занимает его ум. Доктор 2BD убедил его сражаться за SQ. Они всегда могли найти ему нового противника.</p>
+        <div class="see"><small>Связи</small><a href="#ru-blade">Когда извлекли меч ↗</a><a href="#ru-twelve">Последний приём чемпиона ↗</a><a href="#envoy">Агент 01 ↗</a></div></article><article class="leaf" id="ru-twelve" data-key="twelve">
+        <div class="folio">05　/　Двенадцатый · Нулевой · 01</div><h3>Последний приём чемпиона</h3><p>И Нулевой, и Двенадцатый встречали Хэнка. Двенадцатому, бывшему чемпиону мира по боксу, было уже за семьдесят. Он долго бился с Хэнком голыми руками.</p><p>Встретив редкого мастера, Хэнк охотно подставляется под удары, даже если ему ломают кости. Когда он взялся за дело всерьёз, ему хватило нескольких приёмов, чтобы схватить чемпиона. Он чуть не откусил ему лицо.</p><p>Двенадцатый приберёг удар локтем из тайского бокса. Хэнка отбросило, подоспели двое элитных агентов, и чемпион ушёл. Против врага, прожившего десятки тысяч лет, его спас единственный приём, которого он ещё не показал.</p><p>У агента 01 есть иной способ: призвать целое здание с подкреплением. Хэнк справится с семью младшими бойцами элиты, но трое лучших вместе могут его одолеть. Убить однажды ещё не значит убить навсегда.</p>
+        <div class="see"><small>Связи</small><a href="#ru-hank">По обе стороны клинка ↗</a><a href="#envoy">Агент 01 ↗</a><a href="#panel-aahw">Агентство ↗</a></div></article><article class="leaf" id="ru-war" data-key="war">
+        <div class="folio">06　/　Агентство · Кремниевый улей · Иномирцы</div><h3>Долгая ночь города</h3><p>Маяк питает заводы день и ночь, но не охраняет все рубежи. Агентство, единственная законная сила Невады, подавляет мятежи, а главными целями считает пришлых рудокопов и иномирцев. Рудокопы прибыли добывать руду. Пытаясь их истребить, Агентство научило их воевать.</p><p>Пока перевес у Агентства. Улей перерабатывает тела в биомассу, но из яиц должно вылупиться потомство, и молодняку нужно время, чтобы вырасти. У Агентства в запасе десятки тысяч клонов. Чип, форма, оружие — и ещё один солдат готов идти на фронт.</p><p>Однажды запас иссякнет. А пока рою есть чем питаться, за одним поколением придёт другое.</p>
+        <div class="see"><small>Связи</small><a href="#panel-silicon">Кремниевый улей ↗</a><a href="#panel-aahw">Агентство ↗</a><a href="#ru-march">Зачем идут сто тысяч ↗</a></div></article><article class="leaf" id="ru-march" data-key="march">
+        <div class="folio">07　/　Ядро Нексуса · Фобос</div><h3>Зачем идут сто тысяч</h3><p>Там, куда не дотягивалось Агентство, банды умели только отнимать. Ядро Нексуса ввело пайки. Под его властью почти исчезла преступность. Молодым было ради чего остаться и воевать. Когда соперники спохватились, у Фобоса было около ста тысяч солдат. А во всём мире жило лишь несколько сотен тысяч человек.</p><p>Но освободители силой поддерживают повиновение. Комиссары проповедуют волю директора и казнят дрогнувших. В лабораториях ставят опыты на пленных и мирных жителях. Авангард унаследовал от Хэнка ген богоубийцы.</p><p>Фобос намерен одним ударом сокрушить прежний порядок. Улей подождёт. Здесь начинается игра: коалиция ещё не создана, Фобос ещё не бог. Когда-то смертные приняли от богов силу менять землю. Теперь они идут за правом решать, каким будет завтрашний день.</p>
+        <div class="see"><small>Связи</small><a href="#ru-blade">Когда извлекли меч ↗</a><a href="#ru-war">Долгая ночь города ↗</a><a href="#panel-nexus">Ядро Нексуса ↗</a><a href="#story">Сюжет · Спойлеры ↗</a></div></article><a class="btn" href="#overview">Справочник · 中文 →</a></div></div></div></section>
+    <aside class="dock"><button id="return" hidden>↶ 返回原处</button><a href="#home" id="contents">目录 ↑</a></aside>
 
 
   <section class="section" id="overview">
@@ -569,19 +688,18 @@ footer a{color:var(--gold)}
       <div class="sec-head reveal">
         <span class="idx" aria-hidden="true">00</span>
         <div class="kicker">OVERVIEW · 档案导览</div>
-        <h2>先看世界，再分清 <em>定论与草案</em></h2>
+        <h2>第二卷　<em>设定档案</em></h2>
         <p class="lede">从神代到内华达战争，已定设定与草案分开标注。主线剧情默认收起。</p>
       </div>
 
-      <blockquote class="manifesto reveal">
-        「造物主是主人，天神们是管家，机构是这个大 house 里的女仆、男佣；外星人纯属外来因素——相当于你的别墅里出现了蟑螂。」
-        <small>内华达的秩序</small>
-      </blockquote>
+      <div class="paths"><strong>沿关系查阅</strong><a href="#ledger">苍城交接簿 · 草案</a>
+    <a href="#crown">克里斯托弗与王位</a><a href="#blade">神剑与封印</a><a href="#hank">汉克与 SQ</a>
+    <a href="#twelve">拳王之战</a><a href="#war">苍城与硅巢</a><a href="#march">福布斯与十万大军</a></div>
 
       <div class="grid g-2 reveal" style="margin-bottom:16px">
         <article class="card">
-          <h3>世界底子 <span class="tag tag--canon">已定</span></h3>
-          <p>内华达世界，底子是《MADNESS: Project Nexus》体系中的坐标——机构 <b>A.A.H.W.</b> 与 <b>Nexus Core</b>。在此之上构筑《终断》的世界观，原著细节不自动继承。</p>
+          <h3>内华达 <span class="tag tag--canon">已定</span></h3>
+          <p>《终断》沿用《MADNESS: Project Nexus》中的内华达、机构与联合核心，在这里，它们有自己的历史。</p>
         </article>
         <article class="card">
           <h3>游戏在主线中的位置 <span class="tag tag--canon">已定</span></h3>
@@ -627,11 +745,11 @@ footer a{color:var(--gold)}
         </article>
 
         <article class="card god-card half reveal">
-          <div class="head"><h3>神王 · 艾迪特</h3><span class="tag tag--canon">已定</span></div>
+          <div class="head"><h3 id="aidite">神王 · 艾迪特</h3><span class="tag tag--canon">已定</span></div>
           <p class="sub">THE GOD-KING AIDITE</p>
-          <p><b>红色的天神</b>，最后一个没有选择消散的古老天神。他资历最老，自然而然成为新天神们的<b>神王</b>。</p>
-          <p>他在始祖天神里最多只算<b>平平无奇</b>；自知与那些始祖天神相比平平无奇，所以打算<b>自己守住远古天神们的秩序</b>。作为唯一在世的远古天神，<b>一人代表着全部远古天神</b>。</p>
-          <div class="chips"><span class="chip canon">红色 · 可能代表权威</span><span class="chip canon">不干涉的执行者</span><span class="chip canon">独守旧秩序</span></div>
+          <p>红色的天神，古老天神中最后一位留世者，如今统领新天神。<a class="cross" href="#crown">克里斯托弗与神王的光环 ↗</a></p>
+          <p>他自知在始祖天神中并不出众，却决意独自守住远古诸神的秩序。</p>
+          <div class="chips"><span class="chip canon">红色天神</span><span class="chip canon">不干涉的执行者</span><span class="chip canon">独守旧秩序</span></div>
         </article>
 
         <article class="card god-card wide reveal">
@@ -663,7 +781,7 @@ footer a{color:var(--gold)}
         <article class="card god-card half reveal">
           <div class="head"><h3>消散与退场</h3><span class="tag tag--canon">已定</span></div>
           <p class="sub">FADING</p>
-          <p>远古天神先后离场：有些天使选择<b>把神力交给别人</b>，然后自己<b>自愿消散</b>；也有些天神<b>直接消散</b>。</p>
+          <p>远古天神先后离场：有些天神选择<b>把神力交给别人</b>，然后自己<b>自愿消散</b>；也有些天神<b>直接消散</b>。</p>
           <p>最后只剩下红色的艾迪特。后来他成了新天神们的王，也是神代唯一的旧秩序。</p>
         </article>
 
@@ -686,7 +804,7 @@ footer a{color:var(--gold)}
         </article>
 
         <figure class="card gods-figure reveal">
-          <img src="assets/gods_reference.png" alt="天神群像参考图：绿底群像剪影" loading="lazy">
+          <img src="assets/gods_reference.png" alt="天神群像参考图：绿底群像剪影" loading="lazy" width="1720" height="716">
           <figcaption>天神群像参考。黑圆带黄光、白帽白衣持杯、红黑火焰红环、悬浮灰白圆头、深蓝与暗蓝裂纹头等造型，名讳对应未标。</figcaption>
         </figure>
 
@@ -727,7 +845,7 @@ footer a{color:var(--gold)}
 
       <div class="truth-callout reveal">
         <h3>「不干涉」的真相 <span class="tag tag--canon">已定</span></h3>
-        <p>目前天神<b>不能亲自出手干涉下方</b>。但远古天神其实没有这条规矩——是<b>艾迪特</b>想守住远古天神已经做好的世界、不让别的天神乱搞，才定下的禁令。</p>
+        <p>目前天神<b>不能亲自出手干涉下方</b>。但远古天神其实没有这条规矩——是<b>艾迪特</b>想守住远古天神已经做好的世界、约束其余天神，才定下的禁令。</p>
         <p>实际并非如此：<b>天神介入反而会让世界变得更好。</b>艾迪特有时会悄悄让<b>机构</b>去做他想让机构做的事；其他天神则暗中扶持凡人势力，达成各自目的。</p>
         <p class="small muted" style="margin-bottom:0">但没有任何天神扶持大联合军（NC）。</p>
       </div>
@@ -760,7 +878,7 @@ footer a{color:var(--gold)}
         <article class="ftree-card" style="--fc:var(--amber)">
           <div class="root">FAMILY 03 · 母阵营</div>
           <h3>天外旅客</h3>
-          <div class="fbranch"><span class="cur">当前 · 硅巢</span><span class="future">兄弟 · 异界人（日后出）</span></div>
+          <div class="fbranch"><span class="cur">当前 · 硅巢</span><span class="future">兄弟 · 异界人</span></div>
           <p>硅巢的兄弟阵营叫异界人，两者同属天外旅客。</p>
         </article>
       </div>
@@ -797,12 +915,12 @@ footer a{color:var(--gold)}
               <dt>执法</dt><dd>1337（＝特工＝1337特工）负责执法、管理与监督；名字源自世界上第一批 1337 名执法者，暗含「官方执法者」。</dd>
               <dt>军备</dt><dd>只有机构能量产半机械仿生士兵（ATP 系列）；平时常备约上万人，战时成批建造。产多则维护负担沉重，且 ATP 无法自行维护（占地）；历史上并非没有出现过 ATP 失控事件。</dd>
               <dt>苍城</dt><dd>苍穹之鼎（简称苍城）的中央信标光柱由天神以法则之力维持，带来近乎无限的能源；机构物资长期过剩，瓶颈在储存能力。</dd>
-              <dt>对阵硅巢</dt><dd>知道它们在采矿、也知道其他组织「上供」，但不知道这些外星生物从哪来、到底想干嘛。只有机构主动去揍它们。</dd>
+              <dt>对阵硅巢</dt><dd>知道它们在采矿、也知道其他组织「上供」，但不知道这些外星生物从哪来、到底意欲何为。只有机构主动出兵讨伐它们。</dd>
             </dl>
           </aside>
         </div>
 
-        <h4>教条：说脏话不再是死罪 <span class="tag tag--canon">已定</span></h4>
+        <h4>教条：污名与失检 <span class="tag tag--canon">已定</span></h4>
         <div class="quote-line">
           「骂人＝泼脏水。给敌人泼脏水是职责、受鼓励，越脏越好；给自己人泼脏水是罪过。」
         </div>
@@ -814,7 +932,7 @@ footer a{color:var(--gold)}
               <li>他们知道神王的存在，但<b>大部分人并不知道神王叫什么</b>；对天神几乎言听计从。</li>
               <li>艾迪特让机构做事，往往<b>以整个天神的名义下达</b>；机构非常知情，<b>知情到神王的每一句话</b>。</li>
               <li>审判与净化形式很多，往往是<b>公开审理与皮肉之苦</b>；<b>除虫＝直接杀灭</b>，由 1337 负责。</li>
-              <li>说脏话不再算死罪；对己方的秽语按罪过／失检，走告解、净化、受罚赎罪。</li>
+              <li>对同袍口出秽言属失检之罪，须告解、净化、受罚赎罪。</li>
             </ul>
           </div>
           <div class="mini">
@@ -831,19 +949,19 @@ footer a{color:var(--gold)}
 
         <h4>英雄单位：1 号特工（01）· 神王之使 <span class="tag tag--canon">已定</span></h4>
         <div class="hero-card">
-          <h5>01 · 神王在内华达的权威象征</h5>
-          <div class="ep">2号负责决策 · 1号是神王之使 · 「以下称 01」</div>
+          <h5 id="envoy">01 · 神王在内华达的权威象征</h5>
+          <div class="ep">2号负责决策 · 1号是神王之使 · 代号 01</div>
           <p class="small" style="color:var(--ink-2); margin:0">以有史以来最强的 1337 特工，最字几乎体现在所有层面上；职责已不在特工范畴。他穿朴素的初代特工制服，没有任何彰显个性的装饰——这身古老制服与堪比活化石的本尊，对旁人宛如<b>神王亲临</b>。</p>
-          <p class="small" style="color:var(--ink-2); margin:8px 0 0">刚诞生于世便展现卓越战斗天赋，唯有他短暂阻停了狂暴的杀戮化身；因此被新任神王瞥见并赐予宝贵的神力。他不是天神，却成了<b>神在世间的代理人</b>。01 只服从神王，只对 AAHW 负责。</p>
+          <p class="small" style="color:var(--ink-2); margin:8px 0 0">刚诞生于世便展现卓越战斗天赋，唯有他短暂阻停了狂暴的杀戮化身；因此被新任神王瞥见并赐予宝贵的神力。他不是天神，却成了<b>神在世间的代理人</b>。01 只服从神王，只对 AAHW 负责。<a class="cross" href="#twelve">精英特工与汉克 ↗</a></p>
           <details class="more">
             <summary>01 的神力全录</summary>
             <div class="inner">
               <ul class="power-list">
-                <li>比世上任何存在强大远甚，神王之使不惧一般天神与恶魔。</li>
+                <li>神王之使不惧一般天神与恶魔。</li>
                 <li>上千年战斗经验；冷热兵器、武学、致命秘术全部精通；战斗智商高到一眼点破套路。</li>
                 <li>极限速度达<b>光速的四倍整</b>；看似分身作战，实则一人多线程处理几十上百条独立信息。</li>
                 <li>极限四倍光速下可完美分为<b>四人</b>；再多便有细微频闪，分身越多频闪越明显。</li>
-                <li>神力护体，无法以任何方式造成实质性伤害。</li>
+                <li>神力护体，常规武器无法造成实质性伤害。</li>
                 <li>以神王之力将任何冷兵器附魔为<b>「神王剑」</b>：刀身漆黑、锐缘红光，无视一切物质，可切割包括其他天神在内的万物。</li>
                 <li>意识隔空控物（撕碎、扔开、压扁）；随时悬浮、一飞冲天、去往任何地方。</li>
                 <li>被允许拥有扭曲现实的权限：瞬移的方式是改变世界的位置，而非挪动自身。</li>
@@ -884,7 +1002,7 @@ footer a{color:var(--gold)}
           <aside class="factbox">
             <dl>
               <dt>编制</dt><dd>母阵营＝大联合军；当前「大联合军」＝其<b>主力部队</b>；后续子阵营＝冲锋队、暴乱实体。</dd>
-              <dt>领袖</dt><dd>福布斯，头衔联合计划总监；英文按原作 Phobos（Director Phobos）；中文沿用旧写「福布斯」。</dd>
+              <dt>领袖</dt><dd>福布斯，头衔联合计划总监；Director Phobos。<a class="cross" href="#march">十万人为何行军 ↗</a></dd>
               <dt>目标</dt><dd>取代的是<b>全部天神</b>，成为唯一新神；反抗天神是它存在的理由。</dd>
               <dt>对敌</dt><dd>一般敌人：无信者、野蛮人、被遗弃者。机构：天神走狗，简称走狗。</dd>
               <dt>天神</dt><dd>没有任何天神暗中扶持 NC。</dd>
@@ -909,12 +1027,12 @@ footer a{color:var(--gold)}
         <div class="two-col">
           <div class="mini">
             <h5>政战委员</h5>
-            <p>从狂热者里选出来的狂热者，<b>比掷弹兵更魔怔</b>；为大联合军做思想工作、洗脑其他人、枪毙懦夫、鼓舞士气，<b>更像是福布斯的传道士</b>。</p>
+            <p>从狂热者里选出来的狂热者，<b>信仰比掷弹兵更为狂热</b>；为大联合军做思想工作、洗脑其他人、枪毙懦夫、鼓舞士气，<b>更像是福布斯的传道士</b>。</p>
             <p class="small muted">F 鼓舞士气（CD 30）：25m 内持续 10 秒，每名军官使新增压力 ×0.75，两名 ×0.5625，不扣已有压力，可叠加。</p>
           </div>
           <div class="mini">
             <h5>技术来源</h5>
-            <p><b>近卫尖兵</b>通过克隆「杀神基因」而诞生。<b>杀神基因是汉克</b>。克隆杀神基因把 NC 的技术来源与目的（战胜天神）接上：他们在用天神的敌人造兵。</p>
+            <p>大联合军从<a class="cross" href="#hank">汉克</a>身上取得「杀神基因」，以克隆技术造就近卫尖兵。「杀神基因」也是升神器具的副产物。</p>
             <p><b>完美典范（下称超人）</b>：NC 造物，史上最强大的超级英雄，亦是有史以来最强大的自然个体存在；能力全文见「剧情」页。</p>
           </div>
         </div>
@@ -976,11 +1094,11 @@ footer a{color:var(--gold)}
           </div>
           <aside class="factbox">
             <dl>
-              <dt>阵营树</dt><dd>母阵营＝<b>天外旅客</b>；兄弟阵营＝<b>异界人</b>（日后出）。</dd>
-              <dt>主人</dt><dd>硅基文明。认为只有硅基生命体才真正拥有智慧；碳基生命要么是矿物，要么是别家硅基文明制造来卷自己的矿机。</dd>
+              <dt>阵营树</dt><dd>母阵营＝<b>天外旅客</b>；兄弟阵营＝<b>异界人</b>。</dd>
+              <dt>主人</dt><dd>硅基文明。认为只有硅基生命体才真正拥有智慧；碳基生命要么是矿物，要么是别家硅基文明制造用来争夺资源的矿机。</dd>
               <dt>层级</dt><dd>主人 → <b>主宰</b>（这颗星球的最高指挥官）→ <b>王虫</b>（工头／监工，指挥虫群）→ 工虫／跳虫／盾虫等。</dd>
-              <dt>认知差</dt><dd>普通内华达人完全不知道它们是采矿机，只当外来虫害，叫它们「蟑螂」；机构知道它们在采矿与上供，但不知道从哪来、想干嘛。</dd>
-              <dt>其他组织</dt><dd>怕外星人，为避免被搞而<b>主动上供</b>；只有机构主动去揍外星矿工；外星矿工越来越强，主要就是机构逼出来的。</dd>
+              <dt>认知差</dt><dd>普通内华达人完全不知道它们是采矿机，只当外来虫害，叫它们「蟑螂」；机构知道它们在采矿与上供，但不知道从哪来、意欲何为。</dd>
+              <dt>其他组织</dt><dd>为求免遭袭击而<b>主动上供</b>；只有机构主动出兵讨伐外星矿工；外星矿工越来越强，主要就是机构逼出来的。</dd>
               <dt>NC</dt><dd>打算先战胜天神再清算外星矿工；除非它们先招惹，不会主动大规模进攻。</dd>
               <dt>兵源</dt><dd>能够摄食生物质并持续繁殖虫群，兵源补充近乎无限。</dd>
             </dl>
@@ -992,7 +1110,7 @@ footer a{color:var(--gold)}
           <div class="um"><b>工虫</b>约 <b>3m 长、1.3m 高</b>（再大就钻不进矿坑）。灵活尖锐的六足，能站在凹凸矿洞任何表面；两只巨大锋利前爪刨土刨矿，把几克的矿石刨出、吃进嘴。肚子很大：取矿→吃进嘴→跑进消化池，把身体连同矿石一起消化并顺便提纯；消化池里有耐消化液的虫子负责收集提纯后的矿石。</div>
           <div class="um"><b>跳虫</b>更灵巧、体型更小，可以到处跳跃，专门采集缝隙里的小矿石。</div>
           <div class="um"><b>盾虫</b>一开始只有工虫与跳虫；为防矿难而演化／培养出的特化「保安」，需要用<b>额外资源</b>养育。</div>
-          <div class="um"><b>王虫</b>工头／监工，有智慧的虫子；管纪律、管作业，防止自己人把自己人玩死；<b>虫群指挥所所长腿、能跑</b>，指挥虫群的就是一只王虫。</div>
+          <div class="um"><b>王虫</b>工头／监工，有智慧的虫子；管纪律、管作业，防止矿群自相残害。王虫本身就是一座能移动的指挥所。</div>
         </div>
         <p class="small muted" style="margin-top:8px">还有这颗星球的最高指挥官<b>主宰</b>。</p>
 
@@ -1001,17 +1119,17 @@ footer a{color:var(--gold)}
           <div class="mini">
             <h5>从「矿」到「生物机械」</h5>
             <ul class="list-clean">
-              <li>初衷是采矿，不是来打架的；高级文明没给它们任何战斗数据，它们实际上是第一次面临流血冲突。</li>
+              <li>初衷是采矿，并非征战；高级文明没给它们任何战斗数据，它们实际上是第一次面临流血冲突。</li>
               <li>最初当内华达人是「会打人的矿」「不优质的害矿」「自然灾害」。</li>
-              <li>内华达人是先动手的一方；抢矿与矿难频发之后，它们才跟着学会打架、学到内华达人的东西。</li>
+              <li>内华达人是先动手的一方；抢矿与矿难频发之后，它们才跟着学会作战、学到内华达人的东西。</li>
               <li>随着被持续围剿，它们把内华达人当成「高等生物机械」，不承认是真正的生命文明。</li>
             </ul>
           </div>
           <div class="mini">
             <h5>生物改造与适应</h5>
-            <p>它们会通过<b>自我递归</b>研发新的生物武器，把内华达人爆改成各种掉 San 的玩意儿，作为应对「自然灾害」的适应对策。</p>
-            <p>例子：把内华达人改造成虫子，或者直接做成「<b>豌豆射手</b>」种在地里当炮塔；抓来的实验体被称为「<b>受污染的矿</b>」。改造单位目前是候选方向，不是已定兵种。</p>
-            <p>因为要往地下钻、虫子乱蹦容易塌方，所以它们生命力极顽强、外壳像岩石一样坚硬，很难打死；<b>但用炮还是能一炸一片。</b></p>
+            <p>它们会通过<b>自我递归</b>研发新的生物武器，将内华达人改造成形貌可怖的异种，作为应对「自然灾害」的适应对策。</p>
+            <p><span class="tag tag--draft">草案</span> 被俘的实验体称作「受污染的矿」，或将化作虫形，或被植于地下，成为活体炮塔。</p>
+            <p>为在地下塌方中存活，矿虫生有岩石般的硬壳，却仍难抵密集炮火。</p>
           </div>
         </div>
 
@@ -1025,14 +1143,14 @@ footer a{color:var(--gold)}
         </ul>
       </div>
 
-      <h4 style="font-family:var(--serif); font-size:1.22rem; margin:32px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); letter-spacing:.02em">战略纵深 · 增补</h4>
+      <h4 style="font-family:var(--serif); font-size:1.22rem; margin:32px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); letter-spacing:.02em">战略纵深 · 战争潜力</h4>
       <div class="grid g-2 reveal">
         <article class="card">
           <h3>人口与总体力量 <span class="tag tag--canon">已定</span></h3>
-          <p>全世界人口约<b>数十万</b>。仅看短期纸面数据，大联合军强于其他所有组织的总和；但进入持久战，<b>硅巢</b>与<b>机构</b>的兵源补充潜力近乎无限。</p>
+          <p>全世界人口约<b>数十万</b>。仅看短期纸面数据，大联合军强于其他所有组织的总和；机构补兵快，却受克隆储备所限；若战争旷日持久，能够持续繁衍的硅巢反占优势。<a class="cross" href="#war">苍城的长夜 ↗</a></p>
         </article>
         <article class="card">
-          <h3>硅巢 · 无穷兵源 <span class="tag tag--canon">已定</span></h3>
+          <h3>硅巢 · 世代繁衍 <span class="tag tag--canon">已定</span></h3>
           <p>能够摄食<b>生物质</b>并持续繁殖虫群，补充兵源近乎无限。对任何对手而言，这都是一场拖不起的消耗战。</p>
         </article>
         <article class="card">
@@ -1050,7 +1168,14 @@ footer a{color:var(--gold)}
   </section>
 
 
-  <section class="section" id="units">
+  <article class="dispatch wrap" id="ledger">
+<span class="tag tag--draft">草案 · 民间见闻</span>
+<h3>苍城交接簿</h3>
+<p>我父亲在西库守了一辈子夜。他教我交班的时候，先把灯关了，再朝门缝底下看。若有一道白线，便在簿上记「信标如常」。</p>
+<p>我问他，若有一天底下黑了呢？</p>
+<p>他翻到簿子末尾，指给我看。那里夹着一根火柴。</p>
+<a class="cross" href="#war">回到苍城的长夜 ↗</a></article>
+<section class="section" id="units">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="idx" aria-hidden="true">03</span>
@@ -1145,7 +1270,7 @@ footer a{color:var(--gold)}
         <article class="unit-card reveal" data-faction="nexus">
           <div class="unit-top"><h3>掷弹兵</h3><span class="tier">T2</span></div>
           <div class="unit-en">GRENADIER</div>
-          <p class="unit-role">追求荣耀和总监认可，构成数十万大联合军的主体，仅听命于福布斯的精锐武装。</p>
+          <p class="unit-role">追求荣耀和总监认可，构成大联合军的主体，仅听命于福布斯的精锐武装。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>TAR-21</dd></div><div><dt>散布</dt><dd>×1.1</dd></div></dl>
           <div class="uskill"><b>F 投掷</b>（CD 30）：兵营切换冲击手雷／高爆手雷／炸药包。</div>
         </article>
@@ -1159,14 +1284,14 @@ footer a{color:var(--gold)}
         <article class="unit-card reveal" data-faction="nexus">
           <div class="unit-top"><h3>政战委员</h3><span class="tier">T2</span></div>
           <div class="unit-en">COMMISSAR</div>
-          <p class="unit-role">从狂热者里选出来的狂热者，比掷弹兵更魔怔；做思想工作、洗脑、枪毙懦夫、鼓舞士气，更像福布斯的传道士。</p>
+          <p class="unit-role">从狂热者里选出来的狂热者，信仰比掷弹兵更为狂热；做思想工作、洗脑、枪毙懦夫、鼓舞士气，更像福布斯的传道士。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>左轮手枪</dd></div><div><dt>资源</dt><dd>900</dd></div></dl>
           <div class="uskill"><b>F 鼓舞士气</b>（CD 30）：规则同 ATP.C，可叠加；25m 内持续 10 秒，减轻新增压力。</div>
         </article>
         <article class="unit-card reveal" data-faction="nexus">
           <div class="unit-top"><h3>近卫尖兵</h3><span class="tier">T3</span></div>
           <div class="unit-en">NEXUS VANGUARD</div>
-          <p class="unit-role">通过克隆杀神基因而诞生的完美杀戮机器，带着一丝无情且残暴的神性，武艺与体质都无可挑剔。杀神基因＝汉克。</p>
+          <p class="unit-role">通过克隆杀神基因而诞生的完美杀戮机器，带着一丝无情且残暴的神性，武艺与体质都无可挑剔。杀神基因源自汉克。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>110</dd></div><div><dt>护甲</dt><dd>重甲</dd></div><div><dt>武器</dt><dd>MP5</dd></div><div><dt>资源</dt><dd>1150</dd></div></dl>
           <div class="uskill"><b>F 无形</b>（CD 60，10 秒）：闪过轻型枪弹、防压力。</div>
         </article>
@@ -1368,18 +1493,18 @@ footer a{color:var(--gold)}
             </li>
             <li class="tl-item">
               <span class="tl-tag">02 / 1号出动</span>
-              <h4>超人被打败，城市被打残</h4>
-              <p>天神派 1 号想把 NC 打对穿，却遇上完美典范（简称超人）——NC 造物。战斗余波把许多组织的城市打残，间接让 NC 推进更顺利。1 号解决超人后，想去解决福布斯时被白天神拦住：目睹其悲惨，白天神想饶福布斯和那十万人一命。</p>
+              <h4>完美典范陨落</h4>
+              <p>诸神遣一号直取大联合军。迎战他的是完美典范，人称超人，诞生于福布斯五件成神器具问世之前。两道身影在高空相撞，余波摧残沿途诸城，反为大联合军开了路。完美典范战死。一号正要追击，白天神却拦住了他，愿以解散大军为条件，赦免福布斯和那十万人。</p>
             </li>
             <li class="tl-item">
               <span class="tl-tag">03 / 登神</span>
-              <h4>五件成神器具，把力量改成正无穷</h4>
-              <p>福布斯原地登神；1 号撞开白天神想用身体撞死他没成功。福布斯融合五件成神器具，力量数值改到正无穷，把 1 号甩飞得沿世界飞好几圈、撞塌无数建筑，不知埋哪了。</p>
+              <h4>登神之始</h4>
+              <p>福布斯没有解散大军。他当场启动登神之仪，借五件成神器具将力量推向无穷。一号撞开白天神，仍没能阻止他，反被掷出，绕行世界数周，沿途楼宇尽毁。</p>
             </li>
             <li class="tl-item">
-              <span class="tl-tag">04 / 3v1</span>
-              <h4>白天神加汉克加 1 号</h4>
-              <p>白天神把福布斯抓到世界边界单挑，又传 1 号与汉克过来展开 3v1。本来快赢了，白天神却硬要嘴炮他：动物性不代表人性，克服动物性而催生的美好品质才是真正的人性。福布斯按着天神脑袋摩擦，一拳打碎其肉身；一个意念把汉克炸成肉末；与 1 号回主世界后当众回收了他的神力。1 号不带神力仍是最强，艰难解决几个汉克克隆体后逃脱，把福布斯要成神的消息带回。</p>
+              <span class="tl-tag">04 / 世界边界</span>
+              <h4>白天神的劝诫</h4>
+              <p>白天神将福布斯带到世界边界，又唤来一号与汉克。三人胜券在握之际，白天神告诉他，人的可贵，恰在于能越过兽性。福布斯一度求死，却不敢把十万人的性命交给胜者。他击碎白天神的肉身，一念之间摧毁汉克的躯体，回到主世界后又收走了一号的神力。一号仍杀出近卫尖兵的包围，击退数名汉克克隆体，向诸神报信。</p>
             </li>
             <li class="tl-item">
               <span class="tl-tag">05 / 唯一的最后一步</span>
@@ -1388,8 +1513,8 @@ footer a{color:var(--gold)}
             </li>
             <li class="tl-item">
               <span class="tl-tag">06 / 神战</span>
-              <h4>世界变成废墟，天神全部陨落</h4>
-              <p>天神各自动用移山填海、规则抹除。世界出现巨量 bug：天上落枪械雨、街道空间撕裂、死去很久的人再度现身、他维度军队入侵、时间忽快忽慢。持续几天后平息——代价是全世界废墟、天神全部陨落，福布斯成为货真价实唯一新神。</p>
+              <h4>神战之后</h4>
+              <p>群山易位，大海倾覆，法则彼此冲撞。枪械如雨落下，街道裂开，久已入土的亡者重返世间，异维的军队越界而来，连光阴也失了准绳。数日后，战声止息。参战的天神尽数陨落，福布斯独立于世界的废墟之上。</p>
             </li>
             <li class="tl-item">
               <span class="tl-tag">07 / 我永远是对的</span>
@@ -1399,7 +1524,7 @@ footer a{color:var(--gold)}
             <li class="tl-item">
               <span class="tl-tag">08 / 白太阳</span>
               <h4>苍穹之鼎市中心，上万年来第一次</h4>
-              <p>联军筑防线当炮灰，行动小组由只剩意识的白天神引向苍穹之鼎市中心，启动装置升起<b>白太阳</b>——上万年来从未升起过，因为天神不屑于用。福布斯从恶魔咒骂里得知此事，催军猛攻，但白太阳还是升起来了。</p>
+              <p>联军以血肉守住防线，行动小组由只剩意识的白天神引向苍穹之鼎市中心，启动装置升起<b>白太阳</b>——上万年来从未升起过，因为天神不屑于用。福布斯从恶魔咒骂里得知此事，催军猛攻，但白太阳还是升起来了。</p>
             </li>
             <li class="tl-item">
               <span class="tl-tag">09 / 造物主的茶</span>
@@ -1422,8 +1547,8 @@ footer a{color:var(--gold)}
         <article class="cast-card"><h4>白天神 · 普罗米修斯</h4><div class="role">THE DAY GOD</div><p>2BD 的地下党参透了 NC 与福布斯的真实目的，白天神因此来帮凡人。肉身被福布斯打碎，只剩意识，未参加神战因而未被抹除。</p></article>
         <article class="cast-card"><h4>2BD / 医生</h4><div class="role">THE DOCTOR</div><p>带领地下党；说服大部分组织成立世界联军；废墟上劝福布斯收手；重启后在咖啡厅看报。</p></article>
         <article class="cast-card"><h4>1号（01）</h4><div class="role">ENVOY OF THE GOD-KING</div><p>神王之使。被天神派去打穿 NC；解决超人；被福布斯回收神力后仍是最强；击退汉克克隆体并逃走报信。</p></article>
-        <article class="cast-card"><h4>汉克</h4><div class="role">THE GOD-KILLING GENE</div><p>「杀神基因」的来源。被白天神找来参战，被福布斯一个意念炸成肉末；死后仍有汉克克隆体。</p></article>
-        <article class="cast-card"><h4>0</h4><div class="role">DEFERRED</div><p>福布斯犹豫时「0 已经成一坨烂肉了」。</p></article>
+        <article class="cast-card"><h4>汉克</h4><div class="role">THE GOD-KILLING GENE</div><p>「杀神基因」的来源。被白天神找来参战，肉身被福布斯摧毁。<a class="cross" href="#hank">概念神与死亡 ↗</a></p></article>
+        <article class="cast-card"><h4>零号</h4><div class="role">ZERO</div><p>曾与汉克相遇。<a class="cross" href="#twelve">同行档案：十二号 ↗</a></p></article>
         <article class="cast-card"><h4>超人 · 完美典范</h4><div class="role">NC 造物 · THE PARAGON</div><p>NC 造物，史上最强大的超级英雄，也是有史以来最强大的自然个体存在；终局被 1 号解决。</p></article>
         <article class="cast-card"><h4>造物主</h4><div class="role">THE CREATOR</div><p>纯白空间中倒茶的神，点评福布斯「一直是对的，但从来没选对过一次」；让世界重启。</p></article>
         <article class="cast-card"><h4>联合核心 / 联合城</h4><div class="role">NEXUS CORE · BEFORE</div><p>世界性中立和平组织，大本营是联合城；福布斯夺权后改名为大联合军。</p></article>
@@ -1457,7 +1582,7 @@ footer a{color:var(--gold)}
       <p>《终断：大联合军》世界观档案 · 网页版<br>
       <a href="index.html">终断官网</a>　/　<a href="conflict.html">终断：冲突</a></p>
       <div>
-        <button class="to-top" id="toTop" type="button">返回顶部</button>
+        <button class="btn" id="copyLink" type="button">复制本页链接</button> <button class="to-top" id="toTop" type="button">返回顶部</button>
         <div class="mono">THE FINAL END · TFE</div>
       </div>
     </div>
@@ -1469,8 +1594,8 @@ footer a{color:var(--gold)}
   <div class="search-panel">
     <div class="search-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input id="searchInput" type="search" placeholder="搜索：福布斯、艾迪特、白太阳、硅巢、主战坦克…" autocomplete="off" spellcheck="false">
-      <kbd>ESC</kbd>
+      <input id="searchInput" type="search" aria-label="搜索档案" placeholder="搜索：福布斯、艾迪特、白太阳、硅巢、主战坦克…" autocomplete="off" spellcheck="false">
+      <button id="dismiss" aria-label="关闭搜索">×</button>
     </div>
     <div class="search-results" id="searchResults" aria-live="polite"></div>
     <div class="sr-foot"><span>剧情展开后才会加入搜索</span><span id="searchHint">输入至少 1 个字</span></div>
@@ -1596,34 +1721,159 @@ footer a{color:var(--gold)}
 
   /* ---- search ---- */
   var overlay = $('#searchOverlay'), input = $('#searchInput'), results = $('#searchResults'), hint = $('#searchHint');
+  const id=x=>document.getElementById(x);
+const lang=new URL(location.href).searchParams.get('lang');
+const locale=['en','ru'].includes(lang)?lang:'zh';
+const local=(zh,en,ru)=>({zh,en,ru})[locale];
+const edition=$('.edition[lang='+locale+']');
+$$('.edition').forEach(e=>e.hidden=e!==edition);
+const chapter=key=>$('.leaf[data-key="'+key+'"]',edition);
+const back=id('return'), size=id('size'), story=id('spoilers');
+const ui=(node,str)=>node.textContent=str;
+id('language').value=locale;
+ui(back,local('↶ 返回原处','↶ Back','↶ Назад'));
+ui(id('contents'),local('纪事目录 ↑','Chapters ↑','Главы ↑'));
+id('contents').href='#'+$('.binding',edition).id;
+function track(){
+  const active=$$('.leaf',edition).find(x=>x.getBoundingClientRect().bottom>112 && x.getBoundingClientRect().top<innerHeight*.8);
+  $$('.rail a',edition).forEach(a=>a.classList.toggle('current',a.hash==='#'+active?.id));
+  id('contents').hidden=scrollY<$('.binding',edition).offsetTop+60;
+}
+window.addEventListener('scroll',track,{passive:true});track();
+if(locale!=='zh'){
+  const words=local([],['Chronicles','Index','Gods','Factions','Units','Vehicles','Story'],['Летопись','Обзор','Боги','Стороны','Бойцы','Техника','Сюжет']);
+  navLinks.forEach((a,i)=>ui(a,words[i]));
+  ui($('#searchOpen span'),local('搜索','Search','Поиск'));
+  input.placeholder=local('','Hank, Christoff, Phobos…','Хэнк, Кристофф, Фобос…');
+  ui($('.sr-foot span'),local('','Story excluded until opened','Сюжет скрыт до раскрытия'));
+  ui($('.open-story'),local('','Reveal story and ending · 中文','Открыть сюжет и финал · 中文'));
+  ui($('.close-story'),local('','Hide story','Скрыть сюжет'));
+  ui($('#spoilers>summary .tag'),local('','Spoilers','Спойлеры'));
+}
+$$('a[href="index.html"],a[href="conflict.html"]').forEach(a=>a.href+='?lang='+locale);
+function storePref(k,v){try{localStorage.setItem('tfe.'+k,v)}catch{}}
+function pref(k){try{return localStorage.getItem('tfe.'+k)}catch{}}
+function big(on){
+  document.documentElement.classList.toggle('large',on);
+  size.setAttribute('aria-pressed',on);
+  size.textContent=on?'A−':'A+';
+  size.ariaLabel=on?local('还原字号','Reset text','Обычный шрифт'):local('放大正文','Larger text','Крупный шрифт');
+}
+big(pref('large')==='yes');
+function position(){
+  const node=document.elementFromPoint(innerWidth/2,Math.min(138,innerHeight/2))?.closest('[id],.edition');
+  const leaf=$$('.leaf',edition).find(x=>x.getBoundingClientRect().bottom>110 && x.getBoundingClientRect().top<=140);
+  return {y:scrollY,leaf:leaf?.dataset.key,offset:leaf?.getBoundingClientRect().top,
+    faction:$('[data-faction-panel]:not([hidden])').dataset.factionPanel,
+    filter:$('[data-unit-filter].active').dataset.unitFilter,
+    spoiler:!!node?.closest('#spoilers'),open:$$('details[open]').map(d=>details.indexOf(d))};
+}
+const details=$$('details');
+size.onclick=()=>{
+  const ref=document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('p,h3,article,li');
+  const old=ref?.getBoundingClientRect().top;
+  big(size.textContent==='A+');storePref('large',size.textContent==='A+'?'no':'yes');
+  if(ref)scrollBy(0,ref.getBoundingClientRect().top-old);
+};
+id('language').onchange=e=>{
+  const u=new URL(location.href), next=e.target.value;
+  u.searchParams.set('lang',next);
+  const key=position().leaf||id(u.hash.slice(1))?.dataset.key;
+  if(key)u.hash=(next==='zh'?'':next+'-')+key;
+  location.assign(u.href);
+};
+function normalize(el){
+  if(el.closest('.edition[hidden]')) return chapter(el.closest('.leaf')?.dataset.key)||$('.binding',edition);
+  if(el.closest('#spoilers')&&!story.open)return story;
+  return el;
+}
+function reveal(el){
+  const panel=el.closest('[data-faction-panel]');
+  if(panel)setFaction(panel.dataset.factionPanel);
+  if(el.closest('.unit-card[hidden]'))setUnitFilter('all');
+  for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS'&&p!==story)p.open=true;
+}
+function land(el){
+  el=normalize(el);reveal(el);el.scrollIntoView({block:'start'});
+  el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+  if(!el.matches('section,.leaf,details')){
+    el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1550);
+  }
+}
+function visit(el){
+  el=normalize(el);
+  history.replaceState({...history.state,point:position()},'');
+  const key=el.closest('#spoilers')?'story':el.id;
+  history.pushState({jump:true},'','#'+key);
+  back.hidden=false;land(el);
+}
+function restore(p){
+  setFaction(p.faction);setUnitFilter(p.filter);
+  details.forEach((d,i)=>{if(d!==story)d.open=p.open.includes(i)});
+  if(p.spoiler&&!story.open)return land(story);
+  const l=p.leaf&&chapter(p.leaf);
+  scrollTo(0,l?scrollY+l.getBoundingClientRect().top-p.offset:p.y);
+}
+function startReader(){
+  history.scrollRestoration='manual';
+  back.onclick=()=>history.back();
+  id('dismiss').onclick=closeSearch;
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const el=id(a.hash.slice(1));if(!el)return;
+    e.preventDefault();closeMenu();visit(el);
+  });
+  function route(){
+    back.hidden=!history.state?.jump;
+    if(history.state?.point)return restore(history.state.point);
+    const el=id(location.hash.slice(1));
+    if(el)land(el);
+  }
+  window.addEventListener('popstate',route);
+  story.addEventListener('toggle',()=>{if(!story.open){input.value='';renderSearch()}});
+  const resume=chapter(pref('bookmark'));
+  if(resume){
+    const a=document.createElement('a');a.href='#'+resume.id;a.className='btn';
+    a.textContent=local('续读 · ','Resume · ','Продолжить · ')+$('h3',resume).textContent;
+    $('.hero-actions',edition).append(a);
+  }
+  window.addEventListener('pagehide',()=>{
+    const p=position();if(p.leaf)storePref('bookmark',p.leaf);
+  });
+  route();
+}
   var index = [];
   var seen = {};
   function addIndex(el, title, body, group){
     if (!el || !title || !body) return;
     var key = title + '|' + body.slice(0, 40);
     if (seen[key]) return; seen[key] = true;
-    if (!el.id) el.id = 'sr-' + index.length;
+    if (!el.id && !el.closest('#spoilers')) el.id = 'sr-' + index.length;
     index.push({el:el, title:title.trim(), text:body.replace(/\s+/g,' ').trim(), group:group || ''});
   }
-  $$('#main h2, #main h3, #main h4').forEach(function(h){
-    var body = '';
-    var n = h.nextElementSibling;
-    if (n && /^(P|DIV|UL|DL)$/.test(n.tagName)) body = n.textContent;
-    if (!body) body = h.textContent;
-    addIndex(h, h.textContent.replace(/\s+/g,' ').trim(), body, '章节');
+$$('.leaf',edition).forEach(el=>addIndex(el,$('h3',el).textContent,$$('.folio,p',el).map(x=>x.textContent).join(' '),local('纪事','Chronicles','Летопись')));
+  const blocks='.dispatch,.fp-top>div,.unit-card,.god-card,.cast-card,.tl-item,.vpanel,.mini,.hero-card,.where-box,.factbox,.um,.scripture,.card';
+  const indexed=new Set();
+  let heading='';
+  $$('#main :is(.section,.dispatch) :is(h2,h3,h4,h5,p,li,dd,summary,.um,.step,blockquote)').forEach(el=>{
+    if(/^H/.test(el.tagName))heading=el.textContent.trim();
+    const inner=el.closest('details:not(#spoilers)');
+    const block=inner||el.closest(blocks)||el;
+    if(indexed.has(block)||el.closest('.see'))return;
+    indexed.add(block);
+    const label=$('h2,h3,h4,h5,summary,b',block)?.textContent||heading;
+    const section=block.closest('section')?.id;
+    const nav=navLinks.find(a=>a.hash==='#'+section);
+    const copy=block.cloneNode(true);
+    copy.querySelectorAll('details').forEach(d=>d.remove());
+    addIndex(block,label,copy.textContent,nav?.textContent||'档案');
   });
-  $$('#main .unit-card').forEach(function(c){ addIndex(c, $('h3', c).textContent.trim(), c.textContent, '单位'); });
-  $$('#main .god-card').forEach(function(c){ addIndex(c, $('h3', c).textContent.trim(), c.textContent, '神代'); });
-  $$('#main .cast-card').forEach(function(c){ addIndex(c, $('h4', c).textContent.trim(), c.textContent, '角色'); });
-  $$('#main .tl-item').forEach(function(c){ addIndex(c, $('h4', c).textContent.trim(), c.textContent, '剧情'); });
-  $$('#main .vpanel').forEach(function(c){ addIndex(c, $('h3', c).textContent.trim(), c.textContent, '载具'); });
-  $$('#main .ore').forEach(function(){});
-
   function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function highlight(text, q){
     var i = text.toLowerCase().indexOf(q.toLowerCase());
     if (i < 0) return escapeHtml(text);
-    return escapeHtml(text.slice(0, Math.max(0, i - 20))) +
+    return escapeHtml(text.slice(Math.max(0,i-20),i)) +
       (i > 20 ? '…' : '') + '<mark>' + escapeHtml(text.slice(i, i + q.length)) + '</mark>' +
       escapeHtml(text.slice(i + q.length, i + q.length + 70)) + (text.length > i + q.length + 70 ? '…' : '');
   }
@@ -1631,17 +1881,17 @@ footer a{color:var(--gold)}
   function renderSearch(){
     var q = input.value.trim();
     results.innerHTML = ''; lastResults = [];
-    if (!q) { hint.textContent = '输入至少 1 个字'; results.innerHTML = '<div class="sr-empty">输入关键词，快速跳到对应的设定、单位或剧情段落。</div>'; return; }
+    results.scrollTop=0; if (!q) { hint.textContent = local('输入至少 1 个字','Search','Поиск'); results.innerHTML = '<div class="sr-empty">'+local('输入人名、阵营、兵种或事件，如「拳王」「硅巢」。','Search for Hank, SQ or the Agency.','Например: Хэнк, SQ или Агентство.')+'</div>'; return; }
     var lower = q.toLowerCase();
-    var matches = index.filter(function(item){ if(item.el.closest('#spoilers:not([open])'))return false; return item.text.toLowerCase().indexOf(lower) >= 0 || item.title.toLowerCase().indexOf(lower) >= 0; });
+    var matches = index.filter(function(item){ if(item.el.closest('#spoilers:not([open]),.edition[hidden]'))return false; return item.text.toLowerCase().indexOf(lower) >= 0 || item.title.toLowerCase().indexOf(lower) >= 0; });
     matches.sort(function(a, b){
       var at = a.title.toLowerCase().indexOf(lower) >= 0 ? 0 : 1;
       var bt = b.title.toLowerCase().indexOf(lower) >= 0 ? 0 : 1;
       return at - bt;
     });
-    hint.textContent = matches.length + ' 条结果';
-    if (!matches.length) { results.innerHTML = '<div class="sr-empty">没有找到「' + escapeHtml(q) + '」。</div>'; return; }
-    matches.slice(0, 14).forEach(function(item, idx){
+    hint.textContent = matches.length + local(' 条结果',' results',' · найдено');
+    if (!matches.length) { results.innerHTML = '<div class="sr-empty">' + local('没有找到','No results','Нет результатов') + ' · ' + escapeHtml(q) + '。</div>'; return; }
+    matches.forEach(function(item, idx){
       lastResults.push(item);
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'sr-item';
@@ -1650,32 +1900,15 @@ footer a{color:var(--gold)}
       results.appendChild(btn);
     });
   }
-  function revealTarget(el){
-    var panel = el.closest && el.closest('[data-faction-panel]');
-    if (panel) setFaction(panel.dataset.factionPanel);
-    var card = el.closest && el.closest('.unit-card');
-    if (card) { setUnitFilter('all'); }
-    var hidden = el.closest && el.closest('[hidden]');
-    if (hidden) hidden.hidden = false;
-    var d = el.closest && el.closest('details');
-    if (d) d.open = true;
-    if (el.tagName === 'SUMMARY' && el.parentElement) el.parentElement.open = true;
-  }
   function goResult(item){
-    revealTarget(item.el);
-    closeSearch();
-    setTimeout(function(){
-      item.el.scrollIntoView({behavior:'smooth', block:'center'});
-      item.el.classList.remove('flash'); void item.el.offsetWidth; item.el.classList.add('flash');
-      setTimeout(function(){ item.el.classList.remove('flash'); }, 1700);
-    }, 60);
+    closeSearch(); visit(item.el);
   }
   function openSearch(){
-    overlay.hidden = false; document.body.style.overflow = 'hidden';
+    closeMenu(); overlay.hidden = false; $('#main').inert=topbar.inert=true; document.body.style.overflow = 'hidden';
     renderSearch(); setTimeout(function(){ input.focus(); input.select(); }, 30);
   }
   function closeSearch(){
-    overlay.hidden = true; document.body.style.overflow = '';
+    overlay.hidden = true; $('#main').inert=topbar.inert=false; $('#searchOpen').focus({preventScroll:true}); document.body.style.overflow = '';
   }
   $('#searchOpen').addEventListener('click', openSearch);
   input.addEventListener('input', renderSearch);
@@ -1694,11 +1927,11 @@ footer a{color:var(--gold)}
       var next = e.key === 'ArrowDown' ? Math.min(items.length - 1, cur + 1) : Math.max(0, cur - 1);
       items[next].focus();
     }
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && e.target===input && !e.isComposing) {
       var first = $('.sr-item', results); if (first && !(document.activeElement && document.activeElement.classList.contains('sr-item'))) { e.preventDefault(); first.click(); }
     }
   });
-  renderSearch();
+  renderSearch(); startReader();
 })();
 </script>
 </body>
