@@ -593,6 +593,18 @@ html.large{--font:20px}
 .graph-node.node-red{border-color:rgba(208,76,67,.5)}
 .graph-node.node-gold{border-color:rgba(207,171,106,.5)}
 .graph-node.node-amber{border-color:rgba(213,158,78,.5)}
+.graph-node.node-white{border-color:rgba(228,228,218,.58)}
+.graph-node.node-unit{border-color:rgba(116,170,216,.55)}
+.graph-node.node-vehicle{border-color:rgba(171,131,204,.58)}
+.graph-node.node-event{border-color:rgba(224,144,81,.58)}
+.graph-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.graph-filter{appearance:none;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);font:12px var(--mono);letter-spacing:.08em;padding:8px 12px;cursor:pointer}
+.graph-filter:hover,.graph-filter.active{color:#17130d;background:var(--gold);border-color:var(--gold)}
+.graph-node.is-active{border-color:var(--gold);background:rgba(207,171,106,.2);box-shadow:0 0 0 2px rgba(207,171,106,.35),0 0 24px rgba(207,171,106,.14);transform:translateY(-2px)}
+.graph-node.is-related{border-color:var(--cyan);background:rgba(124,201,192,.09)}
+.graph-node.is-dim,.graph-relation.is-dim{opacity:.2;filter:saturate(.35)}
+.graph-relation.is-related{border-color:var(--gold);background:rgba(207,171,106,.1);color:var(--ink)}
+.graph-relation.is-related b{color:#ffe1a1}
 .graph-relations{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
 .graph-relations a{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid var(--line);color:var(--ink-2);font-size:13px;line-height:1.5}
 .graph-relations a:hover{color:var(--ink);background:var(--gold-soft);border-color:var(--line-2)}
@@ -745,31 +757,65 @@ html.large{--font:20px}
       <section class="knowledge-graph wrap" id="graph" aria-labelledby="graph-title">
   <div class="graph-intro">
     <span class="kicker">RELATION MAP · 关系图谱</span>
-    <h2 id="graph-title">一张图读懂 <em>诸神与战争</em></h2>
-    <p>从概念神的两极，到天神的秩序，再到凡人的军队。每个节点都可跳到档案原文；线条表示已确认的关系，不替未定设定补答案。</p>
+    <h2 id="graph-title">一张图读懂 <em>诸神、军势与终局</em></h2>
+    <p>从神代的概念两极，到凡间的阵营、单位与载具，再到改变世界的剧情事件。筛选节点，或点选节点高亮已确认的关系；每一枚节点都能回到档案原文。</p>
+  </div>
+  <div class="graph-filters" role="group" aria-label="图谱筛选">
+    <button type="button" class="graph-filter active" data-graph-filter="all">全部</button>
+    <button type="button" class="graph-filter" data-graph-filter="god">神代</button>
+    <button type="button" class="graph-filter" data-graph-filter="character">人物</button>
+    <button type="button" class="graph-filter" data-graph-filter="faction">阵营</button>
+    <button type="button" class="graph-filter" data-graph-filter="unit">单位</button>
+    <button type="button" class="graph-filter" data-graph-filter="vehicle">载具</button>
+    <button type="button" class="graph-filter" data-graph-filter="event">剧情事件</button>
   </div>
   <div class="graph-layout">
     <div class="graph-cluster cluster-gods">
       <div class="cluster-label">神代 · CONCEPTS &amp; GODS</div>
-      <a class="graph-node node-good" href="#crown"><b>克里斯托弗</b><small>救世主 · 美好、互助与和平的概念神</small></a>
-      <a class="graph-node node-dark" href="#hank"><b>汉克</b><small>杀戮 · 暴力概念神</small></a>
-      <a class="graph-node node-king" href="#aidite"><b>艾迪特</b><small>神王 · 戴着克里斯托弗的光环</small></a>
-      <a class="graph-node" href="#gods"><b>创世主 / 父神</b><small>世界的创造者 · 白太阳唤醒</small></a>
+      <a class="graph-node node-good" data-graph-id="christoff" data-graph-kind="god" href="#crown"><b>克里斯托弗</b><small>救世主 · 美好、互助与和平的概念神</small></a>
+      <a class="graph-node node-dark" data-graph-id="hank" data-graph-kind="god" href="#hank"><b>汉克</b><small>杀戮与暴力的概念神</small></a>
+      <a class="graph-node node-king" data-graph-id="aidite" data-graph-kind="god" href="#aidite"><b>艾迪特</b><small>神王 · 暂戴克里斯托弗的光环</small></a>
+      <a class="graph-node" data-graph-id="creator" data-graph-kind="god" href="#gods"><b>创世主 / 父神</b><small>世界的创造者 · 唤醒白太阳</small></a>
     </div>
     <div class="graph-cluster cluster-mortal">
       <div class="cluster-label">凡间 · MORTALS &amp; ORDERS</div>
-      <a class="graph-node node-red" href="#story-road"><b>福布斯</b><small>救援者 → 总监 → 唯一新神</small></a>
-      <a class="graph-node node-gold" href="#panel-aahw"><b>机构 / A.A.H.W.</b><small>天神建立的唯一合法秩序</small></a>
-      <a class="graph-node node-red" href="#panel-nexus"><b>大联合军 / Nexus Core</b><small>以战争取代旧秩序</small></a>
-      <a class="graph-node node-amber" href="#panel-silicon"><b>硅巢</b><small>天外旅客 · 采矿而来的生物机械群</small></a>
+      <a class="graph-node node-red" data-graph-id="phobos" data-graph-kind="character" href="#story-road"><b>福布斯</b><small>救援者 → 总监 → 唯一新神</small></a>
+      <a class="graph-node node-white" data-graph-id="prometheus" data-graph-kind="character" href="#prometheus"><b>普罗米修斯</b><small>白天神 · 为人类留下白太阳</small></a>
+      <a class="graph-node" data-graph-id="doctor" data-graph-kind="character" href="#doctor"><b>2BD / 医生</b><small>地下党与世界联军的组织者</small></a>
+      <a class="graph-node node-king" data-graph-id="agent01" data-graph-kind="character" href="#agent01"><b>一号（01）</b><small>神王之使 · 归来的报信者</small></a>
+      <a class="graph-node node-gold" data-graph-id="aahw" data-graph-kind="faction" href="#panel-aahw"><b>机构 / A.A.H.W.</b><small>天神建立的唯一合法秩序</small></a>
+      <a class="graph-node node-red" data-graph-id="nexus" data-graph-kind="faction" href="#panel-nexus"><b>大联合军 / Nexus Core</b><small>以战争取代旧秩序</small></a>
+      <a class="graph-node node-amber" data-graph-id="silicon" data-graph-kind="faction" href="#panel-silicon"><b>硅巢</b><small>天外旅客 · 采矿而来的生物机械群</small></a>
+    </div>
+    <div class="graph-cluster cluster-forces">
+      <div class="cluster-label">战场 · UNITS &amp; VEHICLES</div>
+      <a class="graph-node node-unit" data-graph-id="aahw-agent" data-graph-kind="unit" href="#unit-aahw-1"><b>机构特工</b><small>秩序的基础战斗单位</small></a>
+      <a class="graph-node node-unit" data-graph-id="nexus-grenadier" data-graph-kind="unit" href="#unit-nexus-3"><b>大联合军掷弹兵</b><small>以火力撕开防线</small></a>
+      <a class="graph-node node-unit" data-graph-id="vanguard" data-graph-kind="unit" href="#unit-nexus-6"><b>近卫尖兵</b><small>克隆「杀神基因」的精锐</small></a>
+      <a class="graph-node node-unit" data-graph-id="zombie" data-graph-kind="unit" href="#unit-lab-4"><b>丧尸</b><small>硅巢实验与污染的遗骸</small></a>
+      <a class="graph-node node-unit" data-graph-id="hero01" data-graph-kind="unit" href="#unit-hero-1"><b>一号战斗体</b><small>神力被收走后仍能突围</small></a>
+      <a class="graph-node node-vehicle" data-graph-id="vehicle-aahw" data-graph-kind="vehicle" href="#vehicle-aahw"><b>机构主战车辆</b><small>克隆工业支撑的装甲纵队</small></a>
+      <a class="graph-node node-vehicle" data-graph-id="vehicle-nexus" data-graph-kind="vehicle" href="#vehicle-nexus"><b>联合军载具</b><small>以缴获与改装延续战线</small></a>
+    </div>
+    <div class="graph-cluster cluster-events">
+      <div class="cluster-label">编年 · PLOT EVENTS</div>
+      <a class="graph-node node-event" data-graph-id="road" data-graph-kind="event" href="#story-road"><b>空袭与失女</b><small>福布斯走上救援之路</small></a>
+      <a class="graph-node node-event" data-graph-id="gallows" data-graph-kind="event" href="#story-gallows"><b>联合城夺权</b><small>中立组织改称大联合军</small></a>
+      <a class="graph-node node-event" data-graph-id="edge" data-graph-kind="event" href="#story-edge"><b>世界尽头的三个人</b><small>白天神、汉克与福布斯的最后交锋</small></a>
+      <a class="graph-node node-event" data-graph-id="beacon" data-graph-kind="event" href="#story-beacon"><b>白太阳升起</b><small>六万人以血肉争取重启</small></a>
+      <a class="graph-node node-event" data-graph-id="dawn" data-graph-kind="event" href="#story-dawn"><b>没有人记得</b><small>世界重启，联合核心重新开始</small></a>
     </div>
   </div>
   <div class="graph-relations" aria-label="关系说明">
-    <a href="#crown"><span class="edge good"></span><b>相反两极</b>克里斯托弗 ↔ 汉克：救世与杀戮</a>
-    <a href="#blade"><span class="edge seal-edge"></span><b>封印</b>克里斯托弗以神剑制住汉克</a>
-    <a href="#crown"><span class="edge crown"></span><b>王位</b>创世主选定克里斯托弗，艾迪特暂戴其光环</a>
-    <a href="#story-gallows"><span class="edge war"></span><b>夺权</b>福布斯把联合核心改造成大联合军</a>
-    <a href="#story-edge"><span class="edge oppose"></span><b>终局</b>福布斯与普罗米修斯、汉克、一号交锋</a>
+    <a class="graph-relation" data-graph-links="christoff hank" href="#crown"><span class="edge good"></span><b>相反两极</b>克里斯托弗 ↔ 汉克：救世与杀戮</a>
+    <a class="graph-relation" data-graph-links="christoff hank" href="#blade"><span class="edge seal-edge"></span><b>封印</b>克里斯托弗以神剑制住汉克</a>
+    <a class="graph-relation" data-graph-links="creator christoff aidite" href="#crown"><span class="edge crown"></span><b>王位</b>创世主选定克里斯托弗，艾迪特暂戴其光环</a>
+    <a class="graph-relation" data-graph-links="phobos nexus gallows" href="#story-gallows"><span class="edge war"></span><b>夺权</b>福布斯把联合核心改造成大联合军</a>
+    <a class="graph-relation" data-graph-links="prometheus doctor aahw nexus beacon" href="#story-beacon"><span class="edge good"></span><b>白太阳</b>普罗米修斯与医生联合机构，护送信标升空</a>
+    <a class="graph-relation" data-graph-links="phobos prometheus hank agent01 edge" href="#story-edge"><span class="edge oppose"></span><b>终局</b>福布斯与普罗米修斯、汉克、一号交锋</a>
+    <a class="graph-relation" data-graph-links="aahw aahw-agent vehicle-aahw" href="#units"><span class="edge crown"></span><b>军制</b>机构以特工与装甲纵队维持秩序</a>
+    <a class="graph-relation" data-graph-links="nexus nexus-grenadier vanguard vehicle-nexus" href="#units"><span class="edge war"></span><b>战线</b>大联合军以掷弹兵、近卫尖兵和载具推进战争</a>
+    <a class="graph-relation" data-graph-links="silicon zombie dawn" href="#story-dawn"><span class="edge oppose"></span><b>余烬</b>硅巢的实验遗产见证重启后的空白</a>
   </div>
 </section>
       <div class="dir-grid reveal">
@@ -1260,56 +1306,56 @@ html.large{--font:20px}
 
       <div class="unit-grid" id="unitGrid">
 
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-1" data-faction="aahw">
           <div class="unit-top"><h3>特工</h3><span class="tier">T1</span></div>
           <div class="unit-en">AGENT · 1337特工</div>
           <p class="unit-role">冷静、枪法精准迅捷且脆弱的执法者，身形隐秘，散布内华达的世界警察。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>90</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>武器</dt><dd>手枪</dd></div><div><dt>资源</dt><dd>100</dd></div></dl>
           <div class="uskill"><b>F 渗透</b>（CD 30）：除非先开火，否则敌人不会发现他；会被反隐形反制。</div>
         </article>
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-2" data-faction="aahw">
           <div class="unit-top"><h3>ATP 工程师</h3><span class="tier">T1</span></div>
           <div class="unit-en">ATPE · ENGINEER</div>
           <p class="unit-role">心思缜密的半机械仿生人工程师，能申请召唤建筑，也能轻易维修一切载具。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>105</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>MP5</dd></div><div><dt>资源</dt><dd>500</dd></div></dl>
           <div class="uskill"><b>F 能量护盾</b>：切换型护盾，200 血量（轻甲）；未破时可随时开关并缓慢回血，被打爆后 60 秒 CD。</div>
         </article>
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-3" data-faction="aahw">
           <div class="unit-top"><h3>ATPS</h3><span class="tier">T2</span></div>
           <div class="unit-en">A.T.P. SOLDAT</div>
           <p class="unit-role">冷酷无情的半机械仿生人战士，AAHW 仿生人大军的基石，能熟练使用几乎所有武器。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>105</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>M4</dd></div><div><dt>资源</dt><dd>900</dd></div></dl>
           <div class="uskill"><b>F 投掷</b>（CD 40）：向指定方向投掷手雷，可在兵营绑定冲击／破片／反坦克手雷。</div>
         </article>
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-4" data-faction="aahw">
           <div class="unit-top"><h3>ATP.C</h3><span class="tier">T2</span></div>
           <div class="unit-en">A.T.P. COMMANDER</div>
           <p class="unit-role">半机械仿生人军官，默认武装左轮。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>左轮手枪</dd></div><div><dt>资源</dt><dd>900</dd></div></dl>
           <div class="uskill"><b>F 鼓舞士气</b>（CD 30）：25m 跟随 10 秒，每名军官新增压力 ×0.75，两名 ×0.5625，不扣已有压力。</div>
         </article>
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-5" data-faction="aahw">
           <div class="unit-top"><h3>巨型特工</h3><span class="tier">T2</span></div>
           <div class="unit-en">HALF-MAG · GIANT AGENT</div>
           <p class="unit-role">半巨人特工，拥有极高的抗击打能力和大口径武器；精度低劣，适合掩护友军。机构收的半巨人，训练成特工。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>1000</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>巨型手枪</dd></div><div><dt>体型</dt><dd>1.3 倍</dd></div></dl>
           <div class="uskill"><b>F 超人一拳</b>（CD 40）：滑冲 10 米，路径上每个敌军步兵结算 150 并击飞；遇墙停。</div>
         </article>
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-6" data-faction="aahw">
           <div class="unit-top"><h3>精英特工</h3><span class="tier">T3</span></div>
           <div class="unit-en">ELITE AGENT</div>
           <p class="unit-role">浑身弥漫着狂气的强者，AAHW 最强大的特工们，杀戮领域的技艺之巅。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>武器</dt><dd>尚武手枪</dd></div><div><dt>散布</dt><dd>×0.04</dd></div></dl>
           <div class="uskill"><b>F 销声匿迹</b>（CD 60）：清空所有压力并彻底隐身 10 秒；默认不能攻击，攻击会显形。</div>
         </article>
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-7" data-faction="aahw">
           <div class="unit-top"><h3>AAHW MAG</h3><span class="tier">T3</span></div>
           <div class="unit-en">MAG AGENT · 巨人</div>
           <p class="unit-role">独立巨人物种，普通内华达人约 3 倍高；持超巨型手枪打穿甲弹。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>1500</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>超巨型手枪</dd></div><div><dt>资源</dt><dd>2400</dd></div></dl>
           <div class="uskill"><b>F 震地</b>（CD 30）：蓄力跃起砸地，5 米内 300、外圈至 12 米 80，击飞步兵；实墙阻断。</div>
         </article>
-        <article class="unit-card reveal" data-faction="aahw">
+        <article class="unit-card reveal" id="unit-aahw-8" data-faction="aahw">
           <div class="unit-top"><h3>ATP.TST 战术突击兵</h3><span class="tier">T3</span></div>
           <div class="unit-en">A.T.P. TACTICAL ASSAULT</div>
           <p class="unit-role">机构 T3 先进步兵，重甲、XM7 精确射手步枪。</p>
@@ -1318,42 +1364,42 @@ html.large{--font:20px}
         </article>
 
 
-        <article class="unit-card reveal" data-faction="nexus">
+        <article class="unit-card reveal" id="unit-nexus-1" data-faction="nexus">
           <div class="unit-top"><h3>工程兵</h3><span class="tier">T1</span></div>
           <div class="unit-en">NEXUS ENGINEER</div>
           <p class="unit-role">大联合军从世界各地找来的最顶尖的工人，为联合计划出一份力。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>激光冲锋枪</dd></div><div><dt>移速</dt><dd>3.15</dd></div></dl>
           <div class="uskill"><b>F 探测者无人机</b>（CD 60，仅击毁后计时）：30m 跟随侦察、可回收；耐久 24。G 沙袋。</div>
         </article>
-        <article class="unit-card reveal" data-faction="nexus">
+        <article class="unit-card reveal" id="unit-nexus-2" data-faction="nexus">
           <div class="unit-top"><h3>侦察兵</h3><span class="tier">T1</span></div>
           <div class="unit-en">NEXUS SCOUT</div>
           <p class="unit-role">大联合军的先锋，迅捷的运动战好手。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>95</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>MP5</dd></div><div><dt>移速</dt><dd>3.45</dd></div></dl>
           <div class="uskill"><b>F 探测球</b>（CD 40）：22m 内投放，扫描半径 22 米，持续 30 秒。</div>
         </article>
-        <article class="unit-card reveal" data-faction="nexus">
+        <article class="unit-card reveal" id="unit-nexus-3" data-faction="nexus">
           <div class="unit-top"><h3>掷弹兵</h3><span class="tier">T2</span></div>
           <div class="unit-en">GRENADIER</div>
           <p class="unit-role">追求荣耀和总监认可，构成大联合军的主体，仅听命于福布斯的精锐武装。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>中甲</dd></div><div><dt>武器</dt><dd>TAR-21</dd></div><div><dt>散布</dt><dd>×1.1</dd></div></dl>
           <div class="uskill"><b>F 投掷</b>（CD 30）：兵营切换冲击手雷／高爆手雷／炸药包。</div>
         </article>
-        <article class="unit-card reveal" data-faction="nexus">
+        <article class="unit-card reveal" id="unit-nexus-4" data-faction="nexus">
           <div class="unit-top"><h3>暴乱守卫</h3><span class="tier">T2</span></div>
           <div class="unit-en">NEXUS RIOT GUARD</div>
           <p class="unit-role">大联合军重要设施坚实可靠的护卫人员，配备重型护盾，几乎可抵挡正面来袭的一切轻型火力。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>120</dd></div><div><dt>护甲</dt><dd>重甲</dd></div><div><dt>武器</dt><dd>UZI</dd></div><div><dt>护盾</dt><dd>左盾 500</dd></div></dl>
           <div class="uskill"><b>F 突击姿态</b>（无 CD 切换）：收盾换机动、全力奔跑；取消正面持盾防御，侧面与背面仍可能中弹。</div>
         </article>
-        <article class="unit-card reveal" data-faction="nexus">
+        <article class="unit-card reveal" id="unit-nexus-5" data-faction="nexus">
           <div class="unit-top"><h3>政战委员</h3><span class="tier">T2</span></div>
           <div class="unit-en">COMMISSAR</div>
           <p class="unit-role">从狂热者里选出来的狂热者，信仰比掷弹兵更为狂热；做思想工作、洗脑、枪毙懦夫、鼓舞士气，更像福布斯的传道士。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>轻甲</dd></div><div><dt>武器</dt><dd>左轮手枪</dd></div><div><dt>资源</dt><dd>900</dd></div></dl>
           <div class="uskill"><b>F 鼓舞士气</b>（CD 30）：规则同 ATP.C，可叠加；25m 内持续 10 秒，减轻新增压力。</div>
         </article>
-        <article class="unit-card reveal" data-faction="nexus">
+        <article class="unit-card reveal" id="unit-nexus-6" data-faction="nexus">
           <div class="unit-top"><h3>近卫尖兵</h3><span class="tier">T3</span></div>
           <div class="unit-en">NEXUS VANGUARD</div>
           <p class="unit-role">通过克隆杀神基因而诞生的完美杀戮机器，带着一丝无情且残暴的神性，武艺与体质都无可挑剔。杀神基因源自汉克。</p>
@@ -1362,28 +1408,28 @@ html.large{--font:20px}
         </article>
 
 
-        <article class="unit-card reveal" data-faction="lab">
+        <article class="unit-card reveal" id="unit-lab-1" data-faction="lab">
           <div class="unit-top"><h3>梦游者</h3><span class="tier">T2 · 实验室</span></div>
           <div class="unit-en">SLEEPWALKER</div>
           <p class="unit-role">精神癫狂，渴望死亡，于梦境实践中诞生出的实验体；未彻底摧毁前便会一直重返战场。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>100</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>武器</dt><dd>PP-19</dd></div><div><dt>资源</dt><dd>420</dd></div></dl>
           <div class="uskill"><b>F 解脱</b>（无 CD）：冲向目标引爆失衡能量；消耗一次复活次数。最多复活 3 次，每次 60% HP。</div>
         </article>
-        <article class="unit-card reveal" data-faction="lab">
+        <article class="unit-card reveal" id="unit-lab-2" data-faction="lab">
           <div class="unit-top"><h3>半巨人</h3><span class="tier">实验室</span></div>
           <div class="unit-en">LAB HALF</div>
           <p class="unit-role">内华达人分支的新人种，实验室里的帮工；更大、略聪明一点，但更迟钝。空手大摆拳。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>500</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>攻击</dt><dd>重拳 50/次</dd></div><div><dt>资源</dt><dd>780</dd></div></dl>
           <div class="uskill"><b>F 霸体</b>（CD 25）：6 秒内清压、防压制与击倒，不免伤害。</div>
         </article>
-        <article class="unit-card reveal" data-faction="lab">
+        <article class="unit-card reveal" id="unit-lab-3" data-faction="lab">
           <div class="unit-top"><h3>憎恶</h3><span class="tier">实验室</span></div>
           <div class="unit-en">LAB ABOMINATION</div>
           <p class="unit-role">前身是精神病人，被 N 病毒彻底同化；梦游者的失败品，纯粹生化野兽，更狂暴、更难被击杀，但不会使用武器。</p>
           <dl class="ugrid"><div><dt>生命</dt><dd>300</dd></div><div><dt>护甲</dt><dd>无甲</dd></div><div><dt>攻击</dt><dd>头颅／利爪</dd></div><div><dt>资源</dt><dd>520</dd></div></dl>
           <div class="uskill"><b>F 主动挣脱</b>：束缚态（头颅冲锋 40）脱出，消耗原有变身机会，切入解放态快爪 50/次。</div>
         </article>
-        <article class="unit-card reveal" data-faction="lab">
+        <article class="unit-card reveal" id="unit-lab-4" data-faction="lab">
           <div class="unit-top"><h3>丧尸</h3><span class="tier">实验室</span></div>
           <div class="unit-en">LAB ZOMBIE</div>
           <p class="unit-role">人死后被 N 病毒不断再生强行复活，失去智慧如野兽；生化突击兵的失败品。</p>
@@ -1392,14 +1438,14 @@ html.large{--font:20px}
         </article>
 
 
-        <article class="unit-card reveal" data-faction="hero">
+        <article class="unit-card reveal" id="unit-hero-1" data-faction="hero">
           <div class="unit-top"><h3>一号特工（01）</h3><span class="tier">T4 · 英雄</span></div>
           <div class="unit-en">AGENT ONE · 神王之使</div>
           <p class="unit-role">神王在内华达的权威象征，史上最强 1337 特工。只服从神王，只对 AAHW 负责。</p>
           <dl class="ugrid"><div><dt>资源</dt><dd>1850</dd></div><div><dt>名额</dt><dd>限 1 名</dd></div><div><dt>武器</dt><dd>冷热全能</dd></div><div><dt>阵亡</dt><dd>可再招</dd></div></dl>
           <div class="uskill"><b>F 凌空旋击 / G 黑焰冲击</b>；完整神力见「阵营 · 机构」。</div>
         </article>
-        <article class="unit-card reveal" data-faction="hero">
+        <article class="unit-card reveal" id="unit-hero-2" data-faction="hero">
           <div class="unit-top"><h3>福布斯总监</h3><span class="tier">T4 · 英雄</span></div>
           <div class="unit-en">DIRECTOR PHOBOS · 联合计划总监</div>
           <p class="unit-role">大联合军领袖，中型英雄，500 HP、重型防弹衣；通过 NC 指挥所招募，1850 资金、8 秒、同队限 1 名。</p>
@@ -1428,7 +1474,7 @@ html.large{--font:20px}
       </div>
 
       <div class="veh-wrap">
-        <div class="vpanel reveal">
+        <div class="vpanel reveal" id="vehicle-aahw">
           <div class="vhead">
             <div class="en">AAHW · T2 – T4</div>
             <h3>机构载具</h3>
@@ -1450,7 +1496,7 @@ html.large{--font:20px}
           <div class="vfoot">造型：暖白折面、长炮塔侧颊、无人自动机枪、金灯。</div>
         </div>
 
-        <div class="vpanel nexus reveal">
+        <div class="vpanel nexus reveal" id="vehicle-nexus">
           <div class="vhead">
             <div class="en">NEXUS CORE · T2 – T4</div>
             <h3>大联合军载具</h3>
@@ -1499,15 +1545,15 @@ html.large{--font:20px}
 <div class="story-grid"><div class="story-col reveal"><h3>第一幕　空弹匣</h3><div class="sub">THE FINAL END · 第一幕　空弹匣</div><ol class="timeline"><li class="tl-item" id="story-road" data-key="road"><span class="tl-tag">phobos</span><h4>回家的路</h4><p>那时福布斯还是个工人。下班接女儿，他想抄小道回家。女儿却喜欢走大路，沿街有东西看，一路都可以玩。</p><p>他依了她。</p><p>空袭落在那条大路上。</p><p>妻子早已离世。如今，他在世上最后的亲人也没有了。福布斯仰起头，看见高处有一位天神。过了一会儿，天神也不见了。</p></li><li class="tl-item" id="story-fire" data-key="fire"><span class="tl-tag">phobos edict</span><h4>破空声</h4><p>后来，福布斯成了战俘，被带到另一座城。人换了住处，手艺还在。他仍旧靠那双手，替人修补损坏的东西。</p><p>有一天，头顶传来一声尖啸。他认得那个声音。他警告周围的人，轰炸就要来了。众人笑他胆小。转眼之间，对街的铺子已经陷在火里。</p><p>满街的人都在往外跑。有个人一直在铺子里喊救命，福布斯迎着人流冲了进去。途中他又瞥见了天神。这一次，他顾不上抬头。</p><p>隔着火，那个人的声音渐渐低了下去。直到再也听不见，他仍没能把人带出来。</p></li><li class="tl-item" id="story-answer" data-key="answer"><span class="tl-tag">phobos edict</span><h4>天上的答复</h4><p>福布斯浑身着火，踉跄着奔回街上。他朝天嘶喊，问那些炸弹还在高空的时候，天神为什么不伸手拦一拦。</p><p>「这都是自然规律，包括正在燃烧的你。」</p><p>他还想说话。火已烧尽了他的皮肤。</p></li><li class="tl-item" id="story-core" data-key="core"><span class="tl-tag">phobos relief</span><h4>一支没有子弹的枪</h4><p>再睁眼时，他全身裹满了绷带。救他的是联合核心。这个以联合城为大本营的中立组织常年出入交战区，救治伤员，帮人重建家园。烧坏的器官再也长不回来，他们便用机械替他补上。</p><p>福布斯留了下来。他想把别人替他做过的事，再替别人做一遍。</p><p>战区里，他见过士兵把炸弹绑在孩子腿上，等家人循着哭声赶来。他问身旁的同伴，既然手里有枪，为什么不开？</p><p>同伴给他看了弹匣。里面是空的。</p><p>联合核心不参战。枪是给武装分子看的，叫他们不敢轻易靠近。倘若有人执意行凶，持枪的人也只能看着。</p></li><li class="tl-item" id="story-square" data-key="square"><span class="tl-tag">relief phobos</span><h4>授勋的广场</h4><p>因为屡次救人，福布斯获选受勋。议长要亲自为他佩上勋章。他原本不肯上台，架不住大伙儿推他，终于站到了广场上所有人都看得见的地方。</p><p>他刚刚放下心来，爆炸便吞没了整座广场。</p><p>台下死伤无数。福布斯又活了下来，这一回只剩下半截身子。</p></li><li class="tl-item" id="story-curtain" data-key="curtain"><span class="tl-tag">phobos</span><h4>门帘</h4><p>养伤的日子里，有位朋友一直照料他。一天，门外响起了枪声。朋友起身想出去看看。福布斯知道那声音意味着什么，急忙叫他别去。</p><p>朋友掀起帘子，倒在了几声枪响里。一个土匪慢慢踱进来，朝地上还在抽搐的人补了一枪。他原想把福布斯也杀了，看清绷带底下那副残躯，又觉得让他活着更有意思。</p><p>帘子落了下来。福布斯反复念着，明明自己说对了，为什么他们就是不肯听。</p><p>起初，他说的只是那一声「别去」。</p></li><li class="tl-item" id="story-round" data-key="round"><span class="tl-tag">relief phobos</span><h4>第一发子弹</h4><p>伤好归队，福布斯悄悄把弹匣压满了。</p><p>下一次，他看见有人行凶，便举枪射击。身旁的同伴惊愕地望着他。他让他们也试一试。</p><p>原来扣下扳机，真能让眼前的恶行停下来。亲手惩罚恶人的快意也随之而来。越来越多的人开始听从福布斯的命令。那支空枪曾经许诺的庇护，如今终于有了分量。</p><p>至于枪口该指向谁，渐渐也只由他一人决定。</p></li><li class="tl-item" id="story-gallows" data-key="gallows"><span class="tl-tag">relief phobos white nc</span><h4>联合城上空的齐射</h4><p>议长告诉福布斯，沿这条路走下去，前面就是深渊。他也说，他理解福布斯，知道他接下来要做什么。</p><p>福布斯痛苦万分。两名士兵走进房间，把议长押上了绞刑架。</p><p>议长死时，联合核心的工作人员都已装满弹匣。他们朝天鸣枪，向站在联合城最高处的福布斯欢呼。身后，保守派议员的尸身悬在一排绞索上。白天神普罗米修斯隐去身形，看完了这一切。</p><p>从这一日起，联合核心改称大联合军。他们要去终结世上真正的罪恶。</p><p>那句在病榻上说给死者听的话，如今成了整支军队的信条。世人皆会犯错，天神尤其如此。唯有福布斯永远正确。</p></li></ol></div><div class="story-col reveal"><h3>第二幕　联合城的剑</h3><div class="sub">THE FINAL END · 第二幕　联合城的剑</div><ol class="timeline red"><li class="tl-item" id="story-coalition" data-key="coalition"><span class="tl-tag">doctor white agency nc</span><h4>两支大军</h4><p>大联合军渡过一座又一座城的边界。福布斯要把内华达所有的力量汇成一股，再将兵锋转向诸神。《终断：大联合军》的战事，便从这场统一战争的开端打响。</p><p>看清联合计划意图的，还有医生 2BD 领导的地下党。医生奔走于各方之间，说服大多数组织暂时放下旧怨。只剩机构，它向来只听命于天上。</p><p>普罗米修斯曾去请求众神相助，未得应允。他回到人间，亲自说服机构加入。至此，世界联军集结了六万人。</p><p>迎面而来的，是福布斯的十万大军。</p></li><li class="tl-item" id="story-skies" data-key="skies"><span class="tl-tag">envoy paragon white</span><h4>两道身影</h4><p>直到战局日渐失控，诸神才遣出神王之使。奉命击穿大联合军的一号，在途中遇见了完美典范。</p><p>在五件成神器具问世以前，联合核心就已造出了这位被称作超人的强者。如今二人在高空相撞，余波一路摧折城池。那些本可阻挡大联合军的城市，反倒先在这场交锋中失去了抵抗的力量。</p><p>完美典范战死。一号转身去找福布斯，白天神却挡在他面前。</p><p>普罗米修斯亲眼见过那个人走到今天。他想给福布斯留一条生路，也给那十万人留一条。他擅自许下宽赦：只要解散大军，往事便不再追究。</p></li><li class="tl-item" id="story-threshold" data-key="threshold"><span class="tl-tag">phobos envoy law</span><h4>尚差一步</h4><p>福布斯迟疑了。此时零号已血肉模糊，最后一件成神器具也送到了他面前。</p><p>他选择在原地登神。</p><p>一号察觉有异，撞开白天神，直取福布斯。五件器具的力量已经汇合。福布斯将自己的力量推至正无穷，举手便将神王之使掷了出去。一号绕着世界飞了数周，撞穿沿途无数楼宇，终于没入废墟。</p><p>凡躯已能掷走神使。要把这五件器具彻底熔为一体，福布斯还须回到联合城。</p></li><li class="tl-item" id="story-edge" data-key="edge"><span class="tl-tag">white envoy killer phobos</span><h4>世界尽头的三个人</h4><p>白天神叹了一声，带着福布斯瞬间抵达世界边界。两人交手数合，他又将一号和事先找来的汉克一同召到身边。三人合力，胜负眼看便要分明。</p><p>在这最后关头，普罗米修斯仍想让福布斯明白一件事。他见过人怎样彼此残杀，便以为自己看透了人性。可人也能克服与生俱来的兽性。从那里面挣出来的善意，才是人最可贵的地方。</p><p>福布斯一度想就此死去。随后他想起了那些没能听进劝告的战友。倘若这一次又信错了人，谁来保证那支放下武器的大军不会遭到清算？</p><p>他不敢再错一次。于是他又认定，自己绝不会错。</p></li><li class="tl-item" id="story-warning" data-key="warning"><span class="tl-tag">envoy killer vanguard king</span><h4>归来的使者</h4><p>白天神的肉身碎在福布斯拳下。再一动念，汉克的躯体也被撕碎。杀戮的化身又一次死去，世间的杀戮却远未止息。</p><p>一号与福布斯缠斗着跌回人间。福布斯收走了他的神力，将他踢开，命赶来的近卫尖兵了结他。</p><p>神力可以收走，千年的战斗却还留在一号身上。他艰难地击退数名汉克的克隆体，杀出重围，给天上带回一个消息。</p><p>福布斯就要成神了。</p></li><li class="tl-item" id="story-summit" data-key="summit"><span class="tl-tag">phobos king law relief</span><h4>他最后看了一眼联合城</h4><p>神王艾迪特召集诸神，赶赴联合城。</p><p>福布斯站在城的最高处，回头望向四周。这座城曾经收留一个从火场里抬出来的工人。后来，它又在绞刑架前向他欢呼。此刻，他迟迟没有落剑。</p><p>诸神的身影出现在联合城上空。</p><p>福布斯将五件器具之一的二进制之剑插入城巅。全城的人都成了祭品。他以他们的生命供给计算所需的力量，彻底激活、融合五件成神器具。</p><p>当联合城再也没有人能为他欢呼的时候，福布斯成了神。</p></li></ol></div><div class="story-col reveal"><h3>第三幕　神战与白太阳</h3><div class="sub">THE FINAL END · 第三幕　神战与白太阳</div><ol class="timeline red"><li class="tl-item" id="story-war" data-key="war"><span class="tl-tag">phobos gods</span><h4>规则的裂缝</h4><p>诸神终于亲自下场。</p><p>移山、填海、抹去规则本身的力量彼此相撞。天空落下陌生的枪械，街道裂开空间的伤口，早已死去的人忽然回到人群中。异维的军队踏过裂隙，时间一会儿奔涌，一会儿停滞。</p><p>数日后，一切归于寂静。世界成为废墟。天神尽数陨落，福布斯独自站在他们留下的空位上，成了唯一的新神。</p></li><li class="tl-item" id="story-finalanswer" data-key="finalanswer"><span class="tl-tag">doctor phobos nc</span><h4>最后一次回答</h4><p>2BD 从废墟下爬出来。他看着悬在天空的福布斯，看着战机掠过，看着大联合军的靴子踩过残存的街道。</p><p>他说，这是最后一次机会。停手吧。这样的军队带来的不是地上天国，而是文明的死亡——除非福布斯想要的天国，就是满街的废墟。</p><p>福布斯又一次想起死去的人：女儿、火海里的陌生人、帘子外倒下的朋友。每一次主动挑起战争，他都曾有过片刻动摇。这一次，他也动摇了。</p><p>但他最终只说：「我永远是对的。」</p><p>神剑指向前方。军靴的声音压过了废墟里所有人的声音。</p></li><li class="tl-item" id="story-beacon" data-key="beacon"><span class="tl-tag">coalition white agency demons</span><h4>白太阳</h4><p>世界联军没有力量正面迎战，只能用六万人的血肉拖住大联合军。与此同时，2BD 带着行动小组，在只剩意识的白天神指引下赶往苍穹之鼎。</p><p>普罗米修斯的肉身在神战前就已碎裂，因此没有以完整天神之身参加神战。他未被福布斯抹去，仍能在战场之外指路。</p><p>枯树下的装置被启动。冲天信标把白太阳推上天空——上万年来，它从未升起，因为诸神总以为自己能解决一切。</p><p>福布斯从曾帮助过他的恶魔口中听见白太阳的名字。他原想在太阳升起前杀尽幸存者，却还是迟了一步。</p><p>白光越过城墙。大联合军停下了。没有人知道发生了什么。</p></li><li class="tl-item" id="story-tea" data-key="tea"><span class="tl-tag">creator phobos white</span><h4>一杯茶之后</h4><p>福布斯挥剑斩向白太阳。白光吞没了他。</p><p>他醒来时，身上的神力已经消失，军队也消失不见，只剩一具破烂的机械神躯。纯白空间里，造物主坐在他对面，替他倒了一杯茶。</p><p>你本可以抱着女儿走另一条路，可以在空袭前示警，可以让朋友别掀开门帘。后来，你也本可以听从普罗米修斯，解散军队；可以听从医生，停下战争；可以承认自己错了。</p><p>你一直相信自己是对的，却从未选对过一次。</p><p>造物主停了一会儿，又说：你仍是内华达最善良、最有能力的人之一。这样的人，或许万年才会有一个。你可以为自己骄傲，只是不要再这样了。去做你真正擅长的事。</p></li><li class="tl-item" id="story-dawn" data-key="dawn"><span class="tl-tag">phobos creator relief</span><h4>没有人记得</h4><p>纯白的光落回战场。福布斯跪在废墟中央，迎来自己的死亡。剩下的人看着他和那片破碎的世界，视野逐渐被光填满。</p><p>再次睁眼时，没有人记得战争。</p><p>桑福德在街边浇花叫卖。2BD 坐在咖啡厅看报。主角团有人玩手机，有人卖热狗。阳光温和，世界像从未失去过什么。</p><p>福布斯坐在候车站，猛然从一场噩梦里醒来。他记得腥风血雨，却不确定那是不是梦。对面长椅上，创世主的身影朝他笑了笑。一辆车驶过，身影便不见了。</p><p>福布斯忽然明白，自己该去做擅长的事。他走进一家报社，说要创办一个公益组织。</p><p>名字仍叫联合核心。</p><p>故事在这里结束。</p></li></ol></div></div>
 
       <div class="cast-grid reveal">
-        <article class="cast-card"><h4>福布斯</h4><div class="role">DIRECTOR · PHOBOS</div><p>前工人 → 联合核心半机械人 → 大联合军领袖 → 唯一新神 → 报社里发起新「联合核心」的人。中文沿用福布斯，英文 Phobos。<a class="cross" href="#story-road">回到他的起点 ↗</a></p></article>
-        <article class="cast-card"><h4 id="prometheus">白天神 · 普罗米修斯</h4><div class="role">THE DAY GOD</div><p>2BD 的地下党参透了 NC 与福布斯的真实目的，白天神因此来帮凡人。肉身被福布斯打碎，只剩意识，未参加神战因而未被抹除。</p></article>
-        <article class="cast-card"><h4 id="doctor">2BD / 医生</h4><div class="role">THE DOCTOR</div><p>带领地下党；说服大部分组织成立世界联军；废墟上劝福布斯收手；重启后在咖啡厅看报。</p></article>
-        <article class="cast-card"><h4>1号（01）</h4><div class="role">ENVOY OF THE GOD-KING</div><p>神王之使。被天神派去打穿 NC；解决超人；被福布斯回收神力后仍是最强；击退汉克克隆体并逃走报信。</p></article>
-        <article class="cast-card"><h4 id="hank-card">汉克</h4><div class="role">THE GOD-KILLING GENE</div><p>「杀神基因」的来源。被白天神找来参战，肉身被福布斯摧毁。<a class="cross" href="#hank">概念神与死亡 ↗</a></p></article>
+        <article class="cast-card"><h4>福布斯</h4><div class="role">DIRECTOR · PHOBOS</div><p>前工人 → 联合核心半机械人 → 大联合军领袖 → 唯一新神 → 报社里发起新「联合核心」的人。中文沿用福布斯，英文 Phobos。<a class="cross" href="#story-road">回到他的起点 ↗</a> <a class="cross" href="#graph" data-graph-focus="phobos">关系图谱 ↗</a></p></article>
+        <article class="cast-card"><h4 id="prometheus">白天神 · 普罗米修斯</h4><div class="role">THE DAY GOD</div><p>2BD 的地下党参透了 NC 与福布斯的真实目的，白天神因此来帮凡人。肉身被福布斯打碎，只剩意识，未参加神战因而未被抹除。<a class="cross" href="#graph" data-graph-focus="prometheus">关系图谱 ↗</a></p></article>
+        <article class="cast-card"><h4 id="doctor">2BD / 医生</h4><div class="role">THE DOCTOR</div><p>带领地下党；说服大部分组织成立世界联军；废墟上劝福布斯收手；重启后在咖啡厅看报。<a class="cross" href="#graph" data-graph-focus="doctor">关系图谱 ↗</a></p></article>
+        <article class="cast-card"><h4 id="agent01">1号（01）</h4><div class="role">ENVOY OF THE GOD-KING</div><p>神王之使。被天神派去打穿 NC；解决超人；被福布斯回收神力后仍是最强；击退汉克克隆体并逃走报信。<a class="cross" href="#graph" data-graph-focus="agent01">关系图谱 ↗</a></p></article>
+        <article class="cast-card"><h4 id="hank-card">汉克</h4><div class="role">THE GOD-KILLING GENE</div><p>「杀神基因」的来源。被白天神找来参战，肉身被福布斯摧毁。<a class="cross" href="#hank">概念神与死亡 ↗</a> <a class="cross" href="#graph" data-graph-focus="hank">关系图谱 ↗</a></p></article>
         <article class="cast-card"><h4>零号</h4><div class="role">ZERO</div><p>曾与汉克相遇。<a class="cross" href="#twelve">同行档案：十二号 ↗</a></p></article>
         <article class="cast-card"><h4>超人 · 完美典范</h4><div class="role">NC 造物 · THE PARAGON</div><p>NC 造物，史上最强大的超级英雄，也是有史以来最强大的自然个体存在；终局被 1 号解决。</p></article>
         <article class="cast-card"><h4>造物主</h4><div class="role">THE CREATOR</div><p>纯白空间中倒茶的神，点评福布斯「一直是对的，但从来没选对过一次」；让世界重启。</p></article>
-        <article class="cast-card"><h4 id="nexus-city">联合核心 / 联合城</h4><div class="role">NEXUS CORE · BEFORE</div><p>世界性中立和平组织，大本营是联合城；福布斯夺权后改名为大联合军。<a class="cross" href="#story-gallows">夺权的那一天 ↗</a></p></article>
+        <article class="cast-card"><h4 id="nexus-city">联合核心 / 联合城</h4><div class="role">NEXUS CORE · BEFORE</div><p>世界性中立和平组织，大本营是联合城；福布斯夺权后改名为大联合军。<a class="cross" href="#story-gallows">夺权的那一天 ↗</a> <a class="cross" href="#graph" data-graph-focus="nexus">关系图谱 ↗</a></p></article>
         <article class="cast-card"><h4>世界联军</h4><div class="role">THE COALITION</div><p>2BD 联合多数组织；普罗米修斯说服机构加入。六万人筑防线，护送行动小组升起白太阳。</p></article>
       </div>
 
@@ -1799,6 +1845,56 @@ function startReader(){
   });
   route();
 }
+
+function initGraph(){
+  const graph=document.getElementById('graph');
+  if(!graph)return;
+  const nodes=[...graph.querySelectorAll('.graph-node')];
+  const relations=[...graph.querySelectorAll('.graph-relation')];
+  const filters=[...graph.querySelectorAll('[data-graph-filter]')];
+  const nodeById=new Map(nodes.map(n=>[n.dataset.graphId,n]));
+  const linked=r=>new Set((r.dataset.graphLinks||'').split(/\s+/).filter(Boolean));
+  function clearHighlight(){
+    nodes.forEach(n=>n.classList.remove('is-active','is-related','is-dim'));
+    relations.forEach(r=>r.classList.remove('is-related','is-dim'));
+  }
+  function highlight(id){
+    if(!id)return clearHighlight();
+    const related=new Set();
+    relations.forEach(r=>{const ids=linked(r);if(ids.has(id))ids.forEach(x=>related.add(x));});
+    nodes.forEach(n=>{
+      const active=n.dataset.graphId===id;
+      const isRelated=related.has(n.dataset.graphId)&&!active;
+      n.classList.toggle('is-active',active);
+      n.classList.toggle('is-related',isRelated);
+      n.classList.toggle('is-dim',!active&&!isRelated);
+    });
+    relations.forEach(r=>{
+      const on=linked(r).has(id);
+      r.classList.toggle('is-related',on);
+      r.classList.toggle('is-dim',!on);
+    });
+  }
+  function applyFilter(kind){
+    nodes.forEach(n=>{n.hidden=kind!=='all'&&n.dataset.graphKind!==kind;});
+    relations.forEach(r=>{
+      const ids=linked(r);
+      const visible=[...ids].some(id=>!nodeById.get(id)?.hidden);
+      r.hidden=!visible;
+    });
+    filters.forEach(b=>b.classList.toggle('active',b.dataset.graphFilter===kind));
+    clearHighlight();
+  }
+  nodes.forEach(n=>n.addEventListener('click',()=>highlight(n.dataset.graphId)));
+  relations.forEach(r=>r.addEventListener('click',()=>highlight([...linked(r)][0])));
+  document.addEventListener('click',e=>{
+    const focus=e.target.closest('a[data-graph-focus]');
+    if(focus)highlight(focus.dataset.graphFocus);
+  });
+  filters.forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.graphFilter)));
+  applyFilter('all');
+}
+initGraph();
   var index = [];
   var seen = {};
   function addIndex(el, title, body, group){
