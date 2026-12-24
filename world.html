@@ -574,6 +574,33 @@ html.large{--font:20px}
 .dispatch h3{font:700 1.7rem var(--serif);margin:14px 0}
 .dispatch p{font:var(--font)/2 var(--serif)}
 .front p{text-wrap:balance}
+.knowledge-graph{padding:54px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:12px}
+.graph-intro{max-width:50rem;margin-bottom:22px}
+.graph-intro h2{font:700 clamp(1.9rem,4vw,2.8rem)/1.25 var(--serif);margin:10px 0}
+.graph-intro h2 em{font-style:normal;color:var(--gold)}
+.graph-intro p{color:var(--ink-2);font-size:15px;line-height:1.9;margin:0}
+.graph-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.graph-cluster{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.018);position:relative}
+.graph-cluster:before{content:"";position:absolute;left:50%;top:50%;width:20px;height:1px;background:var(--line-2);transform:translateX(-50%)}
+.cluster-label{grid-column:1/-1;color:var(--gold);font:11px var(--mono);letter-spacing:.16em;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.graph-node{display:flex;flex-direction:column;gap:5px;min-height:76px;padding:13px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);position:relative;z-index:1;transition:border-color .2s,transform .2s,background .2s}
+.graph-node:hover{color:var(--ink);border-color:var(--gold);background:var(--gold-soft);transform:translateY(-2px)}
+.graph-node b{font:700 1.05rem var(--serif)}
+.graph-node small{color:var(--muted);font-size:11.5px;line-height:1.55}
+.graph-node.node-good{border-color:rgba(124,201,192,.55)}
+.graph-node.node-dark{border-color:rgba(208,76,67,.55)}
+.graph-node.node-king{border-color:rgba(207,171,106,.6)}
+.graph-node.node-red{border-color:rgba(208,76,67,.5)}
+.graph-node.node-gold{border-color:rgba(207,171,106,.5)}
+.graph-node.node-amber{border-color:rgba(213,158,78,.5)}
+.graph-relations{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.graph-relations a{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid var(--line);color:var(--ink-2);font-size:13px;line-height:1.5}
+.graph-relations a:hover{color:var(--ink);background:var(--gold-soft);border-color:var(--line-2)}
+.graph-relations a:last-child{grid-column:1/-1}
+.graph-relations b{color:var(--gold);font-weight:600;white-space:nowrap}
+.edge{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}.edge.good{background:var(--cyan)}.edge.seal-edge{background:var(--violet)}.edge.crown{background:var(--gold)}.edge.war{background:var(--red)}.edge.oppose{background:var(--amber)}
+#graph:target{scroll-margin-top:90px}
+@media(max-width:760px){.graph-layout{grid-template-columns:1fr}.graph-cluster{grid-template-columns:1fr 1fr}.graph-relations{grid-template-columns:1fr}.graph-relations a:last-child{grid-column:auto}}
 @media(max-width:760px){.dock{background:#090a0dfc;right:0;bottom:0;padding:6px 12px max(6px,env(safe-area-inset-bottom));left:0;justify-content:flex-end}.dock:not(:has(:not([hidden]))){display:none}html{scroll-padding-bottom:62px}}
 </style></head>
 <body>
@@ -590,7 +617,7 @@ html.large{--font:20px}
     <span class="brand-text">终断官网<small>WORLD ARCHIVE · 世界观档案</small></span>
   </a>
   <nav class="mainnav" id="mainnav" aria-label="主导航">
-    <a href="#home">纪事</a><a href="#overview">总览</a>
+    <a href="#home">纪事</a><a href="#overview">总览</a><a href="#graph">关系图谱</a>
     <a href="#gods">神代</a>
     <a href="#factions">阵营</a>
     <a href="#units">单位</a>
@@ -624,7 +651,7 @@ html.large{--font:20px}
     <div class="leaves"><article class="leaf" id="origin" data-key="origin">
         <div class="folio">01　/　创世主</div><h3>枯树与万物</h3><p>内华达最古老的地标，是一棵从未有过绿荫的树。</p><p>世界初成，生灵已遍布荒原。它们走过大地的中央，走过那棵枯树，却不知道该往哪里去。赐予它们生命的父神没有指明道路。后来，凡人中最先迈步的那些人，从祂手里接过了足以改天换日的力量。</p><p>最初的天神为大地敷上颜色，汇水成湖，教人以文字。又过了许多世代，内华达人围绕枯树筑起苍穹之鼎。一道信标自城心直贯长空，为机构供给几乎无尽的能源。若有一日连诸神也无力挽回危局，人们便可在这里升起白太阳，唤醒沉睡的父神。</p><p>然而，有一件事，连清醒时的父神也做不到。祂创造了这个世界，却不能随意裁定它此后会长出什么。暴力一旦有了自己的形体，祂也无法将之抹去。</p><p>那形体有一个名字。汉克。</p>
         <div class="see"><small>关联阅读</small><a href="#crown">谁的光环 ↗</a><a href="#hank">死者也在杀戮之中 ↗</a><a href="#gods">神代经文 ↗</a></div></article><article class="leaf" id="crown" data-key="crown">
-        <div class="folio">02　/　克里斯托弗 · 艾迪特</div><h3>谁的光环</h3><p>创世主为神王之位选定了克里斯托弗。只要他活着，王座便属于他；唯有他死去，才轮得到旁人。</p><p>克里斯托弗与汉克同为概念神。他愿与父神携手。天神大多须出于己愿才会消散，他却能杀死天神；反过来，诸神赖以移山易海的法则之力，却不能取他的性命。</p><p>今日居于王座的是红色的艾迪特。古老的天神相继退场，他留了下来。论及往昔同侪，他自知平凡；论及留下的秩序，他决意一人守住。因此他立下禁令，不许天神亲自干涉人间。远古诸神教凡人书写时，世上还没有这条律令。</p><p>艾迪特也不愿交还王座。他将克里斯托弗的光环戴在了自己头上。只要他不肯摘下，受命的王便不能复生。</p><p>于是，仰望苍穹的内华达人，每一次都能看见神王的光环。只是戴着它的，另有其人。</p>
+        <div class="folio">02　/　克里斯托弗 · 艾迪特</div><h3>谁的光环</h3><p>创世主为神王之位选定了克里斯托弗。只要他活着，王座便属于他；唯有他死去，才轮得到旁人。</p><p>克里斯托弗与汉克同为概念神，却站在相反的两端。汉克代表暴力与杀戮的全部过程；克里斯托弗代表美好、互助与和平，因而也被称作救世主。他愿与父神携手，让力量成为救人的手，而不是支配人的王冠。天神大多须出于己愿才会消散，他却能杀死天神；反过来，诸神赖以移山易海的法则之力，却不能取他的性命。</p><p>今日居于王座的是红色的艾迪特。古老的天神相继退场，他留了下来。论及往昔同侪，他自知平凡；论及留下的秩序，他决意一人守住。因此他立下禁令，不许天神亲自干涉人间。远古诸神教凡人书写时，世上还没有这条律令。</p><p>艾迪特也不愿交还王座。他将克里斯托弗的光环戴在了自己头上。只要他不肯摘下，受命的王便不能复生。</p><p>于是，仰望苍穹的内华达人，每一次都能看见神王的光环。只是戴着它的，另有其人。</p>
         <div class="see"><small>关联阅读</small><a href="#origin">枯树与万物 ↗</a><a href="#blade">拔剑之日 ↗</a><a href="#aidite">神王档案 ↗</a></div></article><article class="leaf" id="blade" data-key="blade">
         <div class="folio">03　/　神剑 · 福布斯</div><h3>拔剑之日</h3><p>父神陷入深眠以后，世上只剩克里斯托弗能制住汉克。</p><p>他用的是一柄神剑。剑锋贯入汉克的身体，便如封印落下，令杀戮的化身再也不能脱身。许多年里，那柄剑始终留在原处。</p><p>岁月流转，内华达人渐失淳朴。终于有人觊觎剑中的力量，把它拔了出来。人们如愿得到了剑。内华达重新得到了汉克。</p><p>神剑几经易手，辗转落入大联合军领袖福布斯手中。他起初打算将剑送回原处，重新封印汉克。可是，握得住剑的人胜不了汉克，有力量过问此事的天神又不愿过问。</p><p>福布斯本就要推翻诸神。这一次，他更确信那是非走不可的路。等到旧日的神座尽倾，他要亲自把剑刺回去。</p>
         <div class="see"><small>关联阅读</small><a href="#crown">谁的光环 ↗</a><a href="#hank">死者也在杀戮之中 ↗</a><a href="#march">十万人为何行军 ↗</a></div></article><article class="leaf" id="hank" data-key="hank">
@@ -646,7 +673,7 @@ html.large{--font:20px}
     <div class="leaves"><article class="leaf" id="en-origin" data-key="origin">
         <div class="folio">01　/　The Creator</div><h3>The barren tree</h3><p>At the heart of Nevada stood a tree that had never cast the shade of a single leaf. Life roamed the wastes, but the Father who gave it breath had shown it no road. To the first mortals who struck out on their own, he gave the power to remake the world.</p><p>Those first gods gave the earth colour, gathered water into lakes and taught mortals to write. Generations later a city rose around the tree. Its beacon still feeds the Agency with almost limitless power. Here the White Sun can be raised to wake the Father when even the gods are helpless.</p><p>Yet even awake, the Creator could not dictate all that his creation would become. When violence took flesh, he could not erase it. Its name was Hank.</p>
         <div class="see"><small>Related</small><a href="#en-crown">Whose halo? ↗</a><a href="#en-hank">Both sides of the blade ↗</a><a href="#gods">Gods ↗</a></div></article><article class="leaf" id="en-crown" data-key="crown">
-        <div class="folio">02　/　Christoff · Aidite</div><h3>Whose halo?</h3><p>The Creator chose Christoff as God-King. While he lived, the throne was his by right. Only his death could make way for another.</p><p>Like Hank, Christoff was a concept made divine. He chose to work with the Father. Most gods fade only by their own will. Christoff can kill them, yet the power of law itself cannot kill him.</p><p>Today the red god Aidite sits on the throne. Last of the ancient gods, he thought himself unremarkable beside his peers, but took their order into his keeping. He forbade divine intervention in mortal affairs. No such law had bound the gods who taught mortals their letters.</p><p>Unwilling to surrender his throne, Aidite put on Christoff’s halo. Until he takes it off, the chosen king cannot rise again.</p>
+        <div class="folio">02　/　Christoff · Aidite</div><h3>Whose halo?</h3><p>The Creator chose Christoff as God-King. While he lived, the throne was his by right. Only his death could make way for another.</p><p>Like Hank, Christoff was a concept made divine, but he stood at the opposite pole. Hank embodied violence and killing; Christoff embodied goodness, mutual aid and peace. That is why mortals called him the Savior. He chose to work with the Father, making power a hand that rescues rather than a crown that rules. Most gods fade only by their own will. Christoff can kill them, yet the power of law itself cannot kill him.</p><p>Today the red god Aidite sits on the throne. Last of the ancient gods, he thought himself unremarkable beside his peers, but took their order into his keeping. He forbade divine intervention in mortal affairs. No such law had bound the gods who taught mortals their letters.</p><p>Unwilling to surrender his throne, Aidite put on Christoff’s halo. Until he takes it off, the chosen king cannot rise again.</p>
         <div class="see"><small>Related</small><a href="#en-origin">The barren tree ↗</a><a href="#en-blade">The sword drawn ↗</a><a href="#aidite">God-King ↗</a></div></article><article class="leaf" id="en-blade" data-key="blade">
         <div class="folio">03　/　The seal · Phobos</div><h3>The sword drawn</h3><p>When the Father fell into deep slumber, only Christoff could hold Hank. He drove his sword into Hank’s body. There it stayed for years, a seal from which violence itself could not break free.</p><p>In time the people of Nevada lost their innocence. Someone coveted the power of the blade and drew it out. They got the sword. Nevada got Hank back.</p><p>The blade passed through countless hands before reaching Director Phobos. He meant to seal Hank again. None of those willing to try could defeat Hank, and the gods would not intervene. It hardened his resolve to bring them down. Then he would wield the sword himself.</p>
         <div class="see"><small>Related</small><a href="#en-crown">Whose halo? ↗</a><a href="#en-hank">Both sides of the blade ↗</a><a href="#en-march">Why a hundred thousand march ↗</a></div></article><article class="leaf" id="en-hank" data-key="hank">
@@ -668,7 +695,7 @@ html.large{--font:20px}
     <div class="leaves"><article class="leaf" id="ru-origin" data-key="origin">
         <div class="folio">01　/　Создатель</div><h3>Сухое дерево</h3><p>В самом сердце Невады стояло дерево, ни один лист которого не давал тени. Жизнь уже бродила по пустошам, но Отец, даровавший ей дыхание, не указал пути. Тем из смертных, кто первым проложил собственную дорогу, он дал силу преобразить мир.</p><p>Первые боги раскрасили землю, собрали воды в озёра и научили людей письму. Через много поколений вокруг дерева вырос город. Его маяк по сей день даёт Агентству почти неисчерпаемую энергию. Здесь можно поднять Белое Солнце и разбудить Отца, если даже боги окажутся бессильны.</p><p>Но и наяву Создатель не мог предрешить всю судьбу своего творения. Когда насилие обрело плоть, он не смог стереть его из мира. Имя ему было Хэнк.</p>
         <div class="see"><small>Связи</small><a href="#ru-crown">Чей это нимб? ↗</a><a href="#ru-hank">По обе стороны клинка ↗</a><a href="#gods">Боги ↗</a></div></article><article class="leaf" id="ru-crown" data-key="crown">
-        <div class="folio">02　/　Кристофф · Айдит</div><h3>Чей это нимб?</h3><p>Создатель избрал Кристоффа царём богов. Пока тот жив, престол по праву принадлежит ему. Лишь его смерть открывает дорогу другому.</p><p>Как и Хэнк, Кристофф — воплощённое понятие, обретшее божественность. Он стал союзником Отца. Обычно лишь по собственной воле боги уходят в небытие. Кристофф способен их убить, а его самого не убьёт даже сила законов мироздания.</p><p>Ныне на престоле восседает красный бог Айдит, последний из древних. Он считал себя заурядным среди равных, но взялся один хранить их порядок. Он запретил богам вмешиваться в дела смертных. Когда боги учили людей писать, такого закона ещё не было.</p><p>Не желая уступать трон, Айдит надел нимб Кристоффа. Пока он не снимет его, избранный царь не воскреснет.</p>
+        <div class="folio">02　/　Кристофф · Айдит</div><h3>Чей это нимб?</h3><p>Создатель избрал Кристоффа царём богов. Пока тот жив, престол по праву принадлежит ему. Лишь его смерть открывает дорогу другому.</p><p>Как и Хэнк, Кристофф — воплощённое понятие, обретшее божественность, но он стоит на противоположном полюсе. Хэнк воплощает насилие и убийство, а Кристофф — добро, взаимопомощь и мир. Поэтому смертные называют его Спасителем. Он стал союзником Отца, превращая силу в руку, которая спасает, а не в корону, которая властвует. Обычно лишь по собственной воле боги уходят в небытие. Кристофф способен их убить, а его самого не убьёт даже сила законов мироздания.</p><p>Ныне на престоле восседает красный бог Айдит, последний из древних. Он считал себя заурядным среди равных, но взялся один хранить их порядок. Он запретил богам вмешиваться в дела смертных. Когда боги учили людей писать, такого закона ещё не было.</p><p>Не желая уступать трон, Айдит надел нимб Кристоффа. Пока он не снимет его, избранный царь не воскреснет.</p>
         <div class="see"><small>Связи</small><a href="#ru-origin">Сухое дерево ↗</a><a href="#ru-blade">Когда извлекли меч ↗</a><a href="#aidite">Царь богов ↗</a></div></article><article class="leaf" id="ru-blade" data-key="blade">
         <div class="folio">03　/　Печать · Фобос</div><h3>Когда извлекли меч</h3><p>Когда Отец погрузился в глубокий сон, лишь Кристофф мог удержать Хэнка. Он пронзил его мечом. Долгие годы клинок оставался в теле Хэнка, словно печать, из-под которой не вырваться даже самому насилию.</p><p>Со временем жители Невады утратили простодушие. Кто-то позарился на силу клинка и извлёк его. Ему достался меч. Неваде вернулся Хэнк.</p><p>Сменив бесчисленных владельцев, меч попал к директору Фобосу. Он хотел вновь наложить печать. Но никто из готовых сразиться с Хэнком не мог его одолеть, а боги остались в стороне. Фобос ещё твёрже решил свергнуть их и тогда сам взяться за меч.</p>
         <div class="see"><small>Связи</small><a href="#ru-crown">Чей это нимб? ↗</a><a href="#ru-hank">По обе стороны клинка ↗</a><a href="#ru-march">Зачем идут сто тысяч ↗</a></div></article><article class="leaf" id="ru-hank" data-key="hank">
@@ -715,6 +742,36 @@ html.large{--font:20px}
         <span class="tag tag--spoiler">剧透</span>
       </div>
 
+      <section class="knowledge-graph wrap" id="graph" aria-labelledby="graph-title">
+  <div class="graph-intro">
+    <span class="kicker">RELATION MAP · 关系图谱</span>
+    <h2 id="graph-title">一张图读懂 <em>诸神与战争</em></h2>
+    <p>从概念神的两极，到天神的秩序，再到凡人的军队。每个节点都可跳到档案原文；线条表示已确认的关系，不替未定设定补答案。</p>
+  </div>
+  <div class="graph-layout">
+    <div class="graph-cluster cluster-gods">
+      <div class="cluster-label">神代 · CONCEPTS &amp; GODS</div>
+      <a class="graph-node node-good" href="#crown"><b>克里斯托弗</b><small>救世主 · 美好、互助与和平的概念神</small></a>
+      <a class="graph-node node-dark" href="#hank"><b>汉克</b><small>杀戮 · 暴力概念神</small></a>
+      <a class="graph-node node-king" href="#aidite"><b>艾迪特</b><small>神王 · 戴着克里斯托弗的光环</small></a>
+      <a class="graph-node" href="#gods"><b>创世主 / 父神</b><small>世界的创造者 · 白太阳唤醒</small></a>
+    </div>
+    <div class="graph-cluster cluster-mortal">
+      <div class="cluster-label">凡间 · MORTALS &amp; ORDERS</div>
+      <a class="graph-node node-red" href="#story-road"><b>福布斯</b><small>救援者 → 总监 → 唯一新神</small></a>
+      <a class="graph-node node-gold" href="#panel-aahw"><b>机构 / A.A.H.W.</b><small>天神建立的唯一合法秩序</small></a>
+      <a class="graph-node node-red" href="#panel-nexus"><b>大联合军 / Nexus Core</b><small>以战争取代旧秩序</small></a>
+      <a class="graph-node node-amber" href="#panel-silicon"><b>硅巢</b><small>天外旅客 · 采矿而来的生物机械群</small></a>
+    </div>
+  </div>
+  <div class="graph-relations" aria-label="关系说明">
+    <a href="#crown"><span class="edge good"></span><b>相反两极</b>克里斯托弗 ↔ 汉克：救世与杀戮</a>
+    <a href="#blade"><span class="edge seal-edge"></span><b>封印</b>克里斯托弗以神剑制住汉克</a>
+    <a href="#crown"><span class="edge crown"></span><b>王位</b>创世主选定克里斯托弗，艾迪特暂戴其光环</a>
+    <a href="#story-gallows"><span class="edge war"></span><b>夺权</b>福布斯把联合核心改造成大联合军</a>
+    <a href="#story-edge"><span class="edge oppose"></span><b>终局</b>福布斯与普罗米修斯、汉克、一号交锋</a>
+  </div>
+</section>
       <div class="dir-grid reveal">
         <a class="dir-card" href="#gods"><span class="dn">01 / THE GODS</span><strong>神代 · 天神与神王</strong><p>创世主、经文、艾迪特、禁欲与消散、法则之力、白太阳。</p><span class="go">进入</span></a>
         <a class="dir-card" href="#factions"><span class="dn">02 / FACTIONS</span><strong>阵营</strong><p>机构 A.A.H.W.、大联合军 Nexus Core、第三阵营硅巢。</p><span class="go">进入</span></a>
@@ -743,6 +800,14 @@ html.large{--font:20px}
           <p>世界诞生之初，生命已遍布大地，除<b>世界正中的一棵枯树</b>外世上无物。生灵漫无目的，父神也未曾给予指引。</p>
           <div class="chips"><span class="chip canon">创世主</span><span class="chip canon">父神</span><span class="chip">纯白空间 · 造物主</span></div>
         </article>
+
+        <article class="card god-card half reveal">
+          <div class="head"><h3 id="christoff">救世主 · 克里斯托弗</h3><span class="tag tag--canon">已定</span></div>
+          <p class="sub">THE SAVIOR · THE GOD OF MUTUAL AID</p>
+          <p><b>克里斯托弗是概念神。</b>与代表暴力和杀戮的汉克相反，他代表美好、互助与和平，因此被凡人称作救世主。</p>
+          <p>创世主选定他继承神王之位。克里斯托弗愿与父神并肩，让力量成为救人的手，而不是支配众生的王冠；他的神剑也曾封住汉克，使杀戮暂时无法归来。</p>
+          <div class="chips"><span class="chip canon">救世主</span><span class="chip canon">美好 · 互助 · 和平</span><span class="chip">汉克的反面</span></div>
+          </article>
 
         <article class="card god-card half reveal">
           <div class="head"><h3 id="aidite">神王 · 艾迪特</h3><span class="tag tag--canon">已定</span></div>
