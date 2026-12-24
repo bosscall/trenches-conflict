@@ -580,13 +580,17 @@ html.large{--font:20px}
 .graph-intro h2 em{font-style:normal;color:var(--gold)}
 .graph-intro p{color:var(--ink-2);font-size:15px;line-height:1.9;margin:0}
 .graph-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
-.graph-cluster{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.018);position:relative}
+.graph-network{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+.network-edge{stroke:rgba(207,171,106,.38);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:stroke .2s,opacity .2s}
+.network-edge.is-related{stroke:var(--gold);stroke-width:2.4;opacity:1}
+.network-edge.is-dim{opacity:.12}
+.graph-cluster{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.018);position:relative;z-index:1;min-width:0}
 .graph-cluster:before{content:"";position:absolute;left:50%;top:50%;width:20px;height:1px;background:var(--line-2);transform:translateX(-50%)}
 .cluster-label{grid-column:1/-1;color:var(--gold);font:11px var(--mono);letter-spacing:.16em;padding-bottom:5px;border-bottom:1px solid var(--line)}
-.graph-node{display:flex;flex-direction:column;gap:5px;min-height:76px;padding:13px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);position:relative;z-index:1;transition:border-color .2s,transform .2s,background .2s}
+.graph-node{display:flex;flex-direction:column;gap:5px;min-height:76px;min-width:0;padding:13px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);position:relative;z-index:1;transition:border-color .2s,transform .2s,background .2s}
 .graph-node:hover{color:var(--ink);border-color:var(--gold);background:var(--gold-soft);transform:translateY(-2px)}
 .graph-node b{font:700 1.05rem var(--serif)}
-.graph-node small{color:var(--muted);font-size:11.5px;line-height:1.55}
+.graph-node small{color:var(--muted);font-size:11.5px;line-height:1.55;overflow-wrap:anywhere}
 .graph-node.node-good{border-color:rgba(124,201,192,.55)}
 .graph-node.node-dark{border-color:rgba(208,76,67,.55)}
 .graph-node.node-king{border-color:rgba(207,171,106,.6)}
@@ -597,6 +601,13 @@ html.large{--font:20px}
 .graph-node.node-unit{border-color:rgba(116,170,216,.55)}
 .graph-node.node-vehicle{border-color:rgba(171,131,204,.58)}
 .graph-node.node-event{border-color:rgba(224,144,81,.58)}
+.graph-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.graph-search-label{color:var(--gold);font:11px var(--mono);letter-spacing:.12em}
+.graph-search{flex:1 1 240px;min-width:180px;max-width:460px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);color:var(--ink);font:14px var(--sans);padding:9px 12px;border-radius:2px}
+.graph-search:focus{border-color:var(--gold);outline:2px solid rgba(207,171,106,.22)}
+.graph-clear{background:transparent;border:1px solid var(--line-2);color:var(--ink-2);font:12px var(--mono);padding:8px 11px;cursor:pointer}
+.graph-clear:hover{color:var(--ink);border-color:var(--gold)}
+.graph-count{color:var(--muted);font:11px var(--mono);min-width:5em}
 .graph-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
 .graph-filter{appearance:none;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);font:12px var(--mono);letter-spacing:.08em;padding:8px 12px;cursor:pointer}
 .graph-filter:hover,.graph-filter.active{color:#17130d;background:var(--gold);border-color:var(--gold)}
@@ -605,14 +616,26 @@ html.large{--font:20px}
 .graph-node.is-dim,.graph-relation.is-dim{opacity:.2;filter:saturate(.35)}
 .graph-relation.is-related{border-color:var(--gold);background:rgba(207,171,106,.1);color:var(--ink)}
 .graph-relation.is-related b{color:#ffe1a1}
+.graph-timeline{margin:0 0 18px;padding:13px 15px;border:1px solid var(--line);background:rgba(255,255,255,.018)}
+.graph-timeline-head{display:flex;align-items:baseline;gap:14px;margin-bottom:11px}
+.graph-timeline-head b{font:700 1.05rem var(--serif);color:var(--ink)}
+.graph-timeline-head small{color:var(--muted);font-size:12px}
+.graph-timeline-track{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;position:relative}
+.graph-timeline-track:before{content:"";position:absolute;left:5%;right:5%;top:15px;height:1px;background:var(--line-2);z-index:0}
+.graph-timeline-track button{appearance:none;display:flex;flex-direction:column;align-items:center;gap:7px;background:transparent;border:0;color:var(--ink-2);padding:0 4px;cursor:pointer;position:relative;z-index:1}
+.graph-timeline-track button span{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line-2);border-radius:50%;background:var(--panel);color:var(--gold);font:11px var(--mono);transition:background .2s,border-color .2s,box-shadow .2s}
+.graph-timeline-track button b{font:12px var(--sans);white-space:nowrap}
+.graph-timeline-track button:hover span,.graph-timeline-track button.active span{background:var(--gold);border-color:var(--gold);color:#17130d;box-shadow:0 0 0 4px rgba(207,171,106,.14)}
+.graph-timeline-track button.active b{color:var(--gold)}
 .graph-relations{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
-.graph-relations a{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid var(--line);color:var(--ink-2);font-size:13px;line-height:1.5}
+.graph-relations a{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid var(--line);color:var(--ink-2);font-size:13px;line-height:1.5;min-width:0}
+.relation-copy{min-width:0;overflow-wrap:anywhere}
 .graph-relations a:hover{color:var(--ink);background:var(--gold-soft);border-color:var(--line-2)}
 .graph-relations a:last-child{grid-column:1/-1}
 .graph-relations b{color:var(--gold);font-weight:600;white-space:nowrap}
 .edge{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}.edge.good{background:var(--cyan)}.edge.seal-edge{background:var(--violet)}.edge.crown{background:var(--gold)}.edge.war{background:var(--red)}.edge.oppose{background:var(--amber)}
 #graph:target{scroll-margin-top:90px}
-@media(max-width:760px){.graph-layout{grid-template-columns:1fr}.graph-cluster{grid-template-columns:1fr 1fr}.graph-relations{grid-template-columns:1fr}.graph-relations a:last-child{grid-column:auto}}
+@media(max-width:760px){.graph-layout{grid-template-columns:1fr}.graph-cluster{grid-template-columns:1fr 1fr}.graph-relations{grid-template-columns:1fr}.graph-relations a:last-child{grid-column:auto}.graph-timeline{overflow:hidden}.graph-timeline-track{display:flex;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.graph-timeline-track:before{left:24px;right:24px;width:calc(100% - 48px);min-width:520px}.graph-timeline-track button{min-width:102px}.graph-timeline-head{display:block}.graph-timeline-head small{display:block;margin-top:4px}.graph-search{max-width:none}}
 @media(max-width:760px){.dock{background:#090a0dfc;right:0;bottom:0;padding:6px 12px max(6px,env(safe-area-inset-bottom));left:0;justify-content:flex-end}.dock:not(:has(:not([hidden]))){display:none}html{scroll-padding-bottom:62px}}
 </style></head>
 <body>
@@ -756,66 +779,83 @@ html.large{--font:20px}
 
       <section class="knowledge-graph wrap" id="graph" aria-labelledby="graph-title">
   <div class="graph-intro">
-    <span class="kicker">RELATION MAP · 关系图谱</span>
-    <h2 id="graph-title">一张图读懂 <em>诸神、军势与终局</em></h2>
-    <p>从神代的概念两极，到凡间的阵营、单位与载具，再到改变世界的剧情事件。筛选节点，或点选节点高亮已确认的关系；每一枚节点都能回到档案原文。</p>
+    <span class="kicker" data-graph-key="kicker">RELATION MAP · 关系图谱</span>
+    <h2 id="graph-title" data-graph-key="title">一张图读懂 <em>诸神、军势与终局</em></h2>
+    <p data-graph-key="intro">从神代的概念两极，到凡间的阵营、单位与载具，再到改变世界的剧情事件。筛选、搜索或点选节点；每一枚节点都能回到档案原文。</p>
+  </div>
+  <div class="graph-tools" role="search">
+    <label class="graph-search-label" for="graphSearch" data-graph-key="searchLabel">搜索节点</label>
+    <input id="graphSearch" class="graph-search" type="search" autocomplete="off" data-graph-placeholder="searchPlaceholder" placeholder="搜索人物、阵营、单位或事件…">
+    <button type="button" id="graphClear" class="graph-clear" data-graph-key="clear">清除</button>
+    <span id="graphCount" class="graph-count" aria-live="polite"></span>
   </div>
   <div class="graph-filters" role="group" aria-label="图谱筛选">
-    <button type="button" class="graph-filter active" data-graph-filter="all">全部</button>
-    <button type="button" class="graph-filter" data-graph-filter="god">神代</button>
-    <button type="button" class="graph-filter" data-graph-filter="character">人物</button>
-    <button type="button" class="graph-filter" data-graph-filter="faction">阵营</button>
-    <button type="button" class="graph-filter" data-graph-filter="unit">单位</button>
-    <button type="button" class="graph-filter" data-graph-filter="vehicle">载具</button>
-    <button type="button" class="graph-filter" data-graph-filter="event">剧情事件</button>
+    <button type="button" class="graph-filter active" data-graph-filter="all" data-graph-key="filter.all">全部</button>
+    <button type="button" class="graph-filter" data-graph-filter="god" data-graph-key="filter.god">神代</button>
+    <button type="button" class="graph-filter" data-graph-filter="character" data-graph-key="filter.character">人物</button>
+    <button type="button" class="graph-filter" data-graph-filter="faction" data-graph-key="filter.faction">阵营</button>
+    <button type="button" class="graph-filter" data-graph-filter="unit" data-graph-key="filter.unit">单位</button>
+    <button type="button" class="graph-filter" data-graph-filter="vehicle" data-graph-key="filter.vehicle">载具</button>
+    <button type="button" class="graph-filter" data-graph-filter="event" data-graph-key="filter.event">剧情事件</button>
+  </div>
+  <div class="graph-timeline" aria-label="剧情时间轴">
+    <div class="graph-timeline-head"><b data-graph-key="timelineTitle">剧情时间轴</b><small data-graph-key="timelineHint">点击时间节点，联动剧情原文</small></div>
+    <div class="graph-timeline-track">
+      <button type="button" data-graph-time="road"><span>01</span><b data-graph-key="time.road">空袭与失女</b></button>
+      <button type="button" data-graph-time="gallows"><span>02</span><b data-graph-key="time.gallows">联合城夺权</b></button>
+      <button type="button" data-graph-time="edge"><span>03</span><b data-graph-key="time.edge">世界尽头</b></button>
+      <button type="button" data-graph-time="beacon"><span>04</span><b data-graph-key="time.beacon">白太阳升起</b></button>
+      <button type="button" data-graph-time="dawn"><span>05</span><b data-graph-key="time.dawn">世界重启</b></button>
+    </div>
   </div>
   <div class="graph-layout">
+    <svg class="graph-network" aria-hidden="true" focusable="false"><g></g></svg>
     <div class="graph-cluster cluster-gods">
-      <div class="cluster-label">神代 · CONCEPTS &amp; GODS</div>
-      <a class="graph-node node-good" data-graph-id="christoff" data-graph-kind="god" href="#crown"><b>克里斯托弗</b><small>救世主 · 美好、互助与和平的概念神</small></a>
-      <a class="graph-node node-dark" data-graph-id="hank" data-graph-kind="god" href="#hank"><b>汉克</b><small>杀戮与暴力的概念神</small></a>
-      <a class="graph-node node-king" data-graph-id="aidite" data-graph-kind="god" href="#aidite"><b>艾迪特</b><small>神王 · 暂戴克里斯托弗的光环</small></a>
-      <a class="graph-node" data-graph-id="creator" data-graph-kind="god" href="#gods"><b>创世主 / 父神</b><small>世界的创造者 · 唤醒白太阳</small></a>
+      <div class="cluster-label" data-graph-key="cluster.gods">神代 · CONCEPTS &amp; GODS</div>
+      <a class="graph-node node-good" data-graph-id="christoff" data-graph-kind="god" href="#crown"><b data-graph-key="node.christoff">克里斯托弗</b><small data-graph-key="desc.christoff">救世主 · 美好、互助与和平的概念神</small></a>
+      <a class="graph-node node-dark" data-graph-id="hank" data-graph-kind="god" href="#hank"><b data-graph-key="node.hank">汉克</b><small data-graph-key="desc.hank">杀戮与暴力的概念神</small></a>
+      <a class="graph-node node-king" data-graph-id="aidite" data-graph-kind="god" href="#aidite"><b data-graph-key="node.aidite">艾迪特</b><small data-graph-key="desc.aidite">神王 · 暂戴克里斯托弗的光环</small></a>
+      <a class="graph-node" data-graph-id="creator" data-graph-kind="god" href="#gods"><b data-graph-key="node.creator">创世主 / 父神</b><small data-graph-key="desc.creator">世界的创造者 · 唤醒白太阳</small></a>
     </div>
     <div class="graph-cluster cluster-mortal">
-      <div class="cluster-label">凡间 · MORTALS &amp; ORDERS</div>
-      <a class="graph-node node-red" data-graph-id="phobos" data-graph-kind="character" href="#story-road"><b>福布斯</b><small>救援者 → 总监 → 唯一新神</small></a>
-      <a class="graph-node node-white" data-graph-id="prometheus" data-graph-kind="character" href="#prometheus"><b>普罗米修斯</b><small>白天神 · 为人类留下白太阳</small></a>
-      <a class="graph-node" data-graph-id="doctor" data-graph-kind="character" href="#doctor"><b>2BD / 医生</b><small>地下党与世界联军的组织者</small></a>
-      <a class="graph-node node-king" data-graph-id="agent01" data-graph-kind="character" href="#agent01"><b>一号（01）</b><small>神王之使 · 归来的报信者</small></a>
-      <a class="graph-node node-gold" data-graph-id="aahw" data-graph-kind="faction" href="#panel-aahw"><b>机构 / A.A.H.W.</b><small>天神建立的唯一合法秩序</small></a>
-      <a class="graph-node node-red" data-graph-id="nexus" data-graph-kind="faction" href="#panel-nexus"><b>大联合军 / Nexus Core</b><small>以战争取代旧秩序</small></a>
-      <a class="graph-node node-amber" data-graph-id="silicon" data-graph-kind="faction" href="#panel-silicon"><b>硅巢</b><small>天外旅客 · 采矿而来的生物机械群</small></a>
+      <div class="cluster-label" data-graph-key="cluster.mortal">凡间 · MORTALS &amp; ORDERS</div>
+      <a class="graph-node node-red" data-graph-id="phobos" data-graph-kind="character" href="#story-road"><b data-graph-key="node.phobos">福布斯</b><small data-graph-key="desc.phobos">救援者 → 总监 → 唯一新神</small></a>
+      <a class="graph-node node-white" data-graph-id="prometheus" data-graph-kind="character" href="#prometheus"><b data-graph-key="node.prometheus">普罗米修斯</b><small data-graph-key="desc.prometheus">白天神 · 为人类留下白太阳</small></a>
+      <a class="graph-node" data-graph-id="doctor" data-graph-kind="character" href="#doctor"><b data-graph-key="node.doctor">2BD / 医生</b><small data-graph-key="desc.doctor">地下党与世界联军的组织者</small></a>
+      <a class="graph-node node-king" data-graph-id="agent01" data-graph-kind="character" href="#agent01"><b data-graph-key="node.agent01">一号（01）</b><small data-graph-key="desc.agent01">神王之使 · 归来的报信者</small></a>
+      <a class="graph-node node-gold" data-graph-id="aahw" data-graph-kind="faction" href="#panel-aahw"><b data-graph-key="node.aahw">机构 / A.A.H.W.</b><small data-graph-key="desc.aahw">天神建立的唯一合法秩序</small></a>
+      <a class="graph-node node-red" data-graph-id="nexus" data-graph-kind="faction" href="#panel-nexus"><b data-graph-key="node.nexus">大联合军 / Nexus Core</b><small data-graph-key="desc.nexus">以战争取代旧秩序</small></a>
+      <a class="graph-node node-amber" data-graph-id="silicon" data-graph-kind="faction" href="#panel-silicon"><b data-graph-key="node.silicon">硅巢</b><small data-graph-key="desc.silicon">天外旅客 · 采矿而来的生物机械群</small></a>
     </div>
     <div class="graph-cluster cluster-forces">
-      <div class="cluster-label">战场 · UNITS &amp; VEHICLES</div>
-      <a class="graph-node node-unit" data-graph-id="aahw-agent" data-graph-kind="unit" href="#unit-aahw-1"><b>机构特工</b><small>秩序的基础战斗单位</small></a>
-      <a class="graph-node node-unit" data-graph-id="nexus-grenadier" data-graph-kind="unit" href="#unit-nexus-3"><b>大联合军掷弹兵</b><small>以火力撕开防线</small></a>
-      <a class="graph-node node-unit" data-graph-id="vanguard" data-graph-kind="unit" href="#unit-nexus-6"><b>近卫尖兵</b><small>克隆「杀神基因」的精锐</small></a>
-      <a class="graph-node node-unit" data-graph-id="zombie" data-graph-kind="unit" href="#unit-lab-4"><b>丧尸</b><small>硅巢实验与污染的遗骸</small></a>
-      <a class="graph-node node-unit" data-graph-id="hero01" data-graph-kind="unit" href="#unit-hero-1"><b>一号战斗体</b><small>神力被收走后仍能突围</small></a>
-      <a class="graph-node node-vehicle" data-graph-id="vehicle-aahw" data-graph-kind="vehicle" href="#vehicle-aahw"><b>机构主战车辆</b><small>克隆工业支撑的装甲纵队</small></a>
-      <a class="graph-node node-vehicle" data-graph-id="vehicle-nexus" data-graph-kind="vehicle" href="#vehicle-nexus"><b>联合军载具</b><small>以缴获与改装延续战线</small></a>
+      <div class="cluster-label" data-graph-key="cluster.forces">战场 · UNITS &amp; VEHICLES</div>
+      <a class="graph-node node-unit" data-graph-id="aahw-agent" data-graph-kind="unit" href="#unit-aahw-1"><b data-graph-key="node.aahwAgent">机构特工</b><small data-graph-key="desc.aahwAgent">秩序的基础战斗单位</small></a>
+      <a class="graph-node node-unit" data-graph-id="nexus-grenadier" data-graph-kind="unit" href="#unit-nexus-3"><b data-graph-key="node.grenadier">大联合军掷弹兵</b><small data-graph-key="desc.grenadier">以火力撕开防线</small></a>
+      <a class="graph-node node-unit" data-graph-id="vanguard" data-graph-kind="unit" href="#unit-nexus-6"><b data-graph-key="node.vanguard">近卫尖兵</b><small data-graph-key="desc.vanguard">克隆「杀神基因」的精锐</small></a>
+      <a class="graph-node node-unit" data-graph-id="zombie" data-graph-kind="unit" href="#unit-lab-4"><b data-graph-key="node.zombie">丧尸</b><small data-graph-key="desc.zombie">硅巢实验与污染的遗骸</small></a>
+      <a class="graph-node node-unit" data-graph-id="hero01" data-graph-kind="unit" href="#unit-hero-1"><b data-graph-key="node.hero01">一号战斗体</b><small data-graph-key="desc.hero01">神力被收走后仍能突围</small></a>
+      <a class="graph-node node-vehicle" data-graph-id="vehicle-aahw" data-graph-kind="vehicle" href="#vehicle-aahw"><b data-graph-key="node.vehicleAahw">机构主战车辆</b><small data-graph-key="desc.vehicleAahw">克隆工业支撑的装甲纵队</small></a>
+      <a class="graph-node node-vehicle" data-graph-id="vehicle-nexus" data-graph-kind="vehicle" href="#vehicle-nexus"><b data-graph-key="node.vehicleNexus">联合军载具</b><small data-graph-key="desc.vehicleNexus">以缴获与改装延续战线</small></a>
     </div>
     <div class="graph-cluster cluster-events">
-      <div class="cluster-label">编年 · PLOT EVENTS</div>
-      <a class="graph-node node-event" data-graph-id="road" data-graph-kind="event" href="#story-road"><b>空袭与失女</b><small>福布斯走上救援之路</small></a>
-      <a class="graph-node node-event" data-graph-id="gallows" data-graph-kind="event" href="#story-gallows"><b>联合城夺权</b><small>中立组织改称大联合军</small></a>
-      <a class="graph-node node-event" data-graph-id="edge" data-graph-kind="event" href="#story-edge"><b>世界尽头的三个人</b><small>白天神、汉克与福布斯的最后交锋</small></a>
-      <a class="graph-node node-event" data-graph-id="beacon" data-graph-kind="event" href="#story-beacon"><b>白太阳升起</b><small>六万人以血肉争取重启</small></a>
-      <a class="graph-node node-event" data-graph-id="dawn" data-graph-kind="event" href="#story-dawn"><b>没有人记得</b><small>世界重启，联合核心重新开始</small></a>
+      <div class="cluster-label" data-graph-key="cluster.events">编年 · PLOT EVENTS</div>
+      <a class="graph-node node-event" data-graph-id="road" data-graph-kind="event" href="#story-road"><b data-graph-key="node.road">空袭与失女</b><small data-graph-key="desc.road">福布斯走上救援之路</small></a>
+      <a class="graph-node node-event" data-graph-id="gallows" data-graph-kind="event" href="#story-gallows"><b data-graph-key="node.gallows">联合城夺权</b><small data-graph-key="desc.gallows">中立组织改称大联合军</small></a>
+      <a class="graph-node node-event" data-graph-id="edge" data-graph-kind="event" href="#story-edge"><b data-graph-key="node.edge">世界尽头的三个人</b><small data-graph-key="desc.edge">白天神、汉克与福布斯的最后交锋</small></a>
+      <a class="graph-node node-event" data-graph-id="beacon" data-graph-kind="event" href="#story-beacon"><b data-graph-key="node.beacon">白太阳升起</b><small data-graph-key="desc.beacon">六万人以血肉争取重启</small></a>
+      <a class="graph-node node-event" data-graph-id="dawn" data-graph-kind="event" href="#story-dawn"><b data-graph-key="node.dawn">没有人记得</b><small data-graph-key="desc.dawn">世界重启，联合核心重新开始</small></a>
     </div>
   </div>
   <div class="graph-relations" aria-label="关系说明">
-    <a class="graph-relation" data-graph-links="christoff hank" href="#crown"><span class="edge good"></span><b>相反两极</b>克里斯托弗 ↔ 汉克：救世与杀戮</a>
-    <a class="graph-relation" data-graph-links="christoff hank" href="#blade"><span class="edge seal-edge"></span><b>封印</b>克里斯托弗以神剑制住汉克</a>
-    <a class="graph-relation" data-graph-links="creator christoff aidite" href="#crown"><span class="edge crown"></span><b>王位</b>创世主选定克里斯托弗，艾迪特暂戴其光环</a>
-    <a class="graph-relation" data-graph-links="phobos nexus gallows" href="#story-gallows"><span class="edge war"></span><b>夺权</b>福布斯把联合核心改造成大联合军</a>
-    <a class="graph-relation" data-graph-links="prometheus doctor aahw nexus beacon" href="#story-beacon"><span class="edge good"></span><b>白太阳</b>普罗米修斯与医生联合机构，护送信标升空</a>
-    <a class="graph-relation" data-graph-links="phobos prometheus hank agent01 edge" href="#story-edge"><span class="edge oppose"></span><b>终局</b>福布斯与普罗米修斯、汉克、一号交锋</a>
-    <a class="graph-relation" data-graph-links="aahw aahw-agent vehicle-aahw" href="#units"><span class="edge crown"></span><b>军制</b>机构以特工与装甲纵队维持秩序</a>
-    <a class="graph-relation" data-graph-links="nexus nexus-grenadier vanguard vehicle-nexus" href="#units"><span class="edge war"></span><b>战线</b>大联合军以掷弹兵、近卫尖兵和载具推进战争</a>
-    <a class="graph-relation" data-graph-links="silicon zombie dawn" href="#story-dawn"><span class="edge oppose"></span><b>余烬</b>硅巢的实验遗产见证重启后的空白</a>
+    <a class="graph-relation" data-graph-links="christoff hank" href="#crown"><span class="edge good"></span><span class="relation-copy"><b data-graph-key="rel.opposites">相反两极</b><span data-graph-key="rel.oppositesText">克里斯托弗 ↔ 汉克：救世与杀戮</span></span></a>
+    <a class="graph-relation" data-graph-links="christoff hank" href="#blade"><span class="edge seal-edge"></span><span class="relation-copy"><b data-graph-key="rel.seal">封印</b><span data-graph-key="rel.sealText">克里斯托弗以神剑制住汉克</span></span></a>
+    <a class="graph-relation" data-graph-links="creator christoff aidite" href="#crown"><span class="edge crown"></span><span class="relation-copy"><b data-graph-key="rel.crown">王位</b><span data-graph-key="rel.crownText">创世主选定克里斯托弗，艾迪特暂戴其光环</span></span></a>
+    <a class="graph-relation" data-graph-links="phobos nexus gallows" href="#story-gallows"><span class="edge war"></span><span class="relation-copy"><b data-graph-key="rel.coup">夺权</b><span data-graph-key="rel.coupText">福布斯把联合核心改造成大联合军</span></span></a>
+    <a class="graph-relation" data-graph-links="prometheus doctor aahw nexus beacon" href="#story-beacon"><span class="edge good"></span><span class="relation-copy"><b data-graph-key="rel.beacon">白太阳</b><span data-graph-key="rel.beaconText">普罗米修斯与医生联合机构，护送信标升空</span></span></a>
+    <a class="graph-relation" data-graph-links="phobos prometheus hank agent01 edge" href="#story-edge"><span class="edge oppose"></span><span class="relation-copy"><b data-graph-key="rel.end">终局</b><span data-graph-key="rel.endText">福布斯与普罗米修斯、汉克、一号交锋</span></span></a>
+    <a class="graph-relation" data-graph-links="aahw aahw-agent vehicle-aahw" href="#units"><span class="edge crown"></span><span class="relation-copy"><b data-graph-key="rel.army">军制</b><span data-graph-key="rel.armyText">机构以特工与装甲纵队维持秩序</span></span></a>
+    <a class="graph-relation" data-graph-links="nexus nexus-grenadier vanguard vehicle-nexus" href="#units"><span class="edge war"></span><span class="relation-copy"><b data-graph-key="rel.front">战线</b><span data-graph-key="rel.frontText">大联合军以掷弹兵、近卫尖兵和载具推进战争</span></span></a>
+    <a class="graph-relation" data-graph-links="silicon zombie dawn" href="#story-dawn"><span class="edge oppose"></span><span class="relation-copy"><b data-graph-key="rel.ashes">余烬</b><span data-graph-key="rel.ashesText">硅巢的实验遗产见证重启后的空白</span></span></a>
   </div>
 </section>
       <div class="dir-grid reveal">
@@ -1846,53 +1886,89 @@ function startReader(){
   route();
 }
 
+const GRAPH_TEXT={
+  kicker:['RELATION MAP · 关系图谱','RELATION MAP · WORLD NETWORK','КАРТА СВЯЗЕЙ · МИРОВАЯ СЕТЬ'],
+  title:['一张图读懂 <em>诸神、军势与终局</em>','One map for <em>gods, armies and the end</em>','Одна карта: <em>боги, армии и конец</em>'],
+  intro:['从神代的概念两极，到凡间的阵营、单位与载具，再到改变世界的剧情事件。筛选、搜索或点选节点；每一枚节点都能回到档案原文。','From the opposing concepts of the gods to mortal factions, units, vehicles and the events that change the world. Filter, search or select a node; every node returns to the archive.','От противоположных ликов богов к фракциям, бойцам, технике и событиям, меняющим мир. Фильтруйте, ищите и выбирайте узел — каждый ведёт к архиву.'],
+  searchLabel:['搜索节点','Search nodes','Поиск узлов'], searchPlaceholder:['搜索人物、阵营、单位或事件…','Search characters, factions, units or events…','Персонажи, фракции, бойцы или события…'], clear:['清除','Clear','Очистить'], filtersAria:['图谱筛选','Network filters','Фильтры сети'],
+  'filter.all':['全部','All','Все'],'filter.god':['神代','Gods','Боги'],'filter.character':['人物','Characters','Персонажи'],'filter.faction':['阵营','Factions','Фракции'],'filter.unit':['单位','Units','Бойцы'],'filter.vehicle':['载具','Vehicles','Техника'],'filter.event':['剧情事件','Story events','Сюжетные события'],
+  timelineTitle:['剧情时间轴','Story timeline','Хронология сюжета'], timelineHint:['点击时间节点，联动剧情原文','Select a moment to open the story','Выберите момент, чтобы открыть сюжет'],
+  'cluster.gods':['神代 · CONCEPTS & GODS','GODS · CONCEPTS & GODS','БОГИ · ПОНЯТИЯ И БОГИ'], 'cluster.mortal':['凡间 · MORTALS & ORDERS','MORTALS · ORDERS','МИРНЫЕ · ПОРЯДКИ'], 'cluster.forces':['战场 · UNITS & VEHICLES','BATTLEFIELD · UNITS & VEHICLES','ПОЛЕ БОЯ · БОЙЦЫ И ТЕХНИКА'], 'cluster.events':['编年 · PLOT EVENTS','CHRONICLE · PLOT EVENTS','ЛЕТОПИСЬ · СОБЫТИЯ'],
+  'node.christoff':['克里斯托弗','Christoff','Кристофф'],'node.hank':['汉克','Hank','Хэнк'],'node.aidite':['艾迪特','Aidite','Айдит'],'node.creator':['创世主 / 父神','Creator / Father','Создатель / Отец'],
+  'node.phobos':['福布斯','Phobos','Фобос'],'node.prometheus':['普罗米修斯','Prometheus','Прометей'],'node.doctor':['2BD / 医生','2BD / Doctor','2BD / Доктор'],'node.agent01':['一号（01）','01','Агент 01'],'node.aahw':['机构 / A.A.H.W.','Agency / A.A.H.W.','Агентство / A.A.H.W.'],'node.nexus':['大联合军 / Nexus Core','Nexus Core','Ядро Нексуса'],'node.silicon':['硅巢','Silicon Nest','Кремниевый улей'],
+  'node.aahwAgent':['机构特工','Agency agent','Агент агентства'],'node.grenadier':['大联合军掷弹兵','Nexus grenadier','Гренадёр Нексуса'],'node.vanguard':['近卫尖兵','Vanguard','Гвардеец'],'node.zombie':['丧尸','Zombie','Зомби'],'node.hero01':['一号战斗体','01 combat body','Боевой корпус 01'],'node.vehicleAahw':['机构主战车辆','Agency armor','Броня агентства'],'node.vehicleNexus':['联合军载具','Nexus vehicles','Техника Нексуса'],
+  'node.road':['空袭与失女','Air raid and loss','Налёт и утрата'],'node.gallows':['联合城夺权','The Nexus coup','Переворот в Нексусе'],'node.edge':['世界尽头的三个人','Three at the world’s edge','Трое на краю мира'],'node.beacon':['白太阳升起','The White Sun rises','Восходит Белое солнце'],'node.dawn':['没有人记得','No one remembers','Никто не помнит'],
+  'desc.christoff':['救世主 · 美好、互助与和平的概念神','Savior · concept of beauty, aid and peace','Спаситель · понятие красоты, взаимопомощи и мира'],'desc.hank':['杀戮与暴力的概念神','Concept of slaughter and violence','Понятие убийства и насилия'],'desc.aidite':['神王 · 暂戴克里斯托弗的光环','God-King · wears Christoff’s halo','Царь богов · носит ореол Кристоффа'],'desc.creator':['世界的创造者 · 唤醒白太阳','Creator of the world · awakens the White Sun','Создатель мира · пробуждает Белое солнце'],
+  'desc.phobos':['救援者 → 总监 → 唯一新神','Rescuer → Director → sole new god','Спасатель → Директор → единственный новый бог'],'desc.prometheus':['白天神 · 为人类留下白太阳','Day God · leaves the White Sun to humanity','Дневной бог · оставляет людям Белое солнце'],'desc.doctor':['地下党与世界联军的组织者','Organizer of the underground and Coalition','Организатор подполья и коалиции'],'desc.agent01':['神王之使 · 归来的报信者','God-King’s envoy · returning messenger','Посланник царя богов · вернувшийся вестник'],'desc.aahw':['天神建立的唯一合法秩序','The only lawful order built by gods','Единственный законный порядок богов'],'desc.nexus':['以战争取代旧秩序','Replaces the old order with war','Заменяет старый порядок войной'],'desc.silicon':['天外旅客 · 采矿而来的生物机械群','Visitors from beyond · biomechanical miners','Пришельцы · биомеханические шахтёры'],
+  'desc.aahwAgent':['秩序的基础战斗单位','Basic combat unit of order','Базовый боевой юнит порядка'],'desc.grenadier':['以火力撕开防线','Tears lines open with firepower','Прорывает линии огнём'],'desc.vanguard':['克隆「杀神基因」的精锐','Elite cloned from the god-killing gene','Элита, клонированная из гена убийства богов'],'desc.zombie':['硅巢实验与污染的遗骸','Remnant of Nest experiments and contamination','Останки экспериментов Улья и заражения'],'desc.hero01':['神力被收走后仍能突围','Breaks out even after losing divine power','Прорывается даже без божественной силы'],'desc.vehicleAahw':['克隆工业支撑的装甲纵队','Armored column backed by cloning industry','Бронеколонна клонирующей индустрии'],'desc.vehicleNexus':['以缴获与改装延续战线','Captured and refitted to hold the line','Трофейная и переделанная для фронта'],
+  'desc.road':['福布斯走上救援之路','Phobos begins the road of rescue','Фобос вступает на путь спасения'],'desc.gallows':['中立组织改称大联合军','A neutral body becomes the Grand Army','Нейтральная организация становится Великой армией'],'desc.edge':['白天神、汉克与福布斯的最后交锋','The final clash of Prometheus, Hank and Phobos','Последняя схватка Прометея, Хэнка и Фобоса'],'desc.beacon':['六万人以血肉争取重启','Sixty thousand buy a reset with blood','Шестьдесят тысяч кровью покупают перезапуск'],'desc.dawn':['世界重启，联合核心重新开始','The world resets; Nexus Core begins again','Мир перезапущен; Ядро Нексуса начинается вновь'],
+  'time.road':['空袭与失女','Air raid · loss','Налёт · утрата'],'time.gallows':['联合城夺权','Nexus coup','Переворот'],'time.edge':['世界尽头','World’s edge','Край мира'],'time.beacon':['白太阳升起','White Sun rises','Восход Белого солнца'],'time.dawn':['世界重启','World reset','Перезапуск мира'],
+  'rel.opposites':['相反两极','Opposing poles','Противоположные полюса'],'rel.oppositesText':['克里斯托弗 ↔ 汉克：救世与杀戮','Christoff ↔ Hank: salvation and slaughter','Кристофф ↔ Хэнк: спасение и убийство'],'rel.seal':['封印','Seal','Печать'],'rel.sealText':['克里斯托弗以神剑制住汉克','Christoff binds Hank with the god-sword','Кристофф сдерживает Хэнка божественным мечом'],'rel.crown':['王位','Crown','Корона'],'rel.crownText':['创世主选定克里斯托弗，艾迪特暂戴其光环','The Creator chooses Christoff; Aidite wears his halo','Создатель выбирает Кристоффа; Айдит носит его ореол'],'rel.coup':['夺权','Coup','Переворот'],'rel.coupText':['福布斯把联合核心改造成大联合军','Phobos turns Nexus Core into the Grand Army','Фобос превращает Ядро Нексуса в Великую армию'],'rel.beacon':['白太阳','White Sun','Белое солнце'],'rel.beaconText':['普罗米修斯与医生联合机构，护送信标升空','Prometheus and the Doctor rally the Agency to raise the beacon','Прометей и Доктор объединяют Агентство и поднимают маяк'],'rel.end':['终局','Endgame','Финал'],'rel.endText':['福布斯与普罗米修斯、汉克、一号交锋','Phobos faces Prometheus, Hank and 01','Фобос сталкивается с Прометеем, Хэнком и Агентом 01'],'rel.army':['军制','War machine','Военная машина'],'rel.armyText':['机构以特工与装甲纵队维持秩序','The Agency holds order with agents and armor','Агентство держит порядок агентами и бронёй'],'rel.front':['战线','Front','Фронт'],'rel.frontText':['大联合军以掷弹兵、近卫尖兵和载具推进战争','The Grand Army advances with grenadiers, vanguards and vehicles','Великая армия наступает гренадёрами, гвардейцами и техникой'],'rel.ashes':['余烬','Ashes','Пепел'],'rel.ashesText':['硅巢的实验遗产见证重启后的空白','The Nest’s experiments witness the blank reset','Наследие Улья видит пустоту после перезапуска']
+};
+
 function initGraph(){
   const graph=document.getElementById('graph');
   if(!graph)return;
-  const nodes=[...graph.querySelectorAll('.graph-node')];
-  const relations=[...graph.querySelectorAll('.graph-relation')];
-  const filters=[...graph.querySelectorAll('[data-graph-filter]')];
-  const nodeById=new Map(nodes.map(n=>[n.dataset.graphId,n]));
+  const nodes=[...graph.querySelectorAll('.graph-node')], relations=[...graph.querySelectorAll('.graph-relation')];
+  const filters=[...graph.querySelectorAll('[data-graph-filter]')], nodeById=new Map(nodes.map(n=>[n.dataset.graphId,n]));
+  const layout=graph.querySelector('.graph-layout'), svg=graph.querySelector('.graph-network'), edgeGroup=svg.querySelector('g');
+  const search=graph.querySelector('#graphSearch'), clear=graph.querySelector('#graphClear'), count=graph.querySelector('#graphCount');
+  const timeButtons=[...graph.querySelectorAll('[data-graph-time]')], timeTargets={road:'story-road',gallows:'story-gallows',edge:'story-edge',beacon:'story-beacon',dawn:'story-dawn'};
   const linked=r=>new Set((r.dataset.graphLinks||'').split(/\s+/).filter(Boolean));
+  const state={filter:'all',query:''};
+  const text=(key)=>GRAPH_TEXT[key]?.[['zh','en','ru'].indexOf(locale)]||GRAPH_TEXT[key]?.[0]||key;
+  function localize(){
+    graph.querySelectorAll('[data-graph-key]').forEach(el=>el.innerHTML=text(el.dataset.graphKey));
+    search.placeholder=text(search.dataset.graphPlaceholder); search.setAttribute('aria-label',text('searchLabel'));
+    graph.querySelector('.graph-filters').setAttribute('aria-label',text('filtersAria'));
+  }
   function clearHighlight(){
     nodes.forEach(n=>n.classList.remove('is-active','is-related','is-dim'));
     relations.forEach(r=>r.classList.remove('is-related','is-dim'));
+    edgeGroup.querySelectorAll('.network-edge').forEach(e=>e.classList.remove('is-related','is-dim'));
+  }
+  function drawNetwork(){
+    const box=layout.getBoundingClientRect(); edgeGroup.innerHTML=''; svg.setAttribute('viewBox',`0 0 ${Math.max(1,box.width)} ${Math.max(1,box.height)}`);
+    const center=n=>{const r=n.getBoundingClientRect();return {x:r.left+r.width/2-box.left,y:r.top+r.height/2-box.top}};
+    relations.forEach((rel,index)=>{
+      const ids=[...linked(rel)].filter(id=>nodeById.get(id)&&!nodeById.get(id).hidden);
+      if(ids.length<2)return;
+      const origin=center(nodeById.get(ids[0]));
+      ids.slice(1).forEach(id=>{const target=center(nodeById.get(id));const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',origin.x);line.setAttribute('y1',origin.y);line.setAttribute('x2',target.x);line.setAttribute('y2',target.y);line.dataset.relationIndex=index;line.classList.add('network-edge');edgeGroup.append(line)});
+    });
   }
   function highlight(id){
     if(!id)return clearHighlight();
-    const related=new Set();
-    relations.forEach(r=>{const ids=linked(r);if(ids.has(id))ids.forEach(x=>related.add(x));});
-    nodes.forEach(n=>{
-      const active=n.dataset.graphId===id;
-      const isRelated=related.has(n.dataset.graphId)&&!active;
-      n.classList.toggle('is-active',active);
-      n.classList.toggle('is-related',isRelated);
-      n.classList.toggle('is-dim',!active&&!isRelated);
-    });
-    relations.forEach(r=>{
-      const on=linked(r).has(id);
-      r.classList.toggle('is-related',on);
-      r.classList.toggle('is-dim',!on);
-    });
+    const related=new Set(); relations.forEach(r=>{const ids=linked(r);if(ids.has(id))ids.forEach(x=>related.add(x))});
+    nodes.forEach(n=>{const active=n.dataset.graphId===id, isRelated=related.has(n.dataset.graphId)&&!active;n.classList.toggle('is-active',active);n.classList.toggle('is-related',isRelated);n.classList.toggle('is-dim',!active&&!isRelated)});
+    relations.forEach((r,i)=>{const on=linked(r).has(id);r.classList.toggle('is-related',on);r.classList.toggle('is-dim',!on);edgeGroup.querySelectorAll(`[data-relation-index="${i}"]`).forEach(e=>{e.classList.toggle('is-related',on);e.classList.toggle('is-dim',!on)})});
   }
-  function applyFilter(kind){
-    nodes.forEach(n=>{n.hidden=kind!=='all'&&n.dataset.graphKind!==kind;});
-    relations.forEach(r=>{
-      const ids=linked(r);
-      const visible=[...ids].some(id=>!nodeById.get(id)?.hidden);
-      r.hidden=!visible;
-    });
-    filters.forEach(b=>b.classList.toggle('active',b.dataset.graphFilter===kind));
-    clearHighlight();
+  function applyState(){
+    const q=state.query.trim().toLocaleLowerCase();
+    nodes.forEach(n=>{const matchKind=state.filter==='all'||n.dataset.graphKind===state.filter;const matchText=!q||(`${n.textContent} ${n.dataset.graphId} ${n.dataset.graphKind}`).toLocaleLowerCase().includes(q);n.hidden=!(matchKind&&matchText)});
+    relations.forEach(r=>r.hidden=![...linked(r)].some(id=>!nodeById.get(id)?.hidden));
+    filters.forEach(b=>b.classList.toggle('active',b.dataset.graphFilter===state.filter));
+    const shown=nodes.filter(n=>!n.hidden).length; count.textContent=locale==='zh'?`${shown} 个节点`:locale==='ru'?`${shown} узлов`:`${shown} nodes`;
+    clearHighlight(); drawNetwork();
   }
-  nodes.forEach(n=>n.addEventListener('click',()=>highlight(n.dataset.graphId)));
+  function setTimeline(key,jump){
+    timeButtons.forEach(b=>b.classList.toggle('active',b.dataset.graphTime===key));
+    highlight(key);
+    if(jump){const target=document.getElementById(timeTargets[key]);if(target&&typeof visit==='function'){if(story&&!story.open)story.open=true;visit(target)}}
+  }
+  localize();
+  nodes.forEach(n=>n.addEventListener('click',()=>{highlight(n.dataset.graphId);if(n.dataset.graphKind==='event')setTimeline(n.dataset.graphId,false)}));
   relations.forEach(r=>r.addEventListener('click',()=>highlight([...linked(r)][0])));
+  filters.forEach(b=>b.addEventListener('click',()=>{state.filter=b.dataset.graphFilter;applyState()}));
+  search.addEventListener('input',()=>{state.query=search.value;applyState()});
+  clear.addEventListener('click',()=>{search.value='';state.query='';applyState();search.focus()});
+  timeButtons.forEach(b=>b.addEventListener('click',()=>setTimeline(b.dataset.graphTime,true)));
   document.addEventListener('click',e=>{
-    const focus=e.target.closest('a[data-graph-focus]');
-    if(focus)highlight(focus.dataset.graphFocus);
+    const focus=e.target.closest('a[data-graph-focus]'); if(focus){highlight(focus.dataset.graphFocus);if(timeTargets[focus.dataset.graphFocus])setTimeline(focus.dataset.graphFocus,false)}
+    const tl=e.target.closest('.tl-item[data-key]'); if(tl&&timeTargets[tl.dataset.key])setTimeline(tl.dataset.key,false);
   });
-  filters.forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.graphFilter)));
-  applyFilter('all');
+  window.addEventListener('resize',()=>requestAnimationFrame(drawNetwork),{passive:true});
+  applyState();
 }
 initGraph();
   var index = [];
