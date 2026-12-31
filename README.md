@@ -2,8 +2,8 @@
 
 官网：[https://bosscall.github.io/trenches-conflict/](https://bosscall.github.io/trenches-conflict/)
 
-当前公开客户端：**v0.1.49014 · Hub49-Overlay**（协议 49）。
+当前公开客户端：**v0.1.49015 · Hub49-Fortify**（协议 49）。
 
-下载发行：[v0.1.49014](https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49014)
+下载发行：[v0.1.49015](https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49015)
 
 本仓库只包含官网公开静态页面，不包含游戏源码、专服管理文件或内部开发资料。

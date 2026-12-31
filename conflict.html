@@ -31,6 +31,11 @@
 <div id="atlas"></div>
 </section>
 <section id="news" class="section"><div class="kicker">03 &nbsp; / &nbsp; PATCH NOTES</div><h2>更新日志</h2>
+<article><div><time datetime="2027-01-01">2027-01-01</time><h3>v0.1.49015 · Hub49-Fortify</h3></div><div><h3>掩体堡垒、榴弹炮镜头与中键平滑</h3>
+<p>房间新增「掩体建筑无限血量」选项（默认开启，房主可关闭）：开启时掩体与建筑不可被任何火力摧毁；关闭时血量仍为原来的 10 倍。车辆不受影响，照常可被击毁。</p>
+<p>榴弹炮（军官技能槽）瞄准镜头与迫击炮一致：果冻式弹性拉远到 55 米，释放或取消后回弹到 22 米。</p>
+<p>中键转镜头重写为平滑插值：原始鼠标位移先累计到目标角度，每帧按 24Hz 指数缓动逼近，并钳制单帧位移——旋转不再卡顿、不再有卡死感。</p>
+<p>包含 49014 全部内容（本地组网、国内镜像优先更新、更新窗取消）。完整打包 2912 条目。协议 49；旧版检查更新或重新下载均可升级。</p></div></article>
 <article><div><time datetime="2026-12-31">2026-12-31</time><h3>v0.1.49014 · Hub49-Overlay</h3></div><div><h3>本地组网修复与国内下载提速</h3>
 <p>本地组网修复：客户端内置组网运行时，双击 ConflictConnect.exe 自动拉起虚拟网卡（首次需管理员确认），F8 好友房地址恢复正常；拒绝管理员授权也能正常进游戏打 Bot。</p>
 <p>下载提速：更新改为国内镜像优先并自动测速选最快线路（hk.gh-proxy.com、gh-proxy.com、ghproxy.net、ghfast.top），官方 GitHub 只做兜底，国内网络不再卡在 0%。</p>
@@ -63,10 +68,10 @@
 <div><h3>无损压缩与游戏内更新</h3><p>动作与语音采用无损压缩，保留全部七首本地配乐。</p>
 <p>主菜单右上角新增「检查更新」。确认后自动校验、安装并重启。</p></div></article></section>
 <section id="download" class="section"><div class="kicker">04 &nbsp; / &nbsp; WINDOWS 64-BIT</div><h2>下载游戏</h2>
-<p id="availability">Windows 64 位 · v0.1.49014 · Hub49-Overlay · 协议 49</p>
+<p id="availability">Windows 64 位 · v0.1.49015 · Hub49-Fortify · 协议 49</p>
 <div id="downloads"><section><h3>首次安装</h3><p>完整解压至空文件夹，进入 Client，双击 ConflictConnect.exe 启动游戏。</p>
-<a class="gold" id="installer" href="https://github.com/bosscall/trenches-conflict/releases/download/v0.1.49014/Conflict-Hub49-Overlay-49014-Client-Win64.zip">下载 ZIP · 694.9 MiB</a><details><summary>SHA-256 校验值</summary><code style="overflow-wrap:anywhere">924635b7d8d3cc2640ec61bc6a7bc90c476019553887da101ec958009a19c220</code></details></section>
-<section><h3>已经安装？</h3><p>在主菜单右上角选择「检查更新」。确认后，游戏会自动下载、校验并重启。若旧版不支持在线更新，请下载完整包，解压到新目录。</p><a class="outline" href="https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49014">发行说明</a></section></div></section>
+<a class="gold" id="installer" href="https://github.com/bosscall/trenches-conflict/releases/download/v0.1.49015/Conflict-Hub49-Fortify-49015-Client-Win64.zip">下载 ZIP · 694.9 MiB</a><details><summary>SHA-256 校验值</summary><code style="overflow-wrap:anywhere">550a02304a2138cff3db204625ce7bbe85739089ee618ee4943d27a58b91dea4</code></details></section>
+<section><h3>已经安装？</h3><p>在主菜单右上角选择「检查更新」。确认后，游戏会自动下载、校验并重启。若旧版不支持在线更新，请下载完整包，解压到新目录。</p><a class="outline" href="https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49015">发行说明</a></section></div></section>
 </main>
 <footer><a href="index.html">MADNESS:TFE</a><a href="world.html">世界观 · Lore · Мир</a><a href="wallpaper.html">麦浪 · 动态壁纸</a><a href="#wiki">玩家 Wiki</a></footer>
 <dialog id="map" aria-labelledby="maptitle"><form method="dialog"><button aria-label="关闭地图">×</button></form><div id="detail"></div></dialog>
