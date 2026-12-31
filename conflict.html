@@ -31,6 +31,11 @@
 <div id="atlas"></div>
 </section>
 <section id="news" class="section"><div class="kicker">03 &nbsp; / &nbsp; PATCH NOTES</div><h2>更新日志</h2>
+<article><div><time datetime="2026-12-31">2026-12-31</time><h3>v0.1.49013 · Hub49-PeekFix</h3></div><div><h3>热修复：单人练习/对局弹回主页并多开窗口</h3>
+<p>修复：进入对局（含单人练习）后，游戏会在后台向更新启动器查询新版本；旧启动器不认识该查询参数，误当成普通启动而打开第二个游戏窗口，导致「一开对局就退回主页、任务栏出现多个终断：冲突」。</p>
+<p>新启动器 ConflictConnect.exe：支持后台静默检查更新与已确认后直接更新；内置国内镜像兜底（官方 GitHub 慢或连不上时自动改走国内加速镜像，签名与 SHA-256 校验不变）。</p>
+<p>同时包含 49012 全部内容；中键转镜头（隐藏指针、锚定准星）转速提高 3 倍。</p>
+<p>完整打包：与主工程逐文件一致的 2893 个游戏文件，共 2905 条目。协议 49；旧版 49008／49010／49011／49012 可在主菜单「检查更新」更新到本版，也可直接下载完整包覆盖安装。</p></div></article>
 <article><div><time datetime="2026-12-31">2026-12-31</time><h3>v0.1.49012 · Hub49-BattleView</h3></div><div><h3>镜头视野、步枪平衡与轮盘拆分</h3>
 <p>镜头：普通视角默认 22 米、滚轮最远拉到 30 米；非狙击枪右键瞄准可扩大到 33 米；狙击枪右键 55 米；军官炮击瞄准 55 米（果冻式拉远，释放后回弹到正常高度）；工程兵机枪 26.4 米。房间新增「超高视野」选项（默认不勾选，勾选后全房间上限放宽到 88 米）。</p>
 <p>中键转镜头：按住时隐藏鼠标指针、准星锚定原处不乱晃；松开后指针回到原位，准星还在原处，不用重新瞄准。</p>
@@ -53,10 +58,10 @@
 <div><h3>无损压缩与游戏内更新</h3><p>动作与语音采用无损压缩，保留全部七首本地配乐。</p>
 <p>主菜单右上角新增「检查更新」。确认后自动校验、安装并重启。</p></div></article></section>
 <section id="download" class="section"><div class="kicker">04 &nbsp; / &nbsp; WINDOWS 64-BIT</div><h2>下载游戏</h2>
-<p id="availability">Windows 64 位 · v0.1.49012 · Hub49-BattleView · 协议 49</p>
+<p id="availability">Windows 64 位 · v0.1.49013 · Hub49-PeekFix · 协议 49</p>
 <div id="downloads"><section><h3>首次安装</h3><p>完整解压至空文件夹，进入 Client，双击 ConflictConnect.exe 启动游戏。</p>
-<a class="gold" id="installer" href="https://github.com/bosscall/trenches-conflict/releases/download/v0.1.49012/Conflict-Hub49-BattleView-49012-Client-Win64.zip">下载 ZIP · 683.2 MiB</a><details><summary>SHA-256 校验值</summary><code style="overflow-wrap:anywhere">1d349bf7dd98571a29866aa157894e7161d8a9cc41e42fc2d323c1d1adab3e69</code></details></section>
-<section><h3>已经安装？</h3><p>在主菜单右上角选择「检查更新」。确认后，游戏会自动下载、校验并重启。若旧版不支持在线更新，请下载完整包，解压到新目录。</p><a class="outline" href="https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49012">发行说明</a></section></div></section>
+<a class="gold" id="installer" href="https://github.com/bosscall/trenches-conflict/releases/download/v0.1.49013/Conflict-Hub49-PeekFix-49013-Client-Win64.zip">下载 ZIP · 683.2 MiB</a><details><summary>SHA-256 校验值</summary><code style="overflow-wrap:anywhere">ddae39aa9f2abe0059b775aef29586c8e528a75a47a341f4461f81233d20c627</code></details></section>
+<section><h3>已经安装？</h3><p>在主菜单右上角选择「检查更新」。确认后，游戏会自动下载、校验并重启。若旧版不支持在线更新，请下载完整包，解压到新目录。</p><a class="outline" href="https://github.com/bosscall/trenches-conflict/releases/tag/v0.1.49013">发行说明</a></section></div></section>
 </main>
 <footer><a href="index.html">MADNESS:TFE</a><a href="world.html">世界观 · Lore · Мир</a><a href="wallpaper.html">麦浪 · 动态壁纸</a><a href="#wiki">玩家 Wiki</a></footer>
 <dialog id="map" aria-labelledby="maptitle"><form method="dialog"><button aria-label="关闭地图">×</button></form><div id="detail"></div></dialog>
